@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>L’Atelier Botanique — Конструктор букетов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #EFECE6;
+      --bg-app: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3EFEA;
+      --text-primary: #1E201D;
+      --text-secondary: #686C64;
+      --text-muted: #989B93;
+      --accent-sage: #5E7460;
+      --accent-sage-dark: #495C4B;
+      --accent-sage-light: #EBF0EB;
+      --accent-rose: #C88A8E;
+      --border-hairline: rgba(30, 32, 29, 0.08);
+      --shadow-soft: 0 8px 24px rgba(30, 32, 29, 0.05);
+      --shadow-float: 0 -6px 24px rgba(30, 32, 29, 0.07);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    /* Mobile-First Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      background-color: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Header */
+    .app-header {
+      padding: 12px 18px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-app);
+      z-index: 10;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .reset-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .reset-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Top Bouquet Canvas Stage */
+    .bouquet-stage {
+      position: relative;
+      flex-shrink: 0;
+      padding: 4px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--bg-app) 75%);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-hairline);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .stats-pill strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .stats-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      width: 244px;
+      height: 244px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+    }
+
+    #bouquetSvg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .flower-node {
+      cursor: grab;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flower-node.dragging {
+      cursor: grabbing;
+      transition: none !important;
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.22));
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.2) rotate(-25deg); }
+      70% { opacity: 1; transform: scale(1.08) rotate(4deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .flower-enter {
+      animation: popIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Live Card Tag Preview on Canvas */
+    .card-preview-tag {
+      position: absolute;
+      bottom: 8px;
+      right: -8px;
+      background: #FFFDF9;
+      border: 1px solid rgba(30, 32, 29, 0.12);
+      box-shadow: 0 6px 16px rgba(30, 32, 29, 0.1);
+      padding: 6px 10px;
+      border-radius: 6px;
+      max-width: 118px;
+      transform: rotate(6deg);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .card-preview-tag.hidden {
+      opacity: 0;
+      transform: rotate(6deg) scale(0.85);
+    }
+
+    .card-preview-label {
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 1px;
+    }
+
+    .card-preview-text {
+      font-family: var(--font-hand);
+      font-size: 15px;
+      line-height: 1.1;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    /* Stage Quick Controls */
+    .stage-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .control-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      transition: all 0.2s ease;
+    }
+
+    .control-chip:active {
+      transform: scale(0.96);
+    }
+
+    .control-chip.active {
+      background: var(--accent-sage-light);
+      border-color: var(--accent-sage);
+      color: var(--accent-sage-dark);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 0 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-tab {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 12px 4px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .nav-tab.active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .nav-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: var(--accent-sage);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .tab-badge {
+      background: var(--accent-sage);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 99px;
+    }
+
+    /* Scrollable Panel Content */
+    .panel-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 96px;
+      scroll-behavior: smooth;
+    }
+
+    .panel-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .panel-scroll::-webkit-scrollbar-thumb {
+      background: rgba(0,0,0,0.12);
+      border-radius: 4px;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Category Filter Pills */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--text-primary);
+      color: #FFFFFF;
+      border-color: var(--text-primary);
+    }
+
+    /* Flower Cards */
+    .flower-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .flower-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    }
+
+    .flower-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .flower-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .flower-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .flower-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .color-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .color-dot.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px #FFF, 0 0 0 3.5px var(--text-primary);
+    }
+
+    /* Stepper & Floating Delta Badge */
+    .stepper-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      padding: 3px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .step-btn:active {
+      transform: scale(0.9);
+    }
+
+    .step-btn.plus {
+      background: var(--accent-sage);
+      color: #FFF;
+    }
+
+    .step-count {
+      min-width: 26px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .delta-float {
+      position: absolute;
+      top: -22px;
+      right: 4px;
+      background: var(--text-primary);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 99px;
+      pointer-events: none;
+      animation: floatUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      z-index: 20;
+    }
+
+    .delta-float.minus {
+      background: var(--accent-rose);
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(6px) scale(0.85); }
+      25% { opacity: 1; transform: translateY(0) scale(1); }
+      80% { opacity: 1; transform: translateY(-8px); }
+      100% { opacity: 0; transform: translateY(-14px); }
+    }
+
+    /* Packaging Tab */
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .texture-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .texture-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .texture-card.active {
+      border-color: var(--accent-sage);
+      background: var(--accent-sage-light);
+    }
+
+    .texture-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .texture-price {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .wrap-colors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .wrap-color-item {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .wrap-color-item.active {
+      border-color: var(--text-primary);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .wrap-swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+
+    .wrap-color-name {
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* Extras Tab */
+    .card-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: #DCD9D2;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .switch.on {
+      background: var(--accent-sage);
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFF;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease;
+    }
+
+    .switch.on::after {
+      transform: translateX(20px);
+    }
+
+    .card-input-area {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .card-input-area.visible {
+      display: block;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background: var(--bg-app);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent-sage);
+      background: #FFF;
+    }
+
+    .quick-phrases {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .phrase-chip {
+      background: var(--bg-subtle);
+      border: none;
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .addon-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+    }
+
+    .addon-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.5px solid #C6C3BC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .addon-check.checked {
+      background: var(--accent-sage);
+      border-color: var(--accent-sage);
+      color: #FFF;
+    }
+
+    /* Summary Tab */
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 13px;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Bottom Floating Checkout Bar */
+    .bottom-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-hairline);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-float);
+      z-index: 30;
+    }
+
+    .total-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .total-price {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .cta-btn {
+      background: var(--accent-sage);
+      color: #FFF;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 22px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(94, 116, 96, 0.28);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.97);
+    }
+
+    .cta-btn:disabled {
+      background: #C4C7C0;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* Modal Bottom Sheet */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(24, 26, 23, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-height: 90dvh;
+      background: var(--bg-app);
+      border-radius: 24px 24px 0 0;
+      padding: 18px 18px 28px;
+      overflow-y: auto;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
+      animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-subtle);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .seg-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: none;
+      padding: 8px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: #FFF;
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .slot-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .slot-chip {
+      background: #FFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .slot-chip.active {
+      background: var(--accent-sage);
+      color: #FFF;
+      border-color: var(--accent-sage);
+      font-weight: 500;
+    }
+
+    .info-banner {
+      background: var(--accent-sage-light);
+      color: var(--accent-sage-dark);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin: 14px 0;
+      cursor: pointer;
+    }
+
+    .tg-preview {
+      background: #1E242B;
+      color: #E8EEF5;
+      border-radius: 14px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div>
+        <div class="brand-title">L’Atelier Botanique</div>
+        <div class="brand-sub">Конструктор авторского букета</div>
+      </div>
+      <button class="reset-btn" id="resetBtn" title="Сбросить букет">Сбросить</button>
+    </header>
+
+    <!-- Top Bouquet Canvas -->
+    <section class="bouquet-stage">
+      <div class="stats-pill" id="statsPill">
+        <span><strong id="stemCount">0</strong> стеблей</span>
+        <span class="stats-dot"></span>
+        <span id="bouquetFormat">Пустой букет</span>
+        <span class="stats-dot"></span>
+        <span>Ø <strong id="bouquetDiameter">0</strong> см</span>
+      </div>
+
+      <div class="canvas-wrapper" id="canvasWrapper">
+        <svg id="bouquetSvg" viewBox="-140 -140 280 280">
+          <defs>
+            <radialGradient id="wrapShadow" cx="50%" cy="50%" r="50%">
+              <stop offset="65%" stop-color="#000000" stop-opacity="0" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.14" />
+            </radialGradient>
+            <filter id="petalDrop" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#1A1C18" flood-opacity="0.18" />
+            </filter>
+          </defs>
+          <!-- Packaging Layer -->
+          <g id="wrapLayer"></g>
+          <!-- Stems & Flowers Layer -->
+          <g id="flowersLayer"></g>
+          <!-- Top Ribbon Accent -->
+          <g id="ribbonLayer"></g>
+        </svg>
+
+        <!-- Postcard Preview -->
+        <div class="card-preview-tag hidden" id="cardPreviewTag">
+          <span class="card-preview-label">Открытка</span>
+          <div class="card-preview-text" id="cardPreviewText">Люблю тебя!</div>
+        </div>
+      </div>
+
+      <div class="stage-controls">
+        <button class="control-chip" id="autoArrangeBtn">
+          <span>✦</span> Расставить красиво
+        </button>
+        <button class="control-chip active" id="dragModeBtn">
+          <span>✥</span> Ручная правка: ВКЛ
+        </button>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" id="navTabs">
+      <button class="nav-tab active" data-tab="flowers">Цветы</button>
+      <button class="nav-tab" data-tab="wrap">Упаковка</button>
+      <button class="nav-tab" data-tab="extras">Дополнения</button>
+      <button class="nav-tab" data-tab="summary">Состав <span class="tab-badge" id="summaryBadge">0</span></button>
+    </nav>
+
+    <!-- Scrollable Constructor Panels -->
+    <main class="panel-scroll">
+      <!-- Tab 1: Flowers -->
+      <div class="tab-pane active" id="tab-flowers">
+        <div class="filter-row" id="flowerFilters">
+          <button class="filter-pill active" data-cat="all">Все цветы</button>
+          <button class="filter-pill" data-cat="roses">Розы</button>
+          <button class="filter-pill" data-cat="volume">Пышные</button>
+          <button class="filter-pill" data-cat="delicate">Стойкие и нежные</button>
+          <button class="filter-pill" data-cat="greenery">Зелень</button>
+        </div>
+        <div class="flower-list" id="flowerCatalog"></div>
+      </div>
+
+      <!-- Tab 2: Packaging -->
+      <div class="tab-pane" id="tab-wrap">
+        <div class="section-label">1. Фактура упаковки</div>
+        <div class="texture-grid" id="textureGrid"></div>
+
+        <div class="section-label">2. Оттенок обёртки</div>
+        <div class="wrap-colors-grid" id="wrapColorsGrid"></div>
+      </div>
+
+      <!-- Tab 3: Extras -->
+      <div class="tab-pane" id="tab-extras">
+        <div class="card-box">
+          <div class="card-box-header">
+            <div>
+              <div style="font-size:14px;font-weight:600;">Дизайнерская открытка</div>
+              <div style="font-size:12px;color:var(--text-secondary);">Подпишем от руки на хлопковой бумаге · +150 ₽</div>
+            </div>
+            <div class="switch" id="postcardSwitch"></div>
+          </div>
+          <div class="card-input-area" id="postcardInputArea">
+            <input type="text" class="text-input" id="postcardTextInput" maxlength="60" placeholder="Введите текст послания..." value="Люблю тебя!" />
+            <div class="quick-phrases">
+              <button class="phrase-chip" data-phrase="Люблю тебя!">Люблю тебя!</button>
+              <button class="phrase-chip" data-phrase="С днём рождения ✨">С днём рождения ✨</button>
+              <button class="phrase-chip" data-phrase="Просто так, для улыбки">Просто так</button>
+              <button class="phrase-chip" data-phrase="Спасибо, что ты есть">Спасибо, что ты есть</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-label" style="margin-top:16px;">Приятные дополнения</div>
+        <div id="addonsList"></div>
+      </div>
+
+      <!-- Tab 4: Summary -->
+      <div class="tab-pane" id="tab-summary">
+        <div class="card-box" id="summaryContent"></div>
+      </div>
+    </main>
+
+    <!-- Bottom Floating Checkout Bar -->
+    <footer class="bottom-bar">
+      <div>
+        <div class="total-label" id="bottomSummaryLabel">0 цветов · Крафт</div>
+        <div class="total-price" id="totalPriceDisplay">0 ₽</div>
+      </div>
+      <button class="cta-btn" id="openOrderBtn">Оформить заявку</button>
+    </footer>
+
+    <!-- Order Bottom Sheet Modal -->
+    <div class="modal-backdrop" id="orderModal">
+      <div class="modal-sheet" id="modalSheetContent"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. CATALOG & CONFIGURATION DATA
+       ========================================================================== */
+    const CATALOG = [
+      {
+        id: 'peony_rose',
+        name: 'Пионовидная роза Охара',
+        category: 'roses',
+        unit: '1 шт.',
+        price: 390,
+        radius: 23,
+        role: 'focal',
+        swatches: [
+          { name: 'Пудровый', main: '#F4C2C7', inner: '#DF8B95', stroke: '#C46C77' },
+          { name: 'Кремовый', main: '#F9EBD8', inner: '#E8C9A4', stroke: '#CFA77B' },
+          { name: 'Малиновый', main: '#D44D68', inner: '#9E233C', stroke: '#7A162B' }
+        ]
+      },
+      {
+        id: 'spray_rose',
+        name: 'Кустовая роза Бомбастик',
+        category: 'roses',
+        unit: '1 ветка',
+        price: 340,
+        radius: 19,
+        role: 'medium',
+        swatches: [
+          { name: 'Нежно-розовый', main: '#FADADD', inner: '#E99CA5', stroke: '#CE7983' },
+          { name: 'Персиковый', main: '#FBD3B8', inner: '#E69A6E', stroke: '#C97A4E' },
+          { name: 'Белый', main: '#FFFFFF', inner: '#EAE5DC', stroke: '#CFC8BC' }
+        ]
+      },
+      {
+        id: 'hydrangea',
+        name: 'Гортензия крупнолистная',
+        category: 'volume',
+        unit: '1 шапка',
+        price: 690,
+        radius: 31,
+        role: 'focal',
+        swatches: [
+          { name: 'Небесно-голубой', main: '#B9D6F2', inner: '#8AB5E0', stroke: '#6A97C7' },
+          { name: 'Лавандовый', main: '#D6C6EB', inner: '#B098D1', stroke: '#8E74B3' },
+          { name: 'Белоснежный', main: '#F7F8FA', inner: '#DCE2E8', stroke: '#BCC4CC' }
+        ]
+      },
+      {
+        id: 'eustoma',
+        name: 'Эустома (Лизиантус)',
+        category: 'delicate',
+        unit: '1 ветка',
+        price: 290,
+        radius: 18,
+        role: 'medium',
+        swatches: [
+          { name: 'Молочный', main: '#FAF6EE', inner: '#E3D7C1', stroke: '#C5B69B' },
+          { name: 'Сиреневый', main: '#D8BEE5', inner: '#AF89C2', stroke: '#8E67A3' },
+          { name: 'Фисташковый', main: '#DCE8CE', inner: '#B2C79B', stroke: '#8FA676' }
+        ]
+      },
+      {
+        id: 'carnation',
+        name: 'Гвоздика Диантус',
+        category: 'delicate',
+        unit: '1 шт.',
+        price: 190,
+        radius: 18,
+        role: 'medium',
+        swatches: [
+          { name: 'Пыльная роза', main: '#E3B5B8', inner: '#C48488', stroke: '#A66569' },
+          { name: 'Капучино', main: '#D9C2B2', inner: '#B59682', stroke: '#967662' },
+          { name: 'Вишнёвый', main: '#9E2A3B', inner: '#6E1422', stroke: '#520B16' }
+        ]
+      },
+      {
+        id: 'matthiola',
+        name: 'Маттиола ароматная',
+        category: 'delicate',
+        unit: '1 ветка',
+        price: 260,
+        radius: 17,
+        role: 'filler',
+        swatches: [
+          { name: 'Лаванда', main: '#C9B1E0', inner: '#9C7ABD', stroke: '#7D5B9E' },
+          { name: 'Сливочный', main: '#FFF7E6', inner: '#E8D5B0', stroke: '#C9B389' },
+          { name: 'Розовый кварц', main: '#F2C6D0', inner: '#D492A1', stroke: '#B37080' }
+        ]
+      },
+      {
+        id: 'chamomile',
+        name: 'Ромашка Танацетум',
+        category: 'delicate',
+        unit: '1 ветка',
+        price: 210,
+        radius: 16,
+        role: 'filler',
+        swatches: [
+          { name: 'Классическая', main: '#FFFFFF', inner: '#F2C138', stroke: '#D4A11E' }
+        ]
+      },
+      {
+        id: 'eucalyptus',
+        name: 'Эвкалипт Цинерея',
+        category: 'greenery',
+        unit: '1 ветка',
+        price: 240,
+        radius: 21,
+        role: 'greenery',
+        swatches: [
+          { name: 'Серебристо-зелёный', main: '#7E9B87', inner: '#5D7A66', stroke: '#455E4D' }
+        ]
+      }
+    ];
+
+    const WRAP_TEXTURES = [
+      { id: 'matte', name: 'Матовая калька', price: 250 },
+      { id: 'craft', name: 'Дизайнерский крафт', price: 200 },
+      { id: 'tissue', name: 'Двойное тишью', price: 320 },
+      { id: 'none', name: 'Без упаковки (лента)', price: 0 }
+    ];
+
+    const WRAP_COLORS = [
+      { id: 'milk', name: 'Молочный', hex: '#F6F3EC', fold: '#E6E0D4' },
+      { id: 'craft', name: 'Крафт', hex: '#CFA982', fold: '#B58D65' },
+      { id: 'powder', name: 'Пудровый', hex: '#F2D5D7', fold: '#DDB8BB' },
+      { id: 'peach', name: 'Персиковый', hex: '#F6D5C0', fold: '#E0B89F' },
+      { id: 'sage', name: 'Шалфей', hex: '#CBD6C8', fold: '#AEBCAE' },
+      { id: 'graphite', name: 'Графит', hex: '#4B4E4B', fold: '#343634' },
+      { id: 'pink', name: 'Розовый', hex: '#F3B4C2', fold: '#DA93A3' },
+      { id: 'beige', name: 'Бежевый', hex: '#E6D8C5', fold: '#CEBEA8' },
+      { id: 'fuchsia', name: 'Фуксия', hex: '#C84B78', fold: '#A3335B' }
+    ];
+
+    const ADDONS = [
+      { id: 'ribbon', name: 'Атласная лента премиум', desc: 'Длинные струящиеся концы в тон', price: 120 },
+      { id: 'chrysal', name: 'Подкормка Chrysal + инструкция', desc: 'Продлевает свежесть букета до 2 недель', price: 90 },
+      { id: 'truffles', name: 'Конфеты ручной работы (9 шт.)', desc: 'Бельгийский шоколад с малиной', price: 790 },
+      { id: 'vase', name: 'Стеклянная ваза «Цилиндр»', desc: 'Идеально подходит по высоте стеблей', price: 1150 }
+    ];
+
+    /* ==========================================================================
+       2. APPLICATION STATE
+       ========================================================================== */
+    const state = {
+      activeTab: 'flowers',
+      flowerFilter: 'all',
+      dragEnabled: true,
+      selectedSwatches: {
+        peony_rose: 0,
+        spray_rose: 0,
+        hydrangea: 0,
+        eustoma: 0,
+        carnation: 0,
+        matthiola: 0,
+        chamomile: 0,
+        eucalyptus: 0
+      },
+      // Individual flower instances on canvas: { uid, flowerId, swatchIdx, x, y, rot }
+      stems: [],
+      wrapTexture: 'matte',
+      wrapColor: 'powder',
+      postcardEnabled: false,
+      postcardText: 'Люблю тебя!',
+      selectedAddons: new Set(['ribbon']),
+      orderForm: {
+        recipient: 'me',
+        name: '',
+        phone: '',
+        recipientName: '',
+        recipientPhone: '',
+        deliveryType: 'courier',
+        address: '',
+        date: 'Сегодня',
+        slot: '15:00–18:00',
+        consent: true
+      }
+    };
+
+    let uidCounter = 1;
+
+    /* ==========================================================================
+       3. DOM REFERENCES
+       ========================================================================== */
+    const dom = {
+      stemCount: document.getElementById('stemCount'),
+      bouquetFormat: document.getElementById('bouquetFormat'),
+      bouquetDiameter: document.getElementById('bouquetDiameter'),
+      bouquetSvg: document.getElementById('bouquetSvg'),
+      wrapLayer: document.getElementById('wrapLayer'),
+      flowersLayer: document.getElementById('flowersLayer'),
+      ribbonLayer: document.getElementById('ribbonLayer'),
+      cardPreviewTag: document.getElementById('cardPreviewTag'),
+      cardPreviewText: document.getElementById('cardPreviewText'),
+      autoArrangeBtn: document.getElementById('autoArrangeBtn'),
+      dragModeBtn: document.getElementById('dragModeBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      navTabs: document.getElementById('navTabs'),
+      summaryBadge: document.getElementById('summaryBadge'),
+      flowerFilters: document.getElementById('flowerFilters'),
+      flowerCatalog: document.getElementById('flowerCatalog'),
+      textureGrid: document.getElementById('textureGrid'),
+      wrapColorsGrid: document.getElementById('wrapColorsGrid'),
+      postcardSwitch: document.getElementById('postcardSwitch'),
+      postcardInputArea: document.getElementById('postcardInputArea'),
+      postcardTextInput: document.getElementById('postcardTextInput'),
+      addonsList: document.getElementById('addonsList'),
+      summaryContent: document.getElementById('summaryContent'),
+      bottomSummaryLabel: document.getElementById('bottomSummaryLabel'),
+      totalPriceDisplay: document.getElementById('totalPriceDisplay'),
+      openOrderBtn: document.getElementById('openOrderBtn'),
+      orderModal: document.getElementById('orderModal'),
+      modalSheetContent: document.getElementById('modalSheetContent')
+    };
+
+    /* ==========================================================================
+       4. SVG BOTANICAL RENDERER
+       ========================================================================== */
+    function getFlowerArtworkSVG(flowerId, swatch) {
+      switch (flowerId) {
+        case 'peony_rose':
+          return `
+            <circle cx="0" cy="0" r="22" fill="${swatch.main}" stroke="${swatch.stroke}" stroke-width="1"/>
+            <path d="M-15,-8 C-18,-18 2,-22 12,-14 C22,-6 18,14 6,18 C-8,22 -20,10 -15,-8 Z" fill="${swatch.inner}" opacity="0.55"/>
+            <path d="M-10,-5 C-12,-13 4,-15 10,-8 C15,-1 11,11 2,12 C-7,13 -13,4 -10,-5 Z" fill="${swatch.main}" stroke="${swatch.stroke}" stroke-width="0.9"/>
+            <path d="M-5,-3 C-6,-8 3,-9 6,-4 C9,1 6,7 0,7 C-5,7 -7,2 -5,-3 Z" fill="${swatch.inner}" stroke="${swatch.stroke}" stroke-width="0.8"/>
+            <circle cx="0" cy="0" r="3" fill="${swatch.stroke}" opacity="0.65"/>
+          `;
+        case 'spray_rose':
+          return `
+            <g transform="translate(-7,-6)">
+              <circle r="10" fill="${swatch.main}" stroke="${swatch.stroke}" stroke-width="0.9"/>
+              <circle r="5.5" fill="${swatch.inner}" opacity="0.7"/>
+            </g>
+            <g transform="translate(8,-4)">
+              <circle r="9.5" fill="${swatch.main}" stroke="${swatch.stroke}" stroke-width="0.9"/>
+              <circle r="5" fill="${swatch.inner}" opacity="0.7"/>
+            </g>
+            <g transform="translate(0,8)">
+              <circle r="10.5" fill="${swatch.main}" stroke="${swatch.stroke}" stroke-width="0.9"/>
+              <circle r="5.5" fill="${swatch.inner}" opacity="0.75"/>
+            </g>
+          `;
+        case 'hydrangea': {
+          let florets = '';
+          const offsets = [
+            [0,0], [-14,-10], [14,-10], [-15,10], [15,10], [0,-17], [0,17], [-18,0], [18,0], [-8,-5], [9,6]
+          ];
+          offsets.forEach(([ox, oy], idx) => {
+            const fill = idx % 2 === 0 ? swatch.main : swatch.inner;
+            florets += `
+              <g transform="translate(${ox},${oy}) rotate(${idx * 25})">
+                <ellipse cx="-4" cy="0" rx="5" ry="3.6" fill="${fill}" stroke="${swatch.stroke}" stroke-width="0.6"/>
+                <ellipse cx="4" cy="0" rx="5" ry="3.6" fill="${fill}" stroke="${swatch.stroke}" stroke-width="0.6"/>
+                <ellipse cx="0" cy="-4" rx="3.6" ry="5" fill="${fill}" stroke="${swatch.stroke}" stroke-width="0.6"/>
+                <ellipse cx="0" cy="4" rx="3.6" ry="5" fill="${fill}" stroke="${swatch.stroke}" stroke-width="0.6"/>
+                <circle r="1.4" fill="#FFFDF5"/>
+              </g>
+            `;
+          });
+          return florets;
+        }
+        case 'eustoma':
+          return `
+            <path d="M0,-18 C10,-18 18,-8 14,2 C18,12 6,19 0,14 C-6,19 -18,12 -14,2 C-18,-8 -10,-18 0,-18 Z" fill="${swatch.main}" stroke="${swatch.stroke}" stroke-width="1"/>
+            <path d="M0,-11 C6,-11 11,-4 8,2 C10,8 3,12 0,9 C-3,12 -10,8 -8,2 C-11,-4 -6,-11 0,-11 Z" fill="${swatch.inner}" opacity="0.65"/>
+            <circle cx="0" cy="0" r="2.8" fill="#7D8C5C"/>
+          `;
+        case 'carnation':
+          return `
+            <circle cx="0" cy="0" r="17" fill="${swatch.main}" stroke="${swatch.stroke}" stroke-width="1" stroke-dasharray="3 1.5"/>
+            <circle cx="0" cy="0" r="12" fill="${swatch.inner}" opacity="0.6" stroke="${swatch.stroke}" stroke-width="0.8" stroke-dasharray="2.5 1.5"/>
+            <circle cx="0" cy="0" r="6" fill="${swatch.main}" stroke="${swatch.stroke}" stroke-width="0.8"/>
+          `;
+        case 'matthiola':
+          return `
+            <g transform="translate(-5,-7)">
+              <circle r="7.5" fill="${swatch.main}" stroke="${swatch.stroke}" stroke-width="0.8"/>
+              <circle r="3" fill="${swatch.inner}"/>
+            </g>
+            <g transform="translate(6,-4)">
+              <circle r="7" fill="${swatch.inner}" stroke="${swatch.stroke}" stroke-width="0.8"/>
+              <circle r="2.5" fill="${swatch.main}"/>
+            </g>
+            <g transform="translate(-3,6)">
+              <circle r="7.5" fill="${swatch.main}" stroke="${swatch.stroke}" stroke-width="0.8"/>
+              <circle r="3" fill="${swatch.inner}"/>
+            </g>
+            <g transform="translate(6,7)">
+              <circle r="6" fill="${swatch.main}" stroke="${swatch.stroke}" stroke-width="0.8"/>
+            </g>
+          `;
+        case 'chamomile': {
+          let html = '';
+          const centers = [[-7, -5], [8, -4], [0, 8]];
+          centers.forEach(([cx, cy]) => {
+            let petals = '';
+            for (let a = 0; a < 360; a += 36) {
+              petals += `<ellipse cx="0" cy="-6.5" rx="2.1" ry="4.5" fill="#FFFFFF" stroke="#E0DDD5" stroke-width="0.4" transform="rotate(${a})"/>`;
+            }
+            html += `<g transform="translate(${cx},${cy})">${petals}<circle r="3.4" fill="${swatch.inner}" stroke="${swatch.stroke}" stroke-width="0.5"/></g>`;
+          });
+          return html;
+        }
+        case 'eucalyptus':
+          return `
+            <path d="M-16,12 Q0,0 16,-12" stroke="${swatch.stroke}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <ellipse cx="-10" cy="4" rx="6.5" ry="5" transform="rotate(-30 -10 4)" fill="${swatch.main}" stroke="${swatch.stroke}" stroke-width="0.8"/>
+            <ellipse cx="-2" cy="9" rx="6.5" ry="5" transform="rotate(20 -2 9)" fill="${swatch.inner}" stroke="${swatch.stroke}" stroke-width="0.8"/>
+            <ellipse cx="1" cy="-5" rx="6.5" ry="5" transform="rotate(-35 1 -5)" fill="${swatch.main}" stroke="${swatch.stroke}" stroke-width="0.8"/>
+            <ellipse cx="9" cy="1" rx="6" ry="4.8" transform="rotate(25 9 1)" fill="${swatch.inner}" stroke="${swatch.stroke}" stroke-width="0.8"/>
+            <ellipse cx="12" cy="-9" rx="5.5" ry="4.5" transform="rotate(-15 12 -9)" fill="${swatch.main}" stroke="${swatch.stroke}" stroke-width="0.8"/>
+          `;
+        default:
+          return `<circle r="16" fill="${swatch.main}"/>`;
+      }
+    }
+
+    /* ==========================================================================
+       5. PHYLLOTAXIS AUTO-ARRANGEMENT & CANVAS RENDERING
+       ========================================================================== */
+    function autoArrangeStems(animate = true) {
+      const total = state.stems.length;
+      if (total === 0) {
+        renderBouquetCanvas();
+        return;
+      }
+
+      // Sort: Greenery outer, filler mid-outer, medium mid, focal center
+      const rolePriority = { focal: 1, medium: 2, filler: 3, greenery: 4 };
+      const sorted = [...state.stems].sort((a, b) => {
+        const fa = CATALOG.find(f => f.id === a.flowerId);
+        const fb = CATALOG.find(f => f.id === b.flowerId);
+        return rolePriority[fa.role] - rolePriority[fb.role];
+      });
+
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      const maxSpread = Math.min(82, 26 + Math.sqrt(total) * 14);
+
+      sorted.forEach((stem, idx) => {
+        if (idx === 0 && total > 1) {
+          stem.x = (Math.random() - 0.5) * 8;
+          stem.y = (Math.random() - 0.5) * 8;
+        } else {
+          const ratio = (idx + 0.5) / total;
+          const r = Math.sqrt(ratio) * maxSpread;
+          const theta = idx * goldenAngle + (Math.random() - 0.5) * 0.25;
+          stem.x = Math.cos(theta) * r;
+          stem.y = Math.sin(theta) * r;
+        }
+        stem.rot = Math.round((Math.random() - 0.5) * 60);
+      });
+
+      state.stems = sorted;
+      renderBouquetCanvas(animate);
+    }
+
+    function renderBouquetCanvas(animateNew = false) {
+      const total = state.stems.length;
+      const colorObj = WRAP_COLORS.find(c => c.id === state.wrapColor) || WRAP_COLORS[0];
+      const hasWrap = state.wrapTexture !== 'none';
+
+      // Dynamic radius of the bouquet bowl
+      const bowlRadius = total === 0 ? 78 : Math.min(118, Math.max(82, 68 + Math.sqrt(total) * 12));
+
+      // 1. Render Packaging Layer
+      if (!hasWrap) {
+        dom.wrapLayer.innerHTML = `
+          <circle cx="0" cy="0" r="${bowlRadius - 6}" fill="#EAE6DF" opacity="0.45" stroke="#D2CDC4" stroke-dasharray="4 4"/>
+        `;
+      } else {
+        const foldStroke = state.wrapTexture === 'craft' ? '#9C734C' : 'rgba(0,0,0,0.12)';
+        const opacity = state.wrapTexture === 'matte' ? '0.92' : '1';
+        let petals = '';
+        const sheets = 7;
+        for (let i = 0; i < sheets; i++) {
+          const angle = (360 / sheets) * i + 12;
+          const rOuter = bowlRadius + 14;
+          petals += `
+            <path d="M -48,0 Q -56,-${rOuter} 0,-${rOuter + 6} Q 56,-${rOuter} 48,0 Z"
+                  fill="${i % 2 === 0 ? colorObj.hex : colorObj.fold}"
+                  stroke="${foldStroke}"
+                  stroke-width="0.9"
+                  opacity="${opacity}"
+                  transform="rotate(${angle})"/>
+          `;
+        }
+        dom.wrapLayer.innerHTML = `
+          <g filter="url(#petalDrop)">${petals}</g>
+          <circle cx="0" cy="0" r="${bowlRadius - 4}" fill="url(#wrapShadow)"/>
+          <circle cx="0" cy="0" r="${bowlRadius - 8}" fill="#2B332A" opacity="0.16"/>
+        `;
+      }
+
+      // 2. Render Flowers Layer
+      if (total === 0) {
+        dom.flowersLayer.innerHTML = `
+          <text x="0" y="-4" text-anchor="middle" font-size="12" fill="#8C8F87" font-family="Inter, sans-serif">Добавьте первые цветы</text>
+          <text x="0" y="14" text-anchor="middle" font-size="11" fill="#A6A9A1" font-family="Inter, sans-serif">нажимая «+» в каталоге ниже</text>
+        `;
+      } else {
+        // Render greenery at the bottom of SVG stack, focal flowers on top
+        const renderOrder = [...state.stems].sort((a, b) => {
+          const order = { greenery: 1, filler: 2, medium: 3, focal: 4 };
+          const fa = CATALOG.find(f => f.id === a.flowerId);
+          const fb = CATALOG.find(f => f.id === b.flowerId);
+          return order[fa.role] - order[fb.role];
+        });
+
+        dom.flowersLayer.innerHTML = renderOrder.map((stem, index) => {
+          const flower = CATALOG.find(f => f.id === stem.flowerId);
+          const swatch = flower.swatches[stem.swatchIdx] || flower.swatches[0];
+          const isLastAdded = animateNew && stem.isNew;
+          if (stem.isNew) stem.isNew = false;
+          return `
+            <g class="flower-node" data-uid="${stem.uid}" transform="translate(${stem.x.toFixed(1)}, ${stem.y.toFixed(1)})">
+              <g class="${isLastAdded ? 'flower-enter' : ''}" transform="rotate(${stem.rot})" filter="url(#petalDrop)">
+                ${getFlowerArtworkSVG(flower.id, swatch)}
+              </g>
+            </g>
+          `;
+        }).join('');
+      }
+
+      // 3. Render Ribbon Accent if selected
+      if (state.selectedAddons.has('ribbon') && total > 0) {
+        dom.ribbonLayer.innerHTML = `
+          <g transform="translate(0, ${bowlRadius - 6}) rotate(-8)">
+            <path d="M-12,0 Q-28,18 -20,32 Q-10,20 -2,4 Z" fill="#E8D8CE" stroke="#C7B2A6" stroke-width="0.8"/>
+            <path d="M12,0 Q28,18 20,32 Q10,20 2,4 Z" fill="#E8D8CE" stroke="#C7B2A6" stroke-width="0.8"/>
+            <rect x="-10" y="-4" width="20" height="8" rx="4" fill="#F4EAE3" stroke="#C7B2A6" stroke-width="0.8"/>
+          </g>
+        `;
+      } else {
+        dom.ribbonLayer.innerHTML = '';
+      }
+
+      // 4. Update Stats Pill
+      dom.stemCount.textContent = total;
+      let formatName = 'Пустой букет';
+      let diameter = 0;
+      if (total > 0 && total <= 5) {
+        formatName = 'Мини-комплимент';
+        diameter = 18 + total * 2;
+      } else if (total >= 6 && total <= 13) {
+        formatName = 'Компактный букет';
+        diameter = 26 + Math.round(total * 1.1);
+      } else if (total >= 14 && total <= 23) {
+        formatName = 'Классический размер';
+        diameter = 38 + Math.round((total - 13) * 1.0);
+      } else if (total >= 24) {
+        formatName = 'Пышный авторский';
+        diameter = Math.min(65, 48 + Math.round((total - 23) * 0.8));
+      }
+      dom.bouquetFormat.textContent = formatName;
+      dom.bouquetDiameter.textContent = diameter;
+    }
+
+    /* ==========================================================================
+       6. INTERACTIVE POINTER DRAG-AND-DROP ON CANVAS
+       ========================================================================== */
+    let activeDrag = null;
+
+    dom.bouquetSvg.addEventListener('pointerdown', (e) => {
+      if (!state.dragEnabled) return;
+      const node = e.target.closest('.flower-node');
+      if (!node) return;
+
+      const uid = Number(node.dataset.uid);
+      const stem = state.stems.find(s => s.uid === uid);
+      if (!stem) return;
+
+      node.classList.add('dragging');
+      // Bring dragged node to front visually
+      dom.flowersLayer.appendChild(node);
+
+      const pt = clientToSvgCoords(e.clientX, e.clientY);
+      activeDrag = {
+        uid,
+        node,
+        stem,
+        offsetX: stem.x - pt.x,
+        offsetY: stem.y - pt.y
+      };
+      node.setPointerCapture(e.pointerId);
+    });
+
+    dom.bouquetSvg.addEventListener('pointermove', (e) => {
+      if (!activeDrag) return;
+      const pt = clientToSvgCoords(e.clientX, e.clientY);
+      let nx = pt.x + activeDrag.offsetX;
+      let ny = pt.y + activeDrag.offsetY;
+
+      // Constrain inside bouquet bowl radius with soft boundary
+      const maxR = 88;
+      const dist = Math.hypot(nx, ny);
+      if (dist > maxR) {
+        nx = (nx / dist) * maxR;
+        ny = (ny / dist) * maxR;
+      }
+
+      activeDrag.stem.x = nx;
+      activeDrag.stem.y = ny;
+      activeDrag.node.setAttribute('transform', `translate(${nx.toFixed(1)}, ${ny.toFixed(1)})`);
+    });
+
+    const endDrag = () => {
+      if (!activeDrag) return;
+      activeDrag.node.classList.remove('dragging');
+      activeDrag = null;
+    };
+
+    dom.bouquetSvg.addEventListener('pointerup', endDrag);
+    dom.bouquetSvg.addEventListener('pointercancel', endDrag);
+
+    function clientToSvgCoords(clientX, clientY) {
+      const rect = dom.bouquetSvg.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width) * 280 - 140;
+      const y = ((clientY - rect.top) / rect.height) * 280 - 140;
+      return { x, y };
+    }
+
+    /* ==========================================================================
+       7. CATALOG & UI RENDERING
+       ========================================================================== */
+    function renderFlowerCatalog() {
+      const items = state.flowerFilter === 'all'
+        ? CATALOG
+        : CATALOG.filter(f => f.category === state.flowerFilter);
+
+      dom.flowerCatalog.innerHTML = items.map(flower => {
+        const swatchIdx = state.selectedSwatches[flower.id] || 0;
+        const swatch = flower.swatches[swatchIdx];
+        const count = state.stems.filter(s => s.flowerId === flower.id && s.swatchIdx === swatchIdx).length;
+        const totalForSpecies = state.stems.filter(s => s.flowerId === flower.id).length;
+
+        const swatchesHtml = flower.swatches.map((sw, idx) => `
+          <button class="color-dot ${idx === swatchIdx ? 'active' : ''}"
+                  style="background:${sw.main}"
+                  title="${sw.name}"
+                  data-action="swatch"
+                  data-flower="${flower.id}"
+                  data-idx="${idx}"></button>
+        `).join('');
+
+        return `
+          <div class="flower-card" id="card-${flower.id}">
+            <div class="flower-thumb">
+              <svg width="42" height="42" viewBox="-26 -26 52 52">
+                ${getFlowerArtworkSVG(flower.id, swatch)}
+              </svg>
+            </div>
+            <div class="flower-info">
+              <div class="flower-name">${flower.name}</div>
+              <div class="flower-meta">${flower.price} ₽ / ${flower.unit} · <span style="color:var(--text-primary)">${swatch.name}</span></div>
+              <div class="swatch-row">${swatchesHtml}</div>
+            </div>
+            <div class="stepper-wrap" id="stepper-${flower.id}">
+              <button class="step-btn" data-action="dec" data-flower="${flower.id}">−</button>
+              <span class="step-count">${count}</span>
+              <button class="step-btn plus" data-action="inc" data-flower="${flower.id}">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function spawnDeltaBadge(flowerId, deltaPrice) {
+      const stepper = document.getElementById(`stepper-${flowerId}`);
+      if (!stepper) return;
+      const badge = document.createElement('div');
+      badge.className = `delta-float ${deltaPrice < 0 ? 'minus' : ''}`;
+      badge.textContent = `${deltaPrice > 0 ? '+' : ''}${deltaPrice} ₽`;
+      stepper.appendChild(badge);
+      setTimeout(() => badge.remove(), 750);
+    }
+
+    function addFlowerStem(flowerId) {
+      const flower = CATALOG.find(f => f.id === flowerId);
+      const swatchIdx = state.selectedSwatches[flowerId] || 0;
+      const idx = state.stems.length;
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      const r = Math.min(76, 12 + Math.sqrt(idx) * 14);
+      const theta = idx * goldenAngle;
+
+      state.stems.push({
+        uid: uidCounter++,
+        flowerId,
+        swatchIdx,
+        x: Math.cos(theta) * r,
+        y: Math.sin(theta) * r,
+        rot: Math.round((Math.random() - 0.5) * 50),
+        isNew: true
+      });
+
+      renderFlowerCatalog();
+      spawnDeltaBadge(flowerId, flower.price);
+      renderBouquetCanvas(true);
+      updateTotalsAndSummary();
+    }
+
+    function removeFlowerStem(flowerId) {
+      const flower = CATALOG.find(f => f.id === flowerId);
+      const swatchIdx = state.selectedSwatches[flowerId] || 0;
+
+      // Prefer removing matching swatch first, otherwise any of that flower
+      let removeIdx = -1;
+      for (let i = state.stems.length - 1; i >= 0; i--) {
+        if (state.stems[i].flowerId === flowerId && state.stems[i].swatchIdx === swatchIdx) {
+          removeIdx = i;
+          break;
+        }
+      }
+      if (removeIdx === -1) {
+        removeIdx = state.stems.map(s => s.flowerId).lastIndexOf(flowerId);
+      }
+      if (removeIdx === -1) return;
+
+      state.stems.splice(removeIdx, 1);
+      renderFlowerCatalog();
+      spawnDeltaBadge(flowerId, -flower.price);
+      renderBouquetCanvas(false);
+      updateTotalsAndSummary();
+    }
+
+    function renderPackagingTab() {
+      dom.textureGrid.innerHTML = WRAP_TEXTURES.map(tex => `
+        <div class="texture-card ${state.wrapTexture === tex.id ? 'active' : ''}" data-tex="${tex.id}">
+          <div class="texture-title">${tex.name}</div>
+          <div class="texture-price">${tex.price === 0 ? 'Бесплатно' : `+${tex.price} ₽`}</div>
+        </div>
+      `).join('');
+
+      dom.wrapColorsGrid.innerHTML = WRAP_COLORS.map(col => `
+        <div class="wrap-color-item ${state.wrapColor === col.id ? 'active' : ''}" data-col="${col.id}">
+          <div class="wrap-swatch" style="background:${col.hex}"></div>
+          <div class="wrap-color-name">${col.name}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderExtrasTab() {
+      dom.postcardSwitch.classList.toggle('on', state.postcardEnabled);
+      dom.postcardInputArea.classList.toggle('visible', state.postcardEnabled);
+      dom.cardPreviewTag.classList.toggle('hidden', !state.postcardEnabled || !state.postcardText.trim());
+      dom.cardPreviewText.textContent = state.postcardText;
+
+      dom.addonsList.innerHTML = ADDONS.map(addon => {
+        const checked = state.selectedAddons.has(addon.id);
+        return `
+          <div class="addon-item" data-addon="${addon.id}">
+            <div style="padding-right:10px;">
+              <div style="font-size:13px;font-weight:600;">${addon.name} · +${addon.price} ₽</div>
+              <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">${addon.desc}</div>
+            </div>
+            <div class="addon-check ${checked ? 'checked' : ''}">✓</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       8. TOTALS & SUMMARY CALCULATION
+       ========================================================================== */
+    function calculateTotals() {
+      let flowersSum = 0;
+      const grouped = new Map();
+
+      state.stems.forEach(stem => {
+        const flower = CATALOG.find(f => f.id === stem.flowerId);
+        const swatch = flower.swatches[stem.swatchIdx];
+        flowersSum += flower.price;
+
+        const key = `${flower.id}_${stem.swatchIdx}`;
+        if (!grouped.has(key)) {
+          grouped.set(key, {
+            flowerId: flower.id,
+            swatchIdx: stem.swatchIdx,
+            name: flower.name,
+            swatchName: swatch.name,
+            unitPrice: flower.price,
+            count: 0
+          });
+        }
+        grouped.get(key).count++;
+      });
+
+      const texObj = WRAP_TEXTURES.find(t => t.id === state.wrapTexture);
+      const colObj = WRAP_COLORS.find(c => c.id === state.wrapColor);
+      const wrapSum = texObj ? texObj.price : 0;
+
+      let extrasSum = state.postcardEnabled ? 150 : 0;
+      const activeAddonsList = [];
+      state.selectedAddons.forEach(id => {
+        const a = ADDONS.find(item => item.id === id);
+        if (a) {
+          extrasSum += a.price;
+          activeAddonsList.push(a);
+        }
+      });
+
+      const subtotal = flowersSum + wrapSum + extrasSum;
+      return {
+        grouped: Array.from(grouped.values()),
+        flowersSum,
+        wrapSum,
+        extrasSum,
+        subtotal,
+        texObj,
+        colObj,
+        activeAddonsList
+      };
+    }
+
+    function updateTotalsAndSummary() {
+      const calc = calculateTotals();
+      const totalStems = state.stems.length;
+
+      dom.summaryBadge.textContent = totalStems;
+      dom.totalPriceDisplay.textContent = `${calc.subtotal.toLocaleString('ru-RU')} ₽`;
+      dom.bottomSummaryLabel.textContent = `${totalStems} шт. · ${calc.texObj.id === 'none' ? 'Без упаковки' : calc.colObj.name}`;
+      dom.openOrderBtn.disabled = totalStems === 0;
+
+      // Render Summary Tab
+      if (totalStems === 0) {
+        dom.summaryContent.innerHTML = `
+          <div style="text-align:center;padding:20px 10px;color:var(--text-secondary);font-size:13px;">
+            В букете пока нет цветов. Перейдите во вкладку «Цветы», чтобы собрать композицию.
+          </div>
+        `;
+        return;
+      }
+
+      const flowersRows = calc.grouped.map(g => `
+        <div class="summary-row">
+          <div>
+            <div style="font-weight:500;">${g.name}</div>
+            <div style="font-size:11px;color:var(--text-secondary);">Оттенок: ${g.swatchName} · ${g.count} × ${g.unitPrice} ₽</div>
+          </div>
+          <div style="font-weight:600;">${(g.count * g.unitPrice).toLocaleString('ru-RU')} ₽</div>
+        </div>
+      `).join('');
+
+      const addonsRows = calc.activeAddonsList.map(a => `
+        <div class="summary-row">
+          <span>${a.name}</span>
+          <span style="font-weight:600;">${a.price} ₽</span>
+        </div>
+      `).join('');
+
+      dom.summaryContent.innerHTML = `
+        <div class="section-label">Состав композиции</div>
+        ${flowersRows}
+        <div class="summary-row">
+          <div>
+            <div style="font-weight:500;">Упаковка: ${calc.texObj.name}</div>
+            ${calc.texObj.id !== 'none' ? `<div style="font-size:11px;color:var(--text-secondary);">Цвет: ${calc.colObj.name}</div>` : ''}
+          </div>
+          <div style="font-weight:600;">${calc.wrapSum === 0 ? '0 ₽' : `${calc.wrapSum} ₽`}</div>
+        </div>
+        ${state.postcardEnabled ? `
+          <div class="summary-row">
+            <div>
+              <div style="font-weight:500;">Открытка с подписью</div>
+              <div style="font-size:11px;color:var(--text-secondary);">«${state.postcardText || 'Без текста'}»</div>
+            </div>
+            <div style="font-weight:600;">150 ₽</div>
+          </div>
+        ` : ''}
+        ${addonsRows}
+        <div class="summary-row" style="margin-top:8px;padding-top:12px;border-top:1.5px solid var(--text-primary);font-size:15px;">
+          <strong>Итого за букет</strong>
+          <strong>${calc.subtotal.toLocaleString('ru-RU')} ₽</strong>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       9. CHECKOUT MODAL & INTEGRATION PAYLOAD
+       ========================================================================== */
+    function openCheckoutModal() {
+      const calc = calculateTotals();
+      const f = state.orderForm;
+      const deliveryFee = f.deliveryType === 'pickup' ? 0 : (calc.subtotal >= 5000 ? 0 : 450);
+      const grandTotal = calc.subtotal + deliveryFee;
+
+      dom.modalSheetContent.innerHTML = `
+        <div class="sheet-header">
+          <div class="sheet-title">Оформление заказа</div>
+          <button class="close-btn" id="closeModalBtn">✕</button>
+        </div>
+
+        <div class="form-label">Кто получит букет?</div>
+        <div class="seg-control">
+          <button class="seg-btn ${f.recipient === 'me' ? 'active' : ''}" data-rec="me">Получу я</button>
+          <button class="seg-btn ${f.recipient === 'other' ? 'active' : ''}" data-rec="other">Другой получатель</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Ваше имя</label>
+          <input type="text" class="text-input" id="inpName" placeholder="Например, Анна" value="${f.name}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ваш телефон</label>
+          <input type="tel" class="text-input" id="inpPhone" placeholder="+7 (999) 000-00-00" value="${f.phone}">
+        </div>
+
+        ${f.recipient === 'other' ? `
+          <div class="form-group">
+            <label class="form-label">Имя получателя</label>
+            <input type="text" class="text-input" id="inpRecName" placeholder="Имя получателя" value="${f.recipientName}">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Телефон получателя</label>
+            <input type="tel" class="text-input" id="inpRecPhone" placeholder="+7 (999) 000-00-00" value="${f.recipientPhone}">
+          </div>
+        ` : ''}
+
+        <div class="form-label" style="margin-top:14px;">Способ получения</div>
+        <div class="seg-control">
+          <button class="seg-btn ${f.deliveryType === 'courier' ? 'active' : ''}" data-del="courier">Курьером</button>
+          <button class="seg-btn ${f.deliveryType === 'pickup' ? 'active' : ''}" data-del="pickup">Самовывоз</button>
+        </div>
+
+        ${f.deliveryType === 'pickup' ? `
+          <div class="info-banner">
+            <strong>Студия L’Atelier Botanique</strong><br>
+            ул. Пушкинская, 185 · Ежедневно с 09:00 до 21:00<br>
+            Сборка букета займёт ~30 минут.
+          </div>
+        ` : `
+          <div class="form-group">
+            <label class="form-label">Адрес доставки</label>
+            <input type="text" class="text-input" id="inpAddress" placeholder="Улица, дом, подъезд, квартира" value="${f.address}">
+            <div style="font-size:11px;color:var(--accent-sage-dark);margin-top:4px;">
+              ${deliveryFee === 0 ? '✓ Бесплатная доставка (заказ от 5 000 ₽)' : 'Стоимость доставки по городу: 450 ₽ (бесплатно от 5 000 ₽)'}
+            </div>
+          </div>
+        `}
+
+        <div class="form-group">
+          <label class="form-label">Дата</label>
+          <div class="slot-grid">
+            ${['Сегодня', 'Завтра', 'Выбрать дату'].map(d => `
+              <button class="slot-chip ${f.date === d ? 'active' : ''}" data-date="${d}">${d}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Временной интервал</label>
+          <div class="slot-grid">
+            ${['Как можно скорее', '09:00–12:00', '12:00–15:00', '15:00–18:00', '18:00–21:00'].map(s => `
+              <button class="slot-chip ${f.slot === s ? 'active' : ''}" data-slot="${s}">${s}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="inpConsent" ${f.consent ? 'checked' : ''} style="margin-top:2px;">
+          <span>Соглашаюсь на обработку персональных данных и подтверждаю корректность состава букета</span>
+        </label>
+
+        <button class="cta-btn" style="width:100%;" id="submitOrderBtn">
+          Подтвердить заказ · ${grandTotal.toLocaleString('ru-RU')} ₽
+        </button>
+      `;
+
+      dom.orderModal.classList.add('open');
+      bindModalEvents(calc, deliveryFee, grandTotal);
+    }
+
+    function bindModalEvents(calc, deliveryFee, grandTotal) {
+      document.getElementById('closeModalBtn').onclick = () => dom.orderModal.classList.remove('open');
+
+      dom.modalSheetContent.querySelectorAll('[data-rec]').forEach(btn => {
+        btn.onclick = () => {
+          syncFormInputs();
+          state.orderForm.recipient = btn.dataset.rec;
+          openCheckoutModal();
+        };
+      });
+
+      dom.modalSheetContent.querySelectorAll('[data-del]').forEach(btn => {
+        btn.onclick = () => {
+          syncFormInputs();
+          state.orderForm.deliveryType = btn.dataset.del;
+          openCheckoutModal();
+        };
+      });
+
+      dom.modalSheetContent.querySelectorAll('[data-date]').forEach(btn => {
+        btn.onclick = () => {
+          syncFormInputs();
+          state.orderForm.date = btn.dataset.date;
+          openCheckoutModal();
+        };
+      });
+
+      dom.modalSheetContent.querySelectorAll('[data-slot]').forEach(btn => {
+        btn.onclick = () => {
+          syncFormInputs();
+          state.orderForm.slot = btn.dataset.slot;
+          openCheckoutModal();
+        };
+      });
+
+      document.getElementById('submitOrderBtn').onclick = () => {
+        syncFormInputs();
+        if (!state.orderForm.name.trim() || !state.orderForm.phone.trim()) {
+          alert('Пожалуйста, укажите ваше имя и номер телефона.');
+          return;
+        }
+        if (!state.orderForm.consent) {
+          alert('Необходимо согласие на обработку персональных данных.');
+          return;
+        }
+        showOrderConfirmation(calc, deliveryFee, grandTotal);
+      };
+    }
+
+    function syncFormInputs() {
+      const nameEl = document.getElementById('inpName');
+      const phoneEl = document.getElementById('inpPhone');
+      const recNameEl = document.getElementById('inpRecName');
+      const recPhoneEl = document.getElementById('inpRecPhone');
+      const addrEl = document.getElementById('inpAddress');
+      const consentEl = document.getElementById('inpConsent');
+
+      if (nameEl) state.orderForm.name = nameEl.value;
+      if (phoneEl) state.orderForm.phone = phoneEl.value;
+      if (recNameEl) state.orderForm.recipientName = recNameEl.value;
+      if (recPhoneEl) state.orderForm.recipientPhone = recPhoneEl.value;
+      if (addrEl) state.orderForm.address = addrEl.value;
+      if (consentEl) state.orderForm.consent = consentEl.checked;
+    }
+
+    // Integration Hook: Ready for Telegram Bot API / Google Sheets Webhook
+    async function sendOrderToWebhook(payload) {
+      console.log('[Webhook Payload Ready]:', JSON.stringify(payload, null, 2));
+      // Example production integration:
+      // await fetch('https://your-backend.ru/api/florist-order', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify(payload)
+      // });
+    }
+
+    function showOrderConfirmation(calc, deliveryFee, grandTotal) {
+      const orderNum = 'AB-' + Math.floor(1000 + Math.random() * 9000);
+      const f = state.orderForm;
+
+      const payload = {
+        orderId: orderNum,
+        createdAt: new Date().toISOString(),
+        customer: { name: f.name, phone: f.phone },
+        recipient: f.recipient === 'me'
+          ? { type: 'self' }
+          : { type: 'other', name: f.recipientName, phone: f.recipientPhone },
+        delivery: {
+          type: f.deliveryType,
+          address: f.deliveryType === 'courier' ? f.address : 'Самовывоз (ул. Пушкинская, 185)',
+          date: f.date,
+          slot: f.slot,
+          fee: deliveryFee
+        },
+        bouquet: {
+          stemsTotal: state.stems.length,
+          items: calc.grouped,
+          packaging: { texture: calc.texObj.name, color: calc.colObj.name },
+          postcard: state.postcardEnabled ? state.postcardText : null,
+          addons: calc.activeAddonsList.map(a => a.name)
+        },
+        totalRub: grandTotal
+      };
+
+      sendOrderToWebhook(payload);
+
+      const tgMessage = [
+        `🌸 НОВЫЙ ЗАКАЗ #${orderNum}`,
+        `👤 Заказчик: ${f.name} (${f.phone})`,
+        f.recipient === 'other' ? `🎁 Получатель: ${f.recipientName} (${f.recipientPhone})` : `🎁 Получатель: Заказчик`,
+        `🚚 ${f.deliveryType === 'courier' ? `Курьер: ${f.address || 'уточнить'}` : 'Самовывоз из салона'}`,
+        `🕒 ${f.date}, ${f.slot}`,
+        `──────────────`,
+        ...calc.grouped.map(g => `• ${g.name} (${g.swatchName}) × ${g.count}`),
+        `🎀 Упаковка: ${calc.texObj.name} (${calc.colObj.name})`,
+        state.postcardEnabled ? `💌 Открытка: «${state.postcardText}»` : null,
+        `💰 ИТОГО: ${grandTotal.toLocaleString('ru-RU')} ₽`
+      ].filter(Boolean).join('\n');
+
+      dom.modalSheetContent.innerHTML = `
+        <div style="text-align:center;padding:10px 0 16px;">
+          <div style="width:52px;height:52px;border-radius:50%;background:var(--accent-sage-light);color:var(--accent-sage);font-size:24px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;">✓</div>
+          <div class="sheet-title">Заявка #${orderNum} принята</div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-top:4px;">
+            Флорист уже получил схему вашей сборки и свяжется в течение 10 минут.
+          </p>
+        </div>
+
+        <div class="section-label">Уведомление для флориста (Telegram Bot)</div>
+        <div class="tg-preview">${tgMessage}</div>
+
+        <button class="cta-btn" style="width:100%;margin-top:16px;" id="doneBtn">Вернуться в конструктор</button>
+      `;
+
+      document.getElementById('doneBtn').onclick = () => {
+        dom.orderModal.classList.remove('open');
+      };
+    }
+
+    /* ==========================================================================
+       10. EVENT LISTENERS & INITIALIZATION
+       ========================================================================== */
+    dom.navTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.nav-tab');
+      if (!btn) return;
+      state.activeTab = btn.dataset.tab;
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t === btn));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${state.activeTab}`));
+    });
+
+    dom.flowerFilters.addEventListener('click', (e) => {
+      const pill = e.target.closest('.filter-pill');
+      if (!pill) return;
+      state.flowerFilter = pill.dataset.cat;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p === pill));
+      renderFlowerCatalog();
+    });
+
+    dom.flowerCatalog.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const { action, flower, idx } = btn.dataset;
+      if (action === 'swatch') {
+        state.selectedSwatches[flower] = Number(idx);
+        renderFlowerCatalog();
+      } else if (action === 'inc') {
+        addFlowerStem(flower);
+      } else if (action === 'dec') {
+        removeFlowerStem(flower);
+      }
+    });
+
+    dom.textureGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-tex]');
+      if (!card) return;
+      state.wrapTexture = card.dataset.tex;
+      renderPackagingTab();
+      renderBouquetCanvas(false);
+      updateTotalsAndSummary();
+    });
+
+    dom.wrapColorsGrid.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-col]');
+      if (!item) return;
+      state.wrapColor = item.dataset.col;
+      if (state.wrapTexture === 'none') state.wrapTexture = 'matte';
+      renderPackagingTab();
+      renderBouquetCanvas(false);
+      updateTotalsAndSummary();
+    });
+
+    dom.postcardSwitch.addEventListener('click', () => {
+      state.postcardEnabled = !state.postcardEnabled;
+      renderExtrasTab();
+      updateTotalsAndSummary();
+    });
+
+    dom.postcardTextInput.addEventListener('input', (e) => {
+      state.postcardText = e.target.value;
+      dom.cardPreviewText.textContent = state.postcardText;
+      dom.cardPreviewTag.classList.toggle('hidden', !state.postcardEnabled || !state.postcardText.trim());
+      updateTotalsAndSummary();
+    });
+
+    document.querySelectorAll('.phrase-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        state.postcardText = chip.dataset.phrase;
+        dom.postcardTextInput.value = state.postcardText;
+        renderExtrasTab();
+        updateTotalsAndSummary();
+      });
+    });
+
+    dom.addonsList.addEventListener('click', (e) => {
+      const row = e.target.closest('[data-addon]');
+      if (!row) return;
+      const id = row.dataset.addon;
+      if (state.selectedAddons.has(id)) {
+        state.selectedAddons.delete(id);
+      } else {
+        state.selectedAddons.add(id);
+      }
+      renderExtrasTab();
+      renderBouquetCanvas(false);
+      updateTotalsAndSummary();
+    });
+
+    dom.autoArrangeBtn.addEventListener('click', () => autoArrangeStems(false));
+
+    dom.dragModeBtn.addEventListener('click', () => {
+      state.dragEnabled = !state.dragEnabled;
+      dom.dragModeBtn.classList.toggle('active', state.dragEnabled);
+      dom.dragModeBtn.innerHTML = `<span>✥</span> Ручная правка: ${state.dragEnabled ? 'ВКЛ' : 'ВЫКЛ'}`;
+    });
+
+    dom.resetBtn.addEventListener('click', () => {
+      state.stems = [];
+      state.postcardEnabled = false;
+      state.selectedAddons = new Set(['ribbon']);
+      renderFlowerCatalog();
+      renderExtrasTab();
+      renderBouquetCanvas(false);
+      updateTotalsAndSummary();
+    });
+
+    dom.openOrderBtn.addEventListener('click', openCheckoutModal);
+
+    dom.orderModal.addEventListener('click', (e) => {
+      if (e.target === dom.orderModal) dom.orderModal.classList.remove('open');
+    });
+
+    // Seed initial starter bouquet so canvas looks alive on first open
+    function initDemoBouquet() {
+      const starter = [
+        { flowerId: 'peony_rose', swatchIdx: 0, count: 3 },
+        { flowerId: 'spray_rose', swatchIdx: 1, count: 2 },
+        { flowerId: 'eustoma', swatchIdx: 0, count: 2 },
+        { flowerId: 'eucalyptus', swatchIdx: 0, count: 3 }
+      ];
+      starter.forEach(item => {
+        for (let i = 0; i < item.count; i++) {
+          state.stems.push({
+            uid: uidCounter++,
+            flowerId: item.flowerId,
+            swatchIdx: item.swatchIdx,
+            x: 0,
+            y: 0,
+            rot: 0,
+            isNew: false
+          });
+        }
+      });
+      autoArrangeStems(false);
+      renderFlowerCatalog();
+      renderPackagingTab();
+      renderExtrasTab();
+      updateTotalsAndSummary();
+    }
+
+    initDemoBouquet();
+  </script>
+</body>
+</html>
