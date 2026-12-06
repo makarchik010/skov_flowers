@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>L’Atelier Botanique — Конструктор букетов</title>
+  <title>L’Atelier Botanique — Конструктор авторских букетов | Ижевск</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -53,9 +53,51 @@
       box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
     }
 
+    /* Trust Top Bar */
+    .trust-strip {
+      background: var(--text-primary);
+      color: #F4F2EE;
+      font-size: 11px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .trust-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7ED389;
+      flex-shrink: 0;
+    }
+
+    .trust-link {
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      background: none;
+      border: none;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     /* Header */
     .app-header {
-      padding: 12px 18px 8px;
+      padding: 10px 16px 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -68,50 +110,59 @@
       font-size: 21px;
       font-weight: 600;
       letter-spacing: 0.02em;
+      line-height: 1.1;
     }
 
     .brand-sub {
-      font-size: 10px;
+      font-size: 10.5px;
       color: var(--text-secondary);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      margin-top: 2px;
     }
 
-    .reset-btn {
-      background: var(--bg-subtle);
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-pill-btn {
+      background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
-      color: var(--text-secondary);
-      font-size: 12px;
+      color: var(--text-primary);
+      font-size: 11.5px;
       font-weight: 500;
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 99px;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     /* Stage */
     .bouquet-stage {
       position: relative;
       flex-shrink: 0;
-      padding: 4px 16px 12px;
+      padding: 2px 14px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--bg-app) 75%);
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--bg-app) 76%);
       border-bottom: 1px solid var(--border-hairline);
     }
 
     .stats-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(8px);
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid var(--border-hairline);
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 99px;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-secondary);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .stats-pill strong { color: var(--text-primary); font-weight: 600; }
@@ -119,24 +170,30 @@
 
     .canvas-wrapper {
       position: relative;
-      width: 256px;
-      height: 256px;
+      width: 228px;
+      height: 228px;
       display: flex;
       align-items: center;
       justify-content: center;
-      touch-action: none;
       user-select: none;
+    }
+
+    .canvas-wrapper.drag-active {
+      touch-action: none;
     }
 
     #bouquetSvg { width: 100%; height: 100%; overflow: visible; }
 
     .flower-node {
-      cursor: grab;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .canvas-wrapper.drag-active .flower-node {
+      cursor: grab;
+    }
+
     .flower-node.dragging {
-      cursor: grabbing;
+      cursor: grabbing !important;
       transition: none !important;
       filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.28));
     }
@@ -149,33 +206,68 @@
 
     .flower-enter { animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
+    /* Postcard Tag (Hidden until explicitly enabled!) */
     .card-preview-tag {
       position: absolute;
-      bottom: 8px;
-      right: -8px;
+      bottom: 6px;
+      right: -10px;
       background: #FFFDF9;
-      border: 1px solid rgba(30, 32, 29, 0.12);
-      box-shadow: 0 6px 16px rgba(30, 32, 29, 0.1);
-      padding: 6px 10px;
+      border: 1px solid rgba(30, 32, 29, 0.14);
+      box-shadow: 0 6px 16px rgba(30, 32, 29, 0.12);
+      padding: 5px 9px;
       border-radius: 6px;
-      max-width: 118px;
+      max-width: 116px;
       transform: rotate(6deg);
       pointer-events: none;
-      transition: all 0.25s ease;
+      transition: all 0.22s ease;
     }
 
-    .card-preview-tag.hidden { opacity: 0; transform: rotate(6deg) scale(0.85); }
+    .card-preview-tag.hidden {
+      display: none;
+    }
     .card-preview-label { font-size: 8px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); display: block; }
-    .card-preview-text { font-family: var(--font-hand); font-size: 15px; line-height: 1.1; color: var(--text-primary); }
+    .card-preview-text { font-family: var(--font-hand); font-size: 14px; line-height: 1.1; color: var(--text-primary); }
+
+    /* Budget Presets Strip */
+    .presets-strip {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+      overflow-x: auto;
+      padding: 4px 2px 6px;
+      scrollbar-width: none;
+      justify-content: center;
+    }
+    .presets-strip::-webkit-scrollbar { display: none; }
+
+    .preset-pill {
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-size: 11px;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .preset-pill span {
+      display: block;
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+    .preset-pill.active {
+      border-color: var(--accent-sage);
+      background: var(--accent-sage-light);
+    }
 
     /* Stage Controls */
     .stage-controls {
       display: flex;
       gap: 6px;
-      margin-top: 6px;
       width: 100%;
       justify-content: center;
-      flex-wrap: wrap;
     }
 
     .control-chip {
@@ -185,25 +277,30 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: 99px;
-      padding: 6px 11px;
-      font-size: 11.5px;
+      padding: 5px 10px;
+      font-size: 11px;
       font-weight: 500;
-      color: var(--text-primary);
+      color: var(--text-secondary);
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
       transition: all 0.18s ease;
     }
 
-    .control-chip:active { transform: scale(0.96); }
-    .control-chip.primary-chip {
-      background: var(--text-primary);
-      color: #FFF;
-      border-color: var(--text-primary);
-    }
     .control-chip.active {
       background: var(--accent-sage-light);
       border-color: var(--accent-sage);
       color: var(--accent-sage-dark);
+      font-weight: 600;
+    }
+
+    .control-chip.highlight {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .control-chip:disabled {
+      opacity: 0.45;
+      cursor: default;
     }
 
     /* Tabs */
@@ -220,7 +317,7 @@
       position: relative;
       background: none;
       border: none;
-      padding: 12px 4px;
+      padding: 11px 4px;
       font-family: var(--font-sans);
       font-size: 13px;
       font-weight: 500;
@@ -255,7 +352,7 @@
     .panel-scroll {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 16px 96px;
+      padding: 12px 16px 96px;
     }
 
     .tab-pane { display: none; }
@@ -266,7 +363,7 @@
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
       scrollbar-width: none;
     }
     .filter-row::-webkit-scrollbar { display: none; }
@@ -276,7 +373,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: 99px;
-      padding: 6px 12px;
+      padding: 5px 11px;
       font-size: 12px;
       font-weight: 500;
       color: var(--text-secondary);
@@ -285,7 +382,7 @@
     .filter-pill.active { background: var(--text-primary); color: #FFF; border-color: var(--text-primary); }
 
     /* Flower Cards */
-    .flower-list { display: flex; flex-direction: column; gap: 10px; }
+    .flower-list { display: flex; flex-direction: column; gap: 9px; }
 
     .flower-card {
       position: relative;
@@ -299,8 +396,8 @@
     }
 
     .flower-thumb {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       border-radius: 14px;
       background: #FFFFFF;
       border: 1px solid var(--border-hairline);
@@ -309,7 +406,6 @@
       justify-content: center;
       flex-shrink: 0;
       overflow: hidden;
-      position: relative;
     }
 
     .flower-thumb img {
@@ -320,8 +416,8 @@
     }
 
     .flower-info { flex: 1; min-width: 0; }
-    .flower-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
-    .flower-meta { font-size: 12px; color: var(--text-secondary); margin-bottom: 7px; }
+    .flower-name { font-size: 13.5px; font-weight: 600; margin-bottom: 2px; }
+    .flower-meta { font-size: 11.5px; color: var(--text-secondary); margin-bottom: 6px; }
     .swatch-row { display: flex; align-items: center; gap: 6px; }
 
     .color-dot {
@@ -336,7 +432,7 @@
       box-shadow: 0 0 0 2px #FFF, 0 0 0 3.5px var(--text-primary);
     }
 
-    /* Stepper with Direct Numeric Input */
+    /* Stepper */
     .stepper-wrap {
       position: relative;
       display: flex;
@@ -499,10 +595,10 @@
     /* Bottom Bar */
     .bottom-bar {
       position: absolute; bottom: 0; left: 0; right: 0;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-hairline);
-      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      padding: 11px 16px calc(11px + env(safe-area-inset-bottom));
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       box-shadow: var(--shadow-float);
       z-index: 30;
@@ -513,12 +609,13 @@
 
     .cta-btn {
       background: var(--accent-sage); color: #FFF; border: none;
-      border-radius: 14px; padding: 13px 22px;
+      border-radius: 14px; padding: 13px 20px;
       font-family: var(--font-sans); font-size: 14px; font-weight: 600;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(84, 106, 86, 0.28);
+      white-space: nowrap;
     }
-    .cta-btn:disabled { background: #C4C7C0; box-shadow: none; cursor: not-allowed; }
+    .cta-btn:disabled { background: #B8BBB4; box-shadow: none; cursor: not-allowed; }
 
     /* Modals */
     .modal-backdrop {
@@ -531,7 +628,7 @@
     .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
 
     .modal-sheet {
-      width: 100%; max-height: 90dvh;
+      width: 100%; max-height: 92dvh;
       background: var(--bg-app);
       border-radius: 24px 24px 0 0;
       padding: 18px 18px 28px;
@@ -544,41 +641,59 @@
     .sheet-title { font-family: var(--font-serif); font-size: 24px; font-weight: 600; }
     .close-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--bg-subtle); font-size: 18px; cursor: pointer; }
 
-    .preset-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .preset-card:hover { border-color: var(--accent-sage); }
-    .preset-title { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
-    .preset-desc { font-size: 12px; color: var(--text-secondary); }
-    .preset-price { font-size: 14px; font-weight: 600; color: var(--accent-sage-dark); white-space: nowrap; margin-left: 12px; }
-
     .seg-control { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-subtle); padding: 3px; border-radius: 12px; margin-bottom: 12px; }
     .seg-btn { border: none; background: none; padding: 8px; border-radius: 9px; font-size: 13px; color: var(--text-secondary); cursor: pointer; }
     .seg-btn.active { background: #FFF; color: var(--text-primary); font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
     .form-group { margin-bottom: 12px; }
     .form-label { display: block; font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-bottom: 5px; }
-    .info-banner { background: var(--accent-sage-light); color: var(--accent-sage-dark); padding: 10px 12px; border-radius: 12px; font-size: 12px; line-height: 1.4; margin-bottom: 12px; }
+    .slot-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .slot-chip { background: #FFF; border: 1px solid var(--border-hairline); border-radius: 10px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+    .slot-chip.active { background: var(--accent-sage); color: #FFF; border-color: var(--accent-sage); }
+    .info-banner { background: var(--accent-sage-light); color: var(--accent-sage-dark); padding: 10px 12px; border-radius: 12px; font-size: 12px; line-height: 1.45; margin-bottom: 12px; }
+    .photo-guarantee-box {
+      background: #FFF;
+      border: 1px solid var(--accent-sage);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 12px 0;
+      cursor: pointer;
+    }
     .tg-preview { background: #1E242B; color: #E8EEF5; border-radius: 14px; padding: 12px; font-family: monospace; font-size: 11px; line-height: 1.45; white-space: pre-wrap; margin-top: 12px; }
+    .messenger-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .msg-btn {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px; border-radius: 12px; text-decoration: none;
+      font-size: 13px; font-weight: 600; background: #FFF; border: 1px solid var(--border-hairline); color: var(--text-primary);
+    }
   </style>
 </head>
 <body>
   <div class="app-shell">
+    <!-- Top Trust & Delivery Bar -->
+    <div class="trust-strip">
+      <div class="trust-left">
+        <span class="live-dot"></span>
+        <span>Ижевск · Доставка от 60 мин</span>
+      </div>
+      <button class="trust-link" id="openInfoBtn">О салоне и доставке</button>
+    </div>
+
+    <!-- Header -->
     <header class="app-header">
       <div>
         <div class="brand-title">L’Atelier Botanique</div>
-        <div class="brand-sub">Конструктор авторского букета</div>
+        <div class="brand-sub">Свежая поставка сегодня · 09:00–21:00</div>
       </div>
-      <button class="reset-btn" id="resetBtn">Сбросить</button>
+      <div class="header-actions">
+        <a href="tel:+73412000000" class="icon-pill-btn">📞 Позвонить</a>
+        <button class="icon-pill-btn" id="resetBtn" title="Очистить букет">Очистить</button>
+      </div>
     </header>
 
+    <!-- Bouquet Stage -->
     <section class="bouquet-stage">
       <div class="stats-pill">
         <span><strong id="stemCount">0</strong> стеблей</span>
@@ -605,25 +720,28 @@
           <g id="ribbonLayer"></g>
         </svg>
 
+        <!-- Hidden by default until toggled in Extras -->
         <div class="card-preview-tag hidden" id="cardPreviewTag">
           <span class="card-preview-label">Открытка</span>
           <div class="card-preview-text" id="cardPreviewText">Люблю тебя!</div>
         </div>
       </div>
 
+      <!-- Quick Budget Presets -->
+      <div class="presets-strip" id="presetsStrip"></div>
+
+      <!-- Manual Adjust Controls (Safe mobile default: drag OFF) -->
       <div class="stage-controls">
-        <button class="control-chip primary-chip" id="presetsBtn">
-          <span>✨</span> Собрать красивый букет
+        <button class="control-chip" id="dragModeBtn">
+          <span>✥</span> Двигать стебли вручную: ВЫКЛ
         </button>
-        <button class="control-chip" id="autoArrangeBtn">
+        <button class="control-chip" id="autoArrangeBtn" disabled>
           <span>✦</span> Подровнять
-        </button>
-        <button class="control-chip active" id="dragModeBtn">
-          <span>✥</span> Правка: ВКЛ
         </button>
       </div>
     </section>
 
+    <!-- Navigation Tabs -->
     <nav class="nav-tabs" id="navTabs">
       <button class="nav-tab active" data-tab="flowers">Цветы</button>
       <button class="nav-tab" data-tab="wrap">Упаковка</button>
@@ -631,6 +749,7 @@
       <button class="nav-tab" data-tab="summary">Состав <span class="tab-badge" id="summaryBadge">0</span></button>
     </nav>
 
+    <!-- Scrollable Constructor Panels -->
     <main class="panel-scroll">
       <div class="tab-pane active" id="tab-flowers">
         <div class="filter-row" id="flowerFilters">
@@ -677,14 +796,16 @@
       </div>
     </main>
 
+    <!-- Bottom Checkout Bar -->
     <footer class="bottom-bar">
       <div>
-        <div class="total-label" id="bottomSummaryLabel">0 шт.</div>
-        <div class="total-price" id="totalPriceDisplay">0 ₽</div>
+        <div class="total-label" id="bottomSummaryLabel">16 шт. · Пудровый</div>
+        <div class="total-price" id="totalPriceDisplay">5 390 ₽</div>
       </div>
-      <button class="cta-btn" id="openOrderBtn">Оформить заявку</button>
+      <button class="cta-btn" id="openOrderBtn">Заказать букет</button>
     </footer>
 
+    <!-- Bottom Sheet Modal -->
     <div class="modal-backdrop" id="orderModal">
       <div class="modal-sheet" id="modalSheetContent"></div>
     </div>
@@ -692,7 +813,7 @@
 
   <script>
     /* ==========================================================================
-       1. CATALOG (Фото в карточках выбора + чистый векторный рендер на букете)
+       1. CATALOG & PRESETS DATA
        ========================================================================== */
     const CATALOG = [
       {
@@ -801,52 +922,41 @@
       }
     ];
 
-    const FLORIST_PRESETS = [
+    const BUDGET_PRESETS = [
       {
-        id: 'tenderness',
-        title: '«Утренняя нежность»',
-        desc: '9 пионовидных роз, 4 эустомы, 4 ветки эвкалипта · пудровая калька',
+        id: 'compliment',
+        label: 'Комплимент',
+        sub: '~3 280 ₽ · 9 шт.',
+        wrapTexture: 'craft',
+        wrapColor: 'craft',
+        items: [
+          { flowerId: 'spray_rose', swatchIdx: 0, count: 4 },
+          { flowerId: 'chamomile', swatchIdx: 0, count: 3 },
+          { flowerId: 'eucalyptus', swatchIdx: 0, count: 2 }
+        ]
+      },
+      {
+        id: 'classic',
+        label: 'Хит продаж',
+        sub: '~5 710 ₽ · 16 шт.',
         wrapTexture: 'matte',
         wrapColor: 'powder',
         items: [
           { flowerId: 'peony_rose', swatchIdx: 0, count: 9 },
-          { flowerId: 'eustoma', swatchIdx: 0, count: 4 },
+          { flowerId: 'eustoma', swatchIdx: 0, count: 3 },
           { flowerId: 'eucalyptus', swatchIdx: 0, count: 4 }
         ]
       },
       {
-        id: 'wow51',
-        title: '«Монобукет 51 пионовидная роза»',
-        desc: 'Плотный купол из 51 розы Охара · молочная упаковка',
+        id: 'wow',
+        label: 'Вау-эффект',
+        sub: '~10 470 ₽ · 25 шт.',
         wrapTexture: 'tissue',
         wrapColor: 'milk',
         items: [
-          { flowerId: 'peony_rose', swatchIdx: 0, count: 51 }
-        ]
-      },
-      {
-        id: 'cloud',
-        title: '«Облако с гортензией»',
-        desc: '3 голубые гортензии, 5 персиковых роз, 4 ромашки, эвкалипт',
-        wrapTexture: 'matte',
-        wrapColor: 'milk',
-        items: [
           { flowerId: 'hydrangea', swatchIdx: 0, count: 3 },
-          { flowerId: 'spray_rose', swatchIdx: 0, count: 5 },
-          { flowerId: 'chamomile', swatchIdx: 0, count: 4 },
-          { flowerId: 'eucalyptus', swatchIdx: 0, count: 4 }
-        ]
-      },
-      {
-        id: 'berry_chic',
-        title: '«Ягодный бархат»',
-        desc: '9 малиновых и 6 пудровых роз, 6 гвоздик, графитовая упаковка',
-        wrapTexture: 'matte',
-        wrapColor: 'graphite',
-        items: [
-          { flowerId: 'peony_rose', swatchIdx: 1, count: 9 },
-          { flowerId: 'peony_rose', swatchIdx: 0, count: 6 },
-          { flowerId: 'carnation', swatchIdx: 0, count: 6 },
+          { flowerId: 'peony_rose', swatchIdx: 0, count: 12 },
+          { flowerId: 'matthiola', swatchIdx: 0, count: 6 },
           { flowerId: 'eucalyptus', swatchIdx: 0, count: 4 }
         ]
       }
@@ -880,7 +990,9 @@
     const state = {
       activeTab: 'flowers',
       flowerFilter: 'all',
-      dragEnabled: true,
+      activePresetId: 'classic',
+      dragEnabled: false,     // По умолчанию ВЫКЛ для безопасного скролла с телефона
+      isManuallyShifted: false,
       selectedSwatches: {
         peony_rose: 0, spray_rose: 0, hydrangea: 0, eustoma: 0,
         carnation: 0, matthiola: 0, chamomile: 0, eucalyptus: 0
@@ -893,7 +1005,8 @@
       selectedAddons: new Set(['ribbon']),
       orderForm: {
         recipient: 'me', name: '', phone: '', recipientName: '', recipientPhone: '',
-        deliveryType: 'courier', address: '', date: 'Сегодня', slot: '15:00–18:00', consent: true
+        deliveryType: 'courier', address: '', date: 'Сегодня', slot: '15:00–18:00',
+        sendPhotoBefore: true, consent: true
       }
     };
 
@@ -903,16 +1016,18 @@
       stemCount: document.getElementById('stemCount'),
       bouquetFormat: document.getElementById('bouquetFormat'),
       bouquetDiameter: document.getElementById('bouquetDiameter'),
+      canvasWrapper: document.getElementById('canvasWrapper'),
       bouquetSvg: document.getElementById('bouquetSvg'),
       wrapLayer: document.getElementById('wrapLayer'),
       flowersLayer: document.getElementById('flowersLayer'),
       ribbonLayer: document.getElementById('ribbonLayer'),
       cardPreviewTag: document.getElementById('cardPreviewTag'),
       cardPreviewText: document.getElementById('cardPreviewText'),
-      presetsBtn: document.getElementById('presetsBtn'),
+      presetsStrip: document.getElementById('presetsStrip'),
       autoArrangeBtn: document.getElementById('autoArrangeBtn'),
       dragModeBtn: document.getElementById('dragModeBtn'),
       resetBtn: document.getElementById('resetBtn'),
+      openInfoBtn: document.getElementById('openInfoBtn'),
       navTabs: document.getElementById('navTabs'),
       summaryBadge: document.getElementById('summaryBadge'),
       flowerFilters: document.getElementById('flowerFilters'),
@@ -932,7 +1047,7 @@
     };
 
     /* ==========================================================================
-       3. VECTOR BUD RENDERER (Чистые объёмные SVG-цветы для схемы букета)
+       3. VECTOR BUD RENDERER (Чистый купол на схеме)
        ========================================================================== */
     function renderBudMarkup(flower, swatch, scale = 1) {
       const size = flower.baseSize * scale;
@@ -1012,7 +1127,6 @@
         `;
       }
 
-      // Пионовидная роза Охара (по умолчанию)
       return `
         <g transform="scale(${(size / 44).toFixed(2)})">
           <circle cx="0" cy="0" r="21" fill="${swatch.main}"/>
@@ -1029,6 +1143,9 @@
        ========================================================================== */
     function autoArrangeStems(animate = false) {
       const total = state.stems.length;
+      state.isManuallyShifted = false;
+      updateStageControlButtons();
+
       if (total === 0) { renderBouquetCanvas(false); return; }
 
       const roleOrder = { focal: 1, medium: 2, greenery: 3 };
@@ -1084,8 +1201,8 @@
 
       if (total === 0) {
         dom.flowersLayer.innerHTML = `
-          <text x="0" y="-4" text-anchor="middle" font-size="12" fill="#8C8F87">Добавьте цветы ниже</text>
-          <text x="0" y="14" text-anchor="middle" font-size="11" fill="#A6A9A1">или нажмите «Собрать красивый букет»</text>
+          <text x="0" y="-4" text-anchor="middle" font-size="12" fill="#8C8F87">Выберите готовый вариант ниже</text>
+          <text x="0" y="14" text-anchor="middle" font-size="11" fill="#A6A9A1">или добавьте цветы поштучно</text>
         `;
       } else {
         const renderOrder = [...state.stems].sort((a, b) => {
@@ -1134,8 +1251,16 @@
       dom.bouquetDiameter.textContent = diam;
     }
 
+    function updateStageControlButtons() {
+      dom.canvasWrapper.classList.toggle('drag-active', state.dragEnabled);
+      dom.dragModeBtn.classList.toggle('active', state.dragEnabled);
+      dom.dragModeBtn.innerHTML = `<span>✥</span> Двигать стебли вручную: ${state.dragEnabled ? 'ВКЛ' : 'ВЫКЛ'}`;
+      dom.autoArrangeBtn.disabled = !state.isManuallyShifted;
+      dom.autoArrangeBtn.classList.toggle('highlight', state.isManuallyShifted);
+    }
+
     /* ==========================================================================
-       5. DRAG-AND-DROP
+       5. SAFE MOBILE DRAG-AND-DROP
        ========================================================================== */
     let activeDrag = null;
     dom.bouquetSvg.addEventListener('pointerdown', (e) => {
@@ -1160,6 +1285,10 @@
       activeDrag.stem.x = nx;
       activeDrag.stem.y = ny;
       activeDrag.node.setAttribute('transform', `translate(${nx.toFixed(1)}, ${ny.toFixed(1)})`);
+      if (!state.isManuallyShifted) {
+        state.isManuallyShifted = true;
+        updateStageControlButtons();
+      }
     });
 
     const stopDrag = () => { if (activeDrag) { activeDrag.node.classList.remove('dragging'); activeDrag = null; } };
@@ -1172,8 +1301,39 @@
     }
 
     /* ==========================================================================
-       6. CATALOG (С твоими реальными фотографиями + fallback на SVG)
+       6. PRESETS & CATALOG RENDERING
        ========================================================================== */
+    function renderBudgetPresets() {
+      dom.presetsStrip.innerHTML = BUDGET_PRESETS.map(p => `
+        <button class="preset-pill ${state.activePresetId === p.id ? 'active' : ''}" data-preset-id="${p.id}">
+          <strong>${p.label}</strong>
+          <span>${p.sub}</span>
+        </button>
+      `).join('');
+    }
+
+    function applyPreset(presetId) {
+      const preset = BUDGET_PRESETS.find(p => p.id === presetId);
+      if (!preset) return;
+      state.activePresetId = presetId;
+      state.stems = [];
+      state.wrapTexture = preset.wrapTexture;
+      state.wrapColor = preset.wrapColor;
+
+      preset.items.forEach(it => {
+        state.selectedSwatches[it.flowerId] = it.swatchIdx;
+        for (let i = 0; i < it.count; i++) {
+          state.stems.push({ uid: uidCounter++, flowerId: it.flowerId, swatchIdx: it.swatchIdx, x: 0, y: 0, rot: 0 });
+        }
+      });
+
+      renderBudgetPresets();
+      autoArrangeStems(false);
+      renderFlowerCatalog();
+      renderPackagingTab();
+      updateTotalsAndSummary();
+    }
+
     function renderFlowerCatalog() {
       const items = state.flowerFilter === 'all' ? CATALOG : CATALOG.filter(f => f.category === state.flowerFilter);
       dom.flowerCatalog.innerHTML = items.map(flower => {
@@ -1216,6 +1376,9 @@
       const diff = clamped - current;
       if (diff === 0) return;
 
+      state.activePresetId = null;
+      renderBudgetPresets();
+
       if (diff > 0) {
         for (let i = 0; i < diff; i++) {
           state.stems.push({ uid: uidCounter++, flowerId, swatchIdx: swIdx, x: 0, y: 0, rot: 0, isNew: diff === 1 });
@@ -1247,55 +1410,8 @@
       setTimeout(() => b.remove(), 700);
     }
 
-    function openPresetsModal() {
-      dom.modalSheetContent.innerHTML = `
-        <div class="sheet-header">
-          <div class="sheet-title">Рецепты флориста</div>
-          <button class="close-btn" id="closePresetsBtn">✕</button>
-        </div>
-        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:14px;">
-          Выберите готовую гармоничную сборку — потом её можно доработать вручную.
-        </p>
-        ${FLORIST_PRESETS.map(p => {
-          let sum = (WRAP_TEXTURES.find(t => t.id === p.wrapTexture)?.price || 0);
-          p.items.forEach(it => { sum += (CATALOG.find(f => f.id === it.flowerId)?.price || 0) * it.count; });
-          return `
-            <div class="preset-card" data-preset="${p.id}">
-              <div>
-                <div class="preset-title">${p.title}</div>
-                <div class="preset-desc">${p.desc}</div>
-              </div>
-              <div class="preset-price">${sum.toLocaleString('ru-RU')} ₽</div>
-            </div>
-          `;
-        }).join('')}
-      `;
-      dom.orderModal.classList.add('open');
-      document.getElementById('closePresetsBtn').onclick = () => dom.orderModal.classList.remove('open');
-      dom.modalSheetContent.querySelectorAll('[data-preset]').forEach(card => {
-        card.onclick = () => {
-          const preset = FLORIST_PRESETS.find(p => p.id === card.dataset.preset);
-          if (!preset) return;
-          state.stems = [];
-          state.wrapTexture = preset.wrapTexture;
-          state.wrapColor = preset.wrapColor;
-          preset.items.forEach(it => {
-            state.selectedSwatches[it.flowerId] = it.swatchIdx;
-            for (let i = 0; i < it.count; i++) {
-              state.stems.push({ uid: uidCounter++, flowerId: it.flowerId, swatchIdx: it.swatchIdx, x: 0, y: 0, rot: 0 });
-            }
-          });
-          autoArrangeStems(false);
-          renderFlowerCatalog();
-          renderPackagingTab();
-          updateTotalsAndSummary();
-          dom.orderModal.classList.remove('open');
-        };
-      });
-    }
-
     /* ==========================================================================
-       7. PACKAGING, EXTRAS, SUMMARY & CHECKOUT
+       7. PACKAGING, EXTRAS & SUMMARY
        ========================================================================== */
     function renderPackagingTab() {
       dom.textureGrid.innerHTML = WRAP_TEXTURES.map(t => `
@@ -1353,7 +1469,15 @@
       dom.summaryBadge.textContent = n;
       dom.totalPriceDisplay.textContent = `${c.subtotal.toLocaleString('ru-RU')} ₽`;
       dom.bottomSummaryLabel.textContent = `${n} шт. · ${c.tex.id === 'none' ? 'Без упаковки' : c.col.name}`;
-      dom.openOrderBtn.disabled = n === 0;
+
+      // Блокируем кнопку, если меньше 3 стеблей, с понятной подсказкой
+      if (n < 3) {
+        dom.openOrderBtn.disabled = true;
+        dom.openOrderBtn.textContent = `Выберите от 3 стеблей`;
+      } else {
+        dom.openOrderBtn.disabled = false;
+        dom.openOrderBtn.textContent = `Заказать букет`;
+      }
 
       dom.summaryContent.innerHTML = n === 0
         ? `<div style="text-align:center;padding:16px;color:var(--text-secondary);font-size:13px;">Букет пуст.</div>`
@@ -1367,47 +1491,144 @@
         `;
     }
 
+    /* ==========================================================================
+       8. TRUST & SALON INFO MODAL + CHECKOUT MODAL
+       ========================================================================== */
+    function openSalonInfoModal() {
+      dom.modalSheetContent.innerHTML = `
+        <div class="sheet-header">
+          <div class="sheet-title">О салоне и доставке</div>
+          <button class="close-btn" id="closeInfoBtn">✕</button>
+        </div>
+        <div class="info-banner">
+          <strong>Цветочная студия L’Atelier Botanique</strong><br>
+          г. Ижевск, ул. Пушкинская, 185 · Ежедневно 09:00–21:00<br>
+          Прямые поставки цветов 3 раза в неделю (Эквадор, Голландия, Россия).
+        </div>
+        <div class="card-box">
+          <div class="section-label">Условия доставки по Ижевску</div>
+          <div class="summary-row"><span>При заказе от 5 000 ₽</span><strong style="color:var(--accent-sage-dark);">Бесплатно</strong></div>
+          <div class="summary-row"><span>По городу (от 60 минут)</span><strong>350 ₽</strong></div>
+          <div class="summary-row"><span>Самовывоз из студии</span><strong>Бесплатно</strong></div>
+        </div>
+        <div class="card-box" style="margin-bottom:0;">
+          <div class="section-label">Гарантия «Ожидание / Реальность»</div>
+          <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.45;">
+            Схема в конструкторе показывает точный состав, палитру и масштаб букета. Перед отправкой курьера флорист обязательно присылает вам живое фото и видео готовой композиции на согласование.
+          </p>
+        </div>
+        <div class="messenger-row">
+          <a href="https://t.me/" target="_blank" class="msg-btn">✈️ Написать в Telegram</a>
+          <a href="tel:+73412000000" class="msg-btn">📞 +7 (3412) 00-00-00</a>
+        </div>
+      `;
+      dom.orderModal.classList.add('open');
+      document.getElementById('closeInfoBtn').onclick = () => dom.orderModal.classList.remove('open');
+    }
+
     function openCheckoutModal() {
       const c = calculateTotals();
       const f = state.orderForm;
-      const fee = f.deliveryType === 'pickup' ? 0 : (c.subtotal >= 5000 ? 0 : 450);
+      const fee = f.deliveryType === 'pickup' ? 0 : (c.subtotal >= 5000 ? 0 : 350);
       const total = c.subtotal + fee;
 
       dom.modalSheetContent.innerHTML = `
-        <div class="sheet-header"><div class="sheet-title">Оформление заказа</div><button class="close-btn" id="closeModalBtn">✕</button></div>
+        <div class="sheet-header"><div class="sheet-title">Заказать букет</div><button class="close-btn" id="closeModalBtn">✕</button></div>
+
         <div class="seg-control">
-          <button class="seg-btn ${f.deliveryType === 'courier' ? 'active' : ''}" data-del="courier">Курьером</button>
+          <button class="seg-btn ${f.recipient === 'me' ? 'active' : ''}" data-rec="me">Получу я</button>
+          <button class="seg-btn ${f.recipient === 'other' ? 'active' : ''}" data-rec="other">В подарок другому</button>
+        </div>
+
+        <div class="form-group"><label class="form-label">Ваше имя</label><input type="text" class="text-input" id="inpName" value="${f.name}" placeholder="Имя"></div>
+        <div class="form-group"><label class="form-label">Ваш телефон</label><input type="tel" class="text-input" id="inpPhone" value="${f.phone}" placeholder="+7 (999) 000-00-00"></div>
+
+        ${f.recipient === 'other' ? `
+          <div class="form-group"><label class="form-label">Имя получателя</label><input type="text" class="text-input" id="inpRecName" value="${f.recipientName}" placeholder="Кому вручить букет"></div>
+          <div class="form-group"><label class="form-label">Телефон получателя</label><input type="tel" class="text-input" id="inpRecPhone" value="${f.recipientPhone}" placeholder="+7 (999) 000-00-00"></div>
+        ` : ''}
+
+        <div class="seg-control">
+          <button class="seg-btn ${f.deliveryType === 'courier' ? 'active' : ''}" data-del="courier">Курьером по Ижевску</button>
           <button class="seg-btn ${f.deliveryType === 'pickup' ? 'active' : ''}" data-del="pickup">Самовывоз</button>
         </div>
-        <div class="form-group"><label class="form-label">Ваше имя</label><input type="text" class="text-input" id="inpName" value="${f.name}" placeholder="Имя"></div>
-        <div class="form-group"><label class="form-label">Телефон</label><input type="tel" class="text-input" id="inpPhone" value="${f.phone}" placeholder="+7 (999) 000-00-00"></div>
-        ${f.deliveryType === 'courier' ? `<div class="form-group"><label class="form-label">Адрес доставки</label><input type="text" class="text-input" id="inpAddr" value="${f.address}" placeholder="Улица, дом, квартира"></div>` : `<div class="info-banner">Самовывоз: ул. Пушкинская, 185 · Ежедневно 09:00–21:00</div>`}
-        <button class="cta-btn" style="width:100%;margin-top:8px;" id="submitOrderBtn">Подтвердить · ${total.toLocaleString('ru-RU')} ₽</button>
+
+        ${f.deliveryType === 'courier' ? `
+          <div class="form-group">
+            <label class="form-label">Адрес доставки</label>
+            <input type="text" class="text-input" id="inpAddr" value="${f.address}" placeholder="Улица, дом, подъезд, квартира">
+            <div style="font-size:11px;color:var(--accent-sage-dark);margin-top:4px;">
+              ${fee === 0 ? '✓ Бесплатная доставка (заказ от 5 000 ₽)' : 'Доставка по городу: 350 ₽ (бесплатно от 5 000 ₽)'}
+            </div>
+          </div>
+        ` : `<div class="info-banner">Самовывоз: г. Ижевск, ул. Пушкинская, 185 · Сборка за 30 минут</div>`}
+
+        <div class="form-group">
+          <label class="form-label">Дата и время</label>
+          <div class="slot-grid" style="margin-bottom:6px;">
+            ${['Сегодня', 'Завтра', 'Другая дата'].map(d => `<button class="slot-chip ${f.date === d ? 'active' : ''}" data-date="${d}">${d}</button>`).join('')}
+          </div>
+          <div class="slot-grid">
+            ${['Как можно скорее', '09:00–12:00', '12:00–15:00', '15:00–18:00', '18:00–21:00'].map(s => `<button class="slot-chip ${f.slot === s ? 'active' : ''}" data-slot="${s}">${s}</button>`).join('')}
+          </div>
+        </div>
+
+        <label class="photo-guarantee-box">
+          <input type="checkbox" id="inpPhotoBefore" ${f.sendPhotoBefore ? 'checked' : ''} style="margin-top:3px;">
+          <div style="font-size:12px;line-height:1.35;">
+            <strong>Прислать фото готового букета перед доставкой</strong><br>
+            <span style="color:var(--text-secondary);">Флорист соберёт букет по вашему эскизу и отправит фото в мессенджер перед выездом курьера.</span>
+          </div>
+        </label>
+
+        <button class="cta-btn" style="width:100%;" id="submitOrderBtn">Заказать букет · ${total.toLocaleString('ru-RU')} ₽</button>
       `;
+
       dom.orderModal.classList.add('open');
       document.getElementById('closeModalBtn').onclick = () => dom.orderModal.classList.remove('open');
-      dom.modalSheetContent.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { state.orderForm.deliveryType = b.dataset.del; openCheckoutModal(); });
+
+      const sync = () => {
+        state.orderForm.name = document.getElementById('inpName')?.value || '';
+        state.orderForm.phone = document.getElementById('inpPhone')?.value || '';
+        if (document.getElementById('inpRecName')) state.orderForm.recipientName = document.getElementById('inpRecName').value;
+        if (document.getElementById('inpRecPhone')) state.orderForm.recipientPhone = document.getElementById('inpRecPhone').value;
+        if (document.getElementById('inpAddr')) state.orderForm.address = document.getElementById('inpAddr').value;
+        state.orderForm.sendPhotoBefore = document.getElementById('inpPhotoBefore')?.checked ?? true;
+      };
+
+      dom.modalSheetContent.querySelectorAll('[data-rec]').forEach(b => b.onclick = () => { sync(); state.orderForm.recipient = b.dataset.rec; openCheckoutModal(); });
+      dom.modalSheetContent.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { sync(); state.orderForm.deliveryType = b.dataset.del; openCheckoutModal(); });
+      dom.modalSheetContent.querySelectorAll('[data-date]').forEach(b => b.onclick = () => { sync(); state.orderForm.date = b.dataset.date; openCheckoutModal(); });
+      dom.modalSheetContent.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { sync(); state.orderForm.slot = b.dataset.slot; openCheckoutModal(); });
+
       document.getElementById('submitOrderBtn').onclick = () => {
-        state.orderForm.name = document.getElementById('inpName').value;
-        state.orderForm.phone = document.getElementById('inpPhone').value;
-        const addrEl = document.getElementById('inpAddr');
-        if (addrEl) state.orderForm.address = addrEl.value;
-        if (!state.orderForm.name || !state.orderForm.phone) return alert('Укажите имя и телефон');
+        sync();
+        if (!state.orderForm.name.trim() || !state.orderForm.phone.trim()) return alert('Укажите ваше имя и телефон');
         const id = 'AB-' + Math.floor(1000 + Math.random() * 9000);
         dom.modalSheetContent.innerHTML = `
           <div style="text-align:center;padding:12px 0;">
             <div class="sheet-title">Заказ #${id} принят ✓</div>
-            <p style="font-size:13px;color:var(--text-secondary);margin-top:6px;">Флорист уже получил состав и свяжется с вами.</p>
+            <p style="font-size:13px;color:var(--text-secondary);margin-top:6px;">
+              Флорист уже получил ваш эскиз и свяжется в течение 10 минут.
+            </p>
           </div>
-          <div class="tg-preview">🌸 ЗАКАЗ #${id}\n👤 ${state.orderForm.name} (${state.orderForm.phone})\n${c.grouped.map(g => `• ${g.name} (${g.swatchName}) × ${g.count}`).join('\n')}\n💰 Итого: ${total.toLocaleString('ru-RU')} ₽</div>
-          <button class="cta-btn" style="width:100%;margin-top:14px;" onclick="document.getElementById('orderModal').classList.remove('open')">Готово</button>
+          <div class="tg-preview">🌸 ЗАКАЗ #${id} (Ижевск)\n👤 ${state.orderForm.name} (${state.orderForm.phone})\n${state.orderForm.recipient === 'other' ? `🎁 Получатель: ${state.orderForm.recipientName} (${state.orderForm.recipientPhone})\n` : ''}🚚 ${state.orderForm.deliveryType === 'courier' ? `Курьер: ${state.orderForm.address || 'уточнить'}` : 'Самовывоз (Пушкинская, 185)'}\n🕒 ${state.orderForm.date}, ${state.orderForm.slot}\n📸 Фото перед отправкой: ${state.orderForm.sendPhotoBefore ? 'ДА' : 'Нет'}\n──────────────\n${c.grouped.map(g => `• ${g.name} (${g.swatchName}) × ${g.count}`).join('\n')}\n🎀 Упаковка: ${c.tex.name} (${c.col.name})\n${state.postcardEnabled ? `💌 Открытка: «${state.postcardText}»\n` : ''}💰 Итого: ${total.toLocaleString('ru-RU')} ₽</div>
+          <button class="cta-btn" style="width:100%;margin-top:14px;" onclick="document.getElementById('orderModal').classList.remove('open')">Вернуться в конструктор</button>
         `;
       };
     }
 
     /* ==========================================================================
-       8. EVENTS & INIT
+       9. EVENTS & INITIALIZATION
        ========================================================================== */
+    dom.openInfoBtn.addEventListener('click', openSalonInfoModal);
+
+    dom.presetsStrip.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-preset-id]');
+      if (!btn) return;
+      applyPreset(btn.dataset.presetId);
+    });
+
     dom.navTabs.addEventListener('click', (e) => {
       const b = e.target.closest('.nav-tab'); if (!b) return;
       state.activeTab = b.dataset.tab;
@@ -1459,30 +1680,30 @@
       renderExtrasTab(); renderBouquetCanvas(false); updateTotalsAndSummary();
     });
 
-    dom.presetsBtn.addEventListener('click', openPresetsModal);
     dom.autoArrangeBtn.addEventListener('click', () => autoArrangeStems(false));
     dom.dragModeBtn.addEventListener('click', () => {
       state.dragEnabled = !state.dragEnabled;
-      dom.dragModeBtn.classList.toggle('active', state.dragEnabled);
-      dom.dragModeBtn.innerHTML = `<span>✥</span> Правка: ${state.dragEnabled ? 'ВКЛ' : 'ВЫКЛ'}`;
+      updateStageControlButtons();
     });
-    dom.resetBtn.addEventListener('click', () => { state.stems = []; renderFlowerCatalog(); renderBouquetCanvas(false); updateTotalsAndSummary(); });
+
+    dom.resetBtn.addEventListener('click', () => {
+      state.stems = [];
+      state.activePresetId = null;
+      state.isManuallyShifted = false;
+      renderBudgetPresets();
+      updateStageControlButtons();
+      renderFlowerCatalog();
+      renderBouquetCanvas(false);
+      updateTotalsAndSummary();
+    });
+
     dom.openOrderBtn.addEventListener('click', openCheckoutModal);
     dom.orderModal.addEventListener('click', (e) => { if (e.target === dom.orderModal) dom.orderModal.classList.remove('open'); });
 
-    // Стартовый букет: 9 пионовидных роз + эустома + эвкалипт
-    [
-      { flowerId: 'peony_rose', swatchIdx: 0, count: 9 },
-      { flowerId: 'eustoma', swatchIdx: 0, count: 3 },
-      { flowerId: 'eucalyptus', swatchIdx: 0, count: 4 }
-    ].forEach(it => {
-      for (let i = 0; i < it.count; i++) state.stems.push({ uid: uidCounter++, flowerId: it.flowerId, swatchIdx: it.swatchIdx, x: 0, y: 0, rot: 0 });
-    });
-    autoArrangeStems(false);
-    renderFlowerCatalog();
-    renderPackagingTab();
+    // Инициализируем сразу с бестселлера ("Хит продаж")
+    applyPreset('classic');
     renderExtrasTab();
-    updateTotalsAndSummary();
+    updateStageControlButtons();
   </script>
 </body>
 </html>
