@@ -299,10 +299,11 @@
     }
 
     .flower-thumb {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 14px;
-      background: var(--bg-subtle);
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -691,7 +692,7 @@
 
   <script>
     /* ==========================================================================
-       1. CATALOG (Пути к PNG указаны в корне сайта рядом с index.html)
+       1. CATALOG (Фото в карточках выбора + чистый векторный рендер на букете)
        ========================================================================== */
     const CATALOG = [
       {
@@ -873,20 +874,6 @@
       { id: 'truffles', name: 'Конфеты ручной работы (9 шт.)', desc: 'Бельгийский шоколад с малиной', price: 790 }
     ];
 
-    const loadedPhotos = new Set();
-    CATALOG.forEach(flower => {
-      flower.swatches.forEach(sw => {
-        if (!sw.photo) return;
-        const img = new Image();
-        img.onload = () => {
-          loadedPhotos.add(sw.photo);
-          renderFlowerCatalog();
-          renderBouquetCanvas(false);
-        };
-        img.src = sw.photo;
-      });
-    });
-
     /* ==========================================================================
        2. STATE & DOM
        ========================================================================== */
@@ -945,15 +932,10 @@
     };
 
     /* ==========================================================================
-       3. REALISTIC BUD RENDERER (PNG из корня или объёмный SVG-фолбэк)
+       3. VECTOR BUD RENDERER (Чистые объёмные SVG-цветы для схемы букета)
        ========================================================================== */
     function renderBudMarkup(flower, swatch, scale = 1) {
       const size = flower.baseSize * scale;
-
-      if (swatch.photo && loadedPhotos.has(swatch.photo)) {
-        const half = size / 2;
-        return `<image href="${swatch.photo}" x="${-half}" y="${-half}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid meet" />`;
-      }
 
       if (flower.id === 'eucalyptus') {
         return `
@@ -981,7 +963,56 @@
         });
         return `<g transform="scale(${scale.toFixed(2)})">${florets}</g>`;
       }
+      if (flower.id === 'chamomile') {
+        let html = '';
+        [[-7, -5], [8, -4], [0, 8]].forEach(([cx, cy]) => {
+          let petals = '';
+          for (let a = 0; a < 360; a += 36) {
+            petals += `<ellipse cx="0" cy="-6.5" rx="2.1" ry="4.5" fill="#FFFFFF" stroke="#E0DDD5" stroke-width="0.4" transform="rotate(${a})"/>`;
+          }
+          html += `<g transform="translate(${cx},${cy})">${petals}<circle r="3.4" fill="${swatch.mid}" stroke="${swatch.inner}" stroke-width="0.5"/></g>`;
+        });
+        return `<g transform="scale(${scale.toFixed(2)})">${html}</g>`;
+      }
+      if (flower.id === 'matthiola') {
+        return `
+          <g transform="scale(${scale.toFixed(2)})">
+            <circle cx="-5" cy="-7" r="7.5" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.7"/>
+            <circle cx="6" cy="-4" r="7" fill="${swatch.mid}" stroke="${swatch.inner}" stroke-width="0.7"/>
+            <circle cx="-3" cy="6" r="7.5" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.7"/>
+            <circle cx="6" cy="7" r="6" fill="${swatch.mid}" stroke="${swatch.inner}" stroke-width="0.7"/>
+          </g>
+        `;
+      }
+      if (flower.id === 'spray_rose') {
+        return `
+          <g transform="scale(${scale.toFixed(2)})">
+            <g transform="translate(-7,-6)"><circle r="10" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.7"/><circle r="5" fill="${swatch.mid}"/></g>
+            <g transform="translate(8,-4)"><circle r="9.5" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.7"/><circle r="4.8" fill="${swatch.mid}"/></g>
+            <g transform="translate(0,8)"><circle r="10.5" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.7"/><circle r="5.2" fill="${swatch.mid}"/></g>
+          </g>
+        `;
+      }
+      if (flower.id === 'eustoma') {
+        return `
+          <g transform="scale(${scale.toFixed(2)})">
+            <path d="M0,-18 C10,-18 18,-8 14,2 C18,12 6,19 0,14 C-6,19 -18,12 -14,2 C-18,-8 -10,-18 0,-18 Z" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.8"/>
+            <path d="M0,-11 C6,-11 11,-4 8,2 C10,8 3,12 0,9 C-3,12 -10,8 -8,2 C-11,-4 -6,-11 0,-11 Z" fill="${swatch.mid}" opacity="0.65"/>
+            <circle cx="0" cy="0" r="2.8" fill="#7D8C5C"/>
+          </g>
+        `;
+      }
+      if (flower.id === 'carnation') {
+        return `
+          <g transform="scale(${scale.toFixed(2)})">
+            <circle cx="0" cy="0" r="17" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.9" stroke-dasharray="3 1.5"/>
+            <circle cx="0" cy="0" r="12" fill="${swatch.mid}" opacity="0.6" stroke="${swatch.inner}" stroke-width="0.7" stroke-dasharray="2.5 1.5"/>
+            <circle cx="0" cy="0" r="6" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.7"/>
+          </g>
+        `;
+      }
 
+      // Пионовидная роза Охара (по умолчанию)
       return `
         <g transform="scale(${(size / 44).toFixed(2)})">
           <circle cx="0" cy="0" r="21" fill="${swatch.main}"/>
@@ -1141,7 +1172,7 @@
     }
 
     /* ==========================================================================
-       6. CATALOG, QUANTITY INPUT & PRESETS
+       6. CATALOG (С твоими реальными фотографиями + fallback на SVG)
        ========================================================================== */
     function renderFlowerCatalog() {
       const items = state.flowerFilter === 'all' ? CATALOG : CATALOG.filter(f => f.category === state.flowerFilter);
@@ -1149,9 +1180,10 @@
         const swIdx = state.selectedSwatches[flower.id] || 0;
         const swatch = flower.swatches[swIdx];
         const count = state.stems.filter(s => s.flowerId === flower.id && s.swatchIdx === swIdx).length;
+        const fallbackSvg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-26 -26 52 52">${renderBudMarkup(flower, swatch, 0.92)}</svg>`);
 
-        const thumbHtml = (swatch.photo && loadedPhotos.has(swatch.photo))
-          ? `<img src="${swatch.photo}" alt="${flower.name}" />`
+        const thumbHtml = swatch.photo
+          ? `<img src="${swatch.photo}" alt="${flower.name}" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}'" />`
           : `<svg width="44" height="44" viewBox="-26 -26 52 52">${renderBudMarkup(flower, swatch, 0.92)}</svg>`;
 
         return `
