@@ -519,7 +519,7 @@
     }
     .cta-btn:disabled { background: #C4C7C0; box-shadow: none; cursor: not-allowed; }
 
-    /* Modals (Presets + Checkout) */
+    /* Modals */
     .modal-backdrop {
       position: absolute; inset: 0;
       background: rgba(24, 26, 23, 0.48);
@@ -553,7 +553,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: border-color 0.2s ease;
     }
     .preset-card:hover { border-color: var(--accent-sage); }
     .preset-title { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
@@ -565,11 +564,7 @@
     .seg-btn.active { background: #FFF; color: var(--text-primary); font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
     .form-group { margin-bottom: 12px; }
     .form-label { display: block; font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-bottom: 5px; }
-    .slot-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-    .slot-chip { background: #FFF; border: 1px solid var(--border-hairline); border-radius: 10px; padding: 7px 11px; font-size: 12px; cursor: pointer; }
-    .slot-chip.active { background: var(--accent-sage); color: #FFF; border-color: var(--accent-sage); }
     .info-banner { background: var(--accent-sage-light); color: var(--accent-sage-dark); padding: 10px 12px; border-radius: 12px; font-size: 12px; line-height: 1.4; margin-bottom: 12px; }
-    .checkbox-row { display: flex; align-items: flex-start; gap: 8px; font-size: 11px; color: var(--text-secondary); margin: 14px 0; cursor: pointer; }
     .tg-preview { background: #1E242B; color: #E8EEF5; border-radius: 14px; padding: 12px; font-family: monospace; font-size: 11px; line-height: 1.45; white-space: pre-wrap; margin-top: 12px; }
   </style>
 </head>
@@ -696,7 +691,7 @@
 
   <script>
     /* ==========================================================================
-       1. CATALOG (Поддержка реальных фото: положите PNG без фона в /assets/flowers/)
+       1. CATALOG (Пути к PNG указаны в корне сайта рядом с index.html)
        ========================================================================== */
     const CATALOG = [
       {
@@ -705,12 +700,12 @@
         category: 'roses',
         unit: '1 шт.',
         price: 390,
-        baseSize: 44,
+        baseSize: 48,
         role: 'focal',
         swatches: [
-          { name: 'Пудровый', main: '#F4C2C7', mid: '#E79CA6', inner: '#CE7280', photo: 'assets/flowers/peony_rose_powder.png' },
-          { name: 'Кремовый', main: '#FBF0E0', mid: '#EED3B3', inner: '#D5AE82', photo: 'assets/flowers/peony_rose_cream.png' },
-          { name: 'Малиновый', main: '#D64865', mid: '#B02846', inner: '#7E142C', photo: 'assets/flowers/peony_rose_berry.png' }
+          { name: 'Пудровый', main: '#F4C2C7', mid: '#E79CA6', inner: '#CE7280', photo: 'peony_rose_powder.png' },
+          { name: 'Малиновый', main: '#D64865', mid: '#B02846', inner: '#7E142C', photo: 'peony_rose_berry.png' },
+          { name: 'Кремовый', main: '#FBF0E0', mid: '#EED3B3', inner: '#D5AE82', photo: 'peony_rose_cream.png' }
         ]
       },
       {
@@ -719,12 +714,12 @@
         category: 'roses',
         unit: '1 ветка',
         price: 340,
-        baseSize: 38,
+        baseSize: 46,
         role: 'medium',
         swatches: [
-          { name: 'Нежно-розовый', main: '#FADADD', mid: '#EEABB3', inner: '#D6808B', photo: 'assets/flowers/spray_rose_pink.png' },
-          { name: 'Персиковый', main: '#FCD6BC', mid: '#EEAE86', inner: '#D48456', photo: 'assets/flowers/spray_rose_peach.png' },
-          { name: 'Белый', main: '#FFFFFF', mid: '#EFECE6', inner: '#D6D0C5', photo: 'assets/flowers/spray_rose_white.png' }
+          { name: 'Персиковый', main: '#FCD6BC', mid: '#EEAE86', inner: '#D48456', photo: 'spray_rose_peach.png' },
+          { name: 'Нежно-розовый', main: '#FADADD', mid: '#EEABB3', inner: '#D6808B', photo: 'spray_rose_pink.png' },
+          { name: 'Белый', main: '#FFFFFF', mid: '#EFECE6', inner: '#D6D0C5', photo: 'spray_rose_white.png' }
         ]
       },
       {
@@ -733,12 +728,12 @@
         category: 'volume',
         unit: '1 шапка',
         price: 690,
-        baseSize: 60,
+        baseSize: 64,
         role: 'focal',
         swatches: [
-          { name: 'Небесно-голубой', main: '#BDD8F4', mid: '#94BCE6', inner: '#6D99C9', photo: 'assets/flowers/hydrangea_blue.png' },
-          { name: 'Лавандовый', main: '#DACBEE', mid: '#B8A0D8', inner: '#9378B8', photo: 'assets/flowers/hydrangea_lavender.png' },
-          { name: 'Белоснежный', main: '#F9FAFB', mid: '#E4E9EE', inner: '#C5CED6', photo: 'assets/flowers/hydrangea_white.png' }
+          { name: 'Небесно-голубой', main: '#BDD8F4', mid: '#94BCE6', inner: '#6D99C9', photo: 'hydrangea_blue.png' },
+          { name: 'Лавандовый', main: '#DACBEE', mid: '#B8A0D8', inner: '#9378B8', photo: 'hydrangea_lavender.png' },
+          { name: 'Белоснежный', main: '#F9FAFB', mid: '#E4E9EE', inner: '#C5CED6', photo: 'hydrangea_white.png' }
         ]
       },
       {
@@ -747,11 +742,11 @@
         category: 'delicate',
         unit: '1 ветка',
         price: 290,
-        baseSize: 36,
+        baseSize: 44,
         role: 'medium',
         swatches: [
-          { name: 'Молочный', main: '#FAF6EE', mid: '#E8DEC9', inner: '#CFC0A3', photo: 'assets/flowers/eustoma_milk.png' },
-          { name: 'Сиреневый', main: '#DBC2E8', mid: '#B994CC', inner: '#946AA8', photo: 'assets/flowers/eustoma_lilac.png' }
+          { name: 'Молочный', main: '#FAF6EE', mid: '#E8DEC9', inner: '#CFC0A3', photo: 'eustoma_milk.png' },
+          { name: 'Сиреневый', main: '#DBC2E8', mid: '#B994CC', inner: '#946AA8', photo: 'eustoma_lilac.png' }
         ]
       },
       {
@@ -760,11 +755,35 @@
         category: 'delicate',
         unit: '1 шт.',
         price: 190,
-        baseSize: 36,
+        baseSize: 44,
         role: 'medium',
         swatches: [
-          { name: 'Пыльная роза', main: '#E4B8BB', mid: '#CC8E92', inner: '#A8666B', photo: 'assets/flowers/carnation_dusty.png' },
-          { name: 'Капучино', main: '#DCC6B6', mid: '#BD9E8A', inner: '#997762', photo: 'assets/flowers/carnation_cap.png' }
+          { name: 'Пыльная роза', main: '#E4B8BB', mid: '#CC8E92', inner: '#A8666B', photo: 'carnation_dusty.png' },
+          { name: 'Капучино', main: '#DCC6B6', mid: '#BD9E8A', inner: '#997762', photo: 'carnation_cap.png' }
+        ]
+      },
+      {
+        id: 'matthiola',
+        name: 'Маттиола ароматная',
+        category: 'delicate',
+        unit: '1 ветка',
+        price: 260,
+        baseSize: 46,
+        role: 'medium',
+        swatches: [
+          { name: 'Лаванда', main: '#C9B1E0', mid: '#A583C7', inner: '#7D5B9E', photo: 'matthiola_lavender.png' }
+        ]
+      },
+      {
+        id: 'chamomile',
+        name: 'Ромашка Танацетум',
+        category: 'delicate',
+        unit: '1 ветка',
+        price: 210,
+        baseSize: 46,
+        role: 'medium',
+        swatches: [
+          { name: 'Классическая', main: '#FFFFFF', mid: '#F2C138', inner: '#D4A11E', photo: 'chamomile_white.png' }
         ]
       },
       {
@@ -773,15 +792,14 @@
         category: 'greenery',
         unit: '1 ветка',
         price: 240,
-        baseSize: 44,
+        baseSize: 52,
         role: 'greenery',
         swatches: [
-          { name: 'Серебристо-зелёный', main: '#7E9B87', mid: '#63806C', inner: '#486350', photo: 'assets/flowers/eucalyptus.png' }
+          { name: 'Серебристо-зелёный', main: '#7E9B87', mid: '#63806C', inner: '#486350', photo: 'eucalyptus.png' }
         ]
       }
     ];
 
-    /* Готовые авторские рецепты флориста */
     const FLORIST_PRESETS = [
       {
         id: 'tenderness',
@@ -808,24 +826,24 @@
       {
         id: 'cloud',
         title: '«Облако с гортензией»',
-        desc: '3 голубые гортензии, 7 кремовых роз, 5 веток кустовой розы',
+        desc: '3 голубые гортензии, 5 персиковых роз, 4 ромашки, эвкалипт',
         wrapTexture: 'matte',
         wrapColor: 'milk',
         items: [
           { flowerId: 'hydrangea', swatchIdx: 0, count: 3 },
-          { flowerId: 'peony_rose', swatchIdx: 1, count: 7 },
-          { flowerId: 'spray_rose', swatchIdx: 2, count: 5 },
+          { flowerId: 'spray_rose', swatchIdx: 0, count: 5 },
+          { flowerId: 'chamomile', swatchIdx: 0, count: 4 },
           { flowerId: 'eucalyptus', swatchIdx: 0, count: 4 }
         ]
       },
       {
         id: 'berry_chic',
         title: '«Ягодный бархат»',
-        desc: '15 малиновых и пудровых роз, 6 гвоздик, графитовая упаковка',
+        desc: '9 малиновых и 6 пудровых роз, 6 гвоздик, графитовая упаковка',
         wrapTexture: 'matte',
         wrapColor: 'graphite',
         items: [
-          { flowerId: 'peony_rose', swatchIdx: 2, count: 9 },
+          { flowerId: 'peony_rose', swatchIdx: 1, count: 9 },
           { flowerId: 'peony_rose', swatchIdx: 0, count: 6 },
           { flowerId: 'carnation', swatchIdx: 0, count: 6 },
           { flowerId: 'eucalyptus', swatchIdx: 0, count: 4 }
@@ -855,7 +873,6 @@
       { id: 'truffles', name: 'Конфеты ручной работы (9 шт.)', desc: 'Бельгийский шоколад с малиной', price: 790 }
     ];
 
-    /* Проверка доступности реальных PNG-файлов (кешируется при старте) */
     const loadedPhotos = new Set();
     CATALOG.forEach(flower => {
       flower.swatches.forEach(sw => {
@@ -877,7 +894,10 @@
       activeTab: 'flowers',
       flowerFilter: 'all',
       dragEnabled: true,
-      selectedSwatches: { peony_rose: 0, spray_rose: 0, hydrangea: 0, eustoma: 0, carnation: 0, eucalyptus: 0 },
+      selectedSwatches: {
+        peony_rose: 0, spray_rose: 0, hydrangea: 0, eustoma: 0,
+        carnation: 0, matthiola: 0, chamomile: 0, eucalyptus: 0
+      },
       stems: [],
       wrapTexture: 'matte',
       wrapColor: 'powder',
@@ -925,19 +945,16 @@
     };
 
     /* ==========================================================================
-       3. REALISTIC BUD RENDERER (Реальное фото PNG или объёмный фолбэк)
+       3. REALISTIC BUD RENDERER (PNG из корня или объёмный SVG-фолбэк)
        ========================================================================== */
     function renderBudMarkup(flower, swatch, scale = 1) {
       const size = flower.baseSize * scale;
 
-      // Если реальный PNG загружен в /assets/flowers/ — рендерим живую фотографию!
       if (swatch.photo && loadedPhotos.has(swatch.photo)) {
         const half = size / 2;
         return `<image href="${swatch.photo}" x="${-half}" y="${-half}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid meet" />`;
       }
 
-      // Улучшенный многослойный фолбэк с объёмом (пока PNG не залиты на сервер)
-      const r = size / 2;
       if (flower.id === 'eucalyptus') {
         return `
           <g transform="scale(${scale.toFixed(2)})">
@@ -965,7 +982,6 @@
         return `<g transform="scale(${scale.toFixed(2)})">${florets}</g>`;
       }
 
-      // Многослойная объёмная роза / бутон
       return `
         <g transform="scale(${(size / 44).toFixed(2)})">
           <circle cx="0" cy="0" r="21" fill="${swatch.main}"/>
@@ -978,13 +994,12 @@
     }
 
     /* ==========================================================================
-       4. DENSE DOME PACKING (Плотный купол без дырки в центре!)
+       4. DENSE DOME PACKING
        ========================================================================== */
     function autoArrangeStems(animate = false) {
       const total = state.stems.length;
       if (total === 0) { renderBouquetCanvas(false); return; }
 
-      // Сортируем: крупные/фокусные заполняют центр и середину, зелень — по внешнему контуру
       const roleOrder = { focal: 1, medium: 2, greenery: 3 };
       const sorted = [...state.stems].sort((a, b) => {
         const fa = CATALOG.find(f => f.id === a.flowerId);
@@ -993,11 +1008,9 @@
       });
 
       const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-      // Максимальный радиус укладки: мягко растёт до 92px, но НИКОГДА не оставляет пустой центр
       const maxSpread = total === 1 ? 0 : Math.min(92, 24 + Math.sqrt(total) * 11.5);
 
       sorted.forEach((stem, idx) => {
-        // Ключевой фикс: равномерная плотность от 0 до maxSpread по квадратному корню из (idx / total)
         const normalizedR = total === 1 ? 0 : Math.sqrt((idx + 0.15) / total);
         const r = normalizedR * maxSpread;
         const theta = idx * goldenAngle;
@@ -1005,7 +1018,6 @@
         stem.x = Math.cos(theta) * r;
         stem.y = Math.sin(theta) * r;
         stem.rot = Math.round((theta * 57.3) % 360);
-        // Эффект 3D-купола: цветы в центре чуть крупнее (1.06), по краям чуть компактнее (0.86)
         stem.domeScale = 1.06 - normalizedR * 0.2;
       });
 
@@ -1018,11 +1030,9 @@
       const colorObj = WRAP_COLORS.find(c => c.id === state.wrapColor) || WRAP_COLORS[0];
       const hasWrap = state.wrapTexture !== 'none';
 
-      // Общий масштаб бутона адаптируется под количество стеблей, чтобы 51 роза ложилась плотной шапкой
       const crowdScale = total <= 7 ? 1.05 : Math.max(0.54, 1.15 - Math.sqrt(total) * 0.085);
       const bowlRadius = total === 0 ? 78 : Math.min(116, Math.max(84, 72 + Math.sqrt(total) * 6.5));
 
-      // 1. Упаковка
       if (!hasWrap) {
         dom.wrapLayer.innerHTML = `<circle cx="0" cy="0" r="${bowlRadius - 6}" fill="#EAE6DF" opacity="0.4" stroke="#D2CDC4" stroke-dasharray="4 4"/>`;
       } else {
@@ -1041,7 +1051,6 @@
         `;
       }
 
-      // 2. Цветы (сортировка слоёв: зелень внизу, центр купола — выше краёв для 3D-объёма)
       if (total === 0) {
         dom.flowersLayer.innerHTML = `
           <text x="0" y="-4" text-anchor="middle" font-size="12" fill="#8C8F87">Добавьте цветы ниже</text>
@@ -1053,10 +1062,7 @@
           const fb = CATALOG.find(f => f.id === b.flowerId);
           if (fa.role === 'greenery' && fb.role !== 'greenery') return -1;
           if (fb.role === 'greenery' && fa.role !== 'greenery') return 1;
-          // Чем ближе к центру, тем выше слой (эффект живого купола!)
-          const distA = Math.hypot(a.x, a.y);
-          const distB = Math.hypot(b.x, b.y);
-          return distB - distA;
+          return Math.hypot(b.x, b.y) - Math.hypot(a.x, a.y);
         });
 
         dom.flowersLayer.innerHTML = renderOrder.map(stem => {
@@ -1075,7 +1081,6 @@
         }).join('') + `<circle cx="0" cy="0" r="${bowlRadius - 4}" fill="url(#domeDepth)" pointer-events="none"/>`;
       }
 
-      // 3. Лента
       if (state.selectedAddons.has('ribbon') && total > 0) {
         dom.ribbonLayer.innerHTML = `
           <g transform="translate(0, ${bowlRadius - 4}) rotate(-6)">
@@ -1088,7 +1093,6 @@
         dom.ribbonLayer.innerHTML = '';
       }
 
-      // 4. Счётчики
       dom.stemCount.textContent = total;
       let format = 'Пустой букет', diam = 0;
       if (total > 0 && total <= 7) { format = 'Мини-комплимент'; diam = 20 + total * 2; }
