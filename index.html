@@ -140,6 +140,53 @@
       gap: 4px;
     }
 
+    /* Intro: explain the value before the constructor */
+    .intro-block {
+      width: 100%;
+      max-width: 620px;
+      text-align: center;
+      padding: 8px 12px 10px;
+    }
+    .intro-eyebrow {
+      display: inline-block;
+      color: var(--accent-sage-dark);
+      background: var(--accent-sage-light);
+      border-radius: 99px;
+      padding: 4px 9px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .intro-title {
+      font-family: var(--font-serif);
+      font-size: clamp(21px, 5vw, 29px);
+      line-height: 1.05;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      margin-bottom: 5px;
+    }
+    .intro-description {
+      color: var(--text-secondary);
+      font-size: 11px;
+      line-height: 1.45;
+      max-width: 440px;
+      margin: 0 auto 9px;
+    }
+    .intro-cta {
+      border: 0;
+      border-radius: 99px;
+      background: var(--accent-sage);
+      color: #fff;
+      min-height: 34px;
+      padding: 0 16px;
+      font: 600 11px var(--font-sans);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(84,106,86,.16);
+    }
+    .intro-cta:focus-visible { outline: 2px solid var(--accent-sage-dark); outline-offset: 3px; }
+
     /* Stage */
     .bouquet-stage {
       position: relative;
@@ -1064,6 +1111,12 @@
 
     <!-- Bouquet Stage -->
     <section class="bouquet-stage">
+      <div class="intro-block">
+        <span class="intro-eyebrow">Ваш букет · Ваш стиль</span>
+        <h1 class="intro-title">Создайте букет, который говорит за вас</h1>
+        <p class="intro-description">Выберите любимые цветы и оттенки, добавьте упаковку и декор — и сразу увидите состав и предварительную стоимость.</p>
+        <button class="intro-cta" id="startBuildingBtn" type="button">Собрать свой букет ↓</button>
+      </div>
       <div class="stats-pill">
         <span><strong id="stemCount">0</strong> стеблей</span>
         <span class="stats-dot"></span>
@@ -1398,6 +1451,7 @@
       dragModeBtn: document.getElementById('dragModeBtn'),
       resetBtn: document.getElementById('resetBtn'),
       openInfoBtn: document.getElementById('openInfoBtn'),
+      startBuildingBtn: document.getElementById('startBuildingBtn'),
       navTabs: document.getElementById('navTabs'),
       summaryBadge: document.getElementById('summaryBadge'),
       flowerFilters: document.getElementById('flowerFilters'),
@@ -2007,6 +2061,13 @@
        9. EVENTS & INITIALIZATION
        ========================================================================== */
     dom.openInfoBtn.addEventListener('click', openSalonInfoModal);
+
+    dom.startBuildingBtn.addEventListener('click', () => {
+      state.activeTab = 'flowers';
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'flowers'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-flowers'));
+      dom.flowerCatalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     dom.presetsStrip.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-preset-id]');
