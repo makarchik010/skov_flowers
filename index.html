@@ -920,6 +920,123 @@
       }
     }
 
+
+    /* Final unified visual language: one family, consistent control geometry. */
+    :root {
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-hand: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --control-height: 42px;
+      --control-radius: 12px;
+      --control-font: 0.8125rem;
+    }
+    body, button, input, textarea, select,
+    .brand-title, .sheet-title, .atelier-tools h3,
+    .card-preview-text, .tg-preview {
+      font-family: var(--font-sans) !important;
+    }
+    body { font-size: 14px; }
+    .brand-title {
+      font-size: 23px;
+      line-height: 1.08;
+      letter-spacing: -0.055em;
+      font-weight: 700;
+    }
+    .brand-sub { font-size: 12px; line-height: 1.45; }
+    .sheet-title { font-size: 22px; font-weight: 700; letter-spacing: -.04em; }
+    .atelier-tools h3 { font-size: 17px; font-weight: 700; letter-spacing: -.03em; }
+    .flower-name { font-size: 14px; line-height: 1.35; font-weight: 700; }
+    .flower-meta { font-size: 12px; line-height: 1.45; }
+    .section-label { font-size: 11px; }
+    .trust-strip, .trust-link { font-size: 11px; }
+    .total-label { font-size: 12px; }
+    .total-price { font-size: 25px; font-weight: 700; }
+    .card-preview-text { font-size: 15px; font-weight: 600; font-style: normal; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+      flex-wrap: nowrap;
+    }
+    .header-actions > a,
+    .header-actions > button {
+      height: var(--control-height);
+      min-height: var(--control-height);
+      padding: 0 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid rgba(28,30,27,.12);
+      border-radius: var(--control-radius);
+      background: #fff;
+      color: var(--text-primary);
+      font: 600 var(--control-font)/1 var(--font-sans);
+      letter-spacing: -.02em;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 2px 7px rgba(28,30,27,.035);
+    }
+    .header-actions > .share-btn {
+      background: var(--accent-sage);
+      border-color: var(--accent-sage);
+      color: #fff;
+    }
+    .header-actions > #resetBtn {
+      background: transparent;
+      box-shadow: none;
+      padding: 0 10px;
+    }
+
+    /* Every interactive control follows the same typographic and geometric rules. */
+    .preset-pill, .control-chip, .nav-tab, .filter-pill,
+    .step-btn, .budget-btn, .decor-btn, .seg-btn, .slot-chip,
+    .msg-btn, .phrase-chip, .close-btn, .icon-pill-btn, .share-btn {
+      font-family: var(--font-sans) !important;
+      font-size: var(--control-font);
+      font-weight: 600;
+      letter-spacing: -.02em;
+    }
+    .filter-pill, .budget-btn, .decor-btn, .slot-chip, .msg-btn {
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: var(--control-radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .preset-pill { min-height: 54px; padding: 8px 12px; }
+    .preset-pill span { font-size: 11px; font-weight: 500; }
+    .control-chip { min-height: 38px; padding: 0 12px; }
+    .nav-tab { min-height: 48px; font-size: 13px; font-weight: 600; }
+    .step-btn { width: 32px; height: 32px; font-size: 17px; }
+    .step-input { font-family: var(--font-sans); font-size: 14px; font-weight: 700; }
+    .cta-btn {
+      min-height: 50px;
+      border-radius: 13px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -.025em;
+      box-shadow: 0 5px 13px rgba(84,106,86,.18);
+    }
+    .seg-control .seg-btn { min-height: 40px; }
+    .text-input { font-family: var(--font-sans); font-size: 14px; }
+    .summary-row { font-size: 13px; }
+    .flower-card { border-radius: 16px; }
+    .canvas-wrapper { filter: drop-shadow(0 10px 16px rgba(63,52,48,.09)); }
+    #bouquetSvg { overflow: visible; }
+    .flower-node { filter: saturate(1.06); }
+    @media (max-width: 390px) {
+      .app-header { padding-left: 12px; padding-right: 12px; gap: 8px; }
+      .brand-title { font-size: 20px; }
+      .header-actions { gap: 5px; }
+      .header-actions > a, .header-actions > button { padding: 0 8px; font-size: 11px; }
+      .brand-sub { font-size: 11px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1303,92 +1420,105 @@
        3. VECTOR BUD RENDERER (Чистый купол на схеме)
        ========================================================================== */
     function renderBudMarkup(flower, swatch, scale = 1) {
-      const size = flower.baseSize * scale;
+      const s = scale.toFixed(2);
+      const petal = (count, rx, ry, radius, fill, stroke, opacity = 1, offset = 0) => {
+        let out = '';
+        for (let i = 0; i < count; i++) {
+          const angle = offset + i * 360 / count;
+          out += `<ellipse cx="0" cy="-${radius}" rx="${rx}" ry="${ry}"
+            transform="rotate(${angle})" fill="${fill}" fill-opacity="${opacity}"
+            stroke="${stroke}" stroke-opacity=".38" stroke-width=".65"/>`;
+        }
+        return out;
+      };
 
       if (flower.id === 'eucalyptus') {
-        return `
-          <g transform="scale(${scale.toFixed(2)})">
-            <path d="M-16,12 Q0,0 16,-12" stroke="${swatch.inner}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-            <ellipse cx="-10" cy="4" rx="7" ry="5" transform="rotate(-30 -10 4)" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.6"/>
-            <ellipse cx="-1" cy="9" rx="7" ry="5" transform="rotate(20 -1 9)" fill="${swatch.mid}" stroke="${swatch.inner}" stroke-width="0.6"/>
-            <ellipse cx="1" cy="-5" rx="7" ry="5" transform="rotate(-35 1 -5)" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.6"/>
-            <ellipse cx="10" cy="1" rx="6.5" ry="4.8" transform="rotate(25 10 1)" fill="${swatch.mid}" stroke="${swatch.inner}" stroke-width="0.6"/>
-          </g>
-        `;
-      }
-      if (flower.id === 'hydrangea') {
-        let florets = '';
-        const pts = [[0,0],[-11,-9],[11,-9],[-12,9],[12,9],[0,-14],[0,14],[-15,0],[15,0]];
-        pts.forEach(([ox, oy], i) => {
-          const fill = i % 2 === 0 ? swatch.main : swatch.mid;
-          florets += `<g transform="translate(${ox},${oy}) rotate(${i*31})">
-            <ellipse cx="-3.8" cy="0" rx="4.8" ry="3.4" fill="${fill}" stroke="${swatch.inner}" stroke-width="0.4"/>
-            <ellipse cx="3.8" cy="0" rx="4.8" ry="3.4" fill="${fill}" stroke="${swatch.inner}" stroke-width="0.4"/>
-            <ellipse cx="0" cy="-3.8" rx="3.4" ry="4.8" fill="${fill}" stroke="${swatch.inner}" stroke-width="0.4"/>
-            <ellipse cx="0" cy="3.8" rx="3.4" ry="4.8" fill="${fill}" stroke="${swatch.inner}" stroke-width="0.4"/>
-            <circle r="1.2" fill="#FFFDF5"/>
-          </g>`;
-        });
-        return `<g transform="scale(${scale.toFixed(2)})">${florets}</g>`;
-      }
-      if (flower.id === 'chamomile') {
-        let html = '';
-        [[-7, -5], [8, -4], [0, 8]].forEach(([cx, cy]) => {
-          let petals = '';
-          for (let a = 0; a < 360; a += 36) {
-            petals += `<ellipse cx="0" cy="-6.5" rx="2.1" ry="4.5" fill="#FFFFFF" stroke="#E0DDD5" stroke-width="0.4" transform="rotate(${a})"/>`;
-          }
-          html += `<g transform="translate(${cx},${cy})">${petals}<circle r="3.4" fill="${swatch.mid}" stroke="${swatch.inner}" stroke-width="0.5"/></g>`;
-        });
-        return `<g transform="scale(${scale.toFixed(2)})">${html}</g>`;
-      }
-      if (flower.id === 'matthiola') {
-        return `
-          <g transform="scale(${scale.toFixed(2)})">
-            <circle cx="-5" cy="-7" r="7.5" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.7"/>
-            <circle cx="6" cy="-4" r="7" fill="${swatch.mid}" stroke="${swatch.inner}" stroke-width="0.7"/>
-            <circle cx="-3" cy="6" r="7.5" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.7"/>
-            <circle cx="6" cy="7" r="6" fill="${swatch.mid}" stroke="${swatch.inner}" stroke-width="0.7"/>
-          </g>
-        `;
-      }
-      if (flower.id === 'spray_rose') {
-        return `
-          <g transform="scale(${scale.toFixed(2)})">
-            <g transform="translate(-7,-6)"><circle r="10" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.7"/><circle r="5" fill="${swatch.mid}"/></g>
-            <g transform="translate(8,-4)"><circle r="9.5" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.7"/><circle r="4.8" fill="${swatch.mid}"/></g>
-            <g transform="translate(0,8)"><circle r="10.5" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.7"/><circle r="5.2" fill="${swatch.mid}"/></g>
-          </g>
-        `;
-      }
-      if (flower.id === 'eustoma') {
-        return `
-          <g transform="scale(${scale.toFixed(2)})">
-            <path d="M0,-18 C10,-18 18,-8 14,2 C18,12 6,19 0,14 C-6,19 -18,12 -14,2 C-18,-8 -10,-18 0,-18 Z" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.8"/>
-            <path d="M0,-11 C6,-11 11,-4 8,2 C10,8 3,12 0,9 C-3,12 -10,8 -8,2 C-11,-4 -6,-11 0,-11 Z" fill="${swatch.mid}" opacity="0.65"/>
-            <circle cx="0" cy="0" r="2.8" fill="#7D8C5C"/>
-          </g>
-        `;
-      }
-      if (flower.id === 'carnation') {
-        return `
-          <g transform="scale(${scale.toFixed(2)})">
-            <circle cx="0" cy="0" r="17" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.9" stroke-dasharray="3 1.5"/>
-            <circle cx="0" cy="0" r="12" fill="${swatch.mid}" opacity="0.6" stroke="${swatch.inner}" stroke-width="0.7" stroke-dasharray="2.5 1.5"/>
-            <circle cx="0" cy="0" r="6" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.7"/>
-          </g>
-        `;
+        return `<g transform="scale(${s})">
+          <path d="M-23 23 Q-4 0 22 -22" fill="none" stroke="#607B68" stroke-width="2.1" stroke-linecap="round"/>
+          ${[[-15,12,-32],[-7,2,24],[3,-7,-28],[13,-16,24],[19,-22,-12]].map(([x,y,a],i)=>`
+            <ellipse cx="${x}" cy="${y}" rx="9" ry="6.2" transform="rotate(${a} ${x} ${y})"
+              fill="${i%2?swatch.mid:swatch.main}" stroke="${swatch.inner}" stroke-opacity=".55" stroke-width=".7"/>
+            <path d="M${x-4} ${y+1} Q${x} ${y} ${x+4} ${y-1}" fill="none" stroke="#EDF0E8" stroke-opacity=".45" stroke-width=".6"/>`).join('')}
+        </g>`;
       }
 
-      return `
-        <g transform="scale(${(size / 44).toFixed(2)})">
-          <circle cx="0" cy="0" r="21" fill="${swatch.main}"/>
-          <path d="M-19,-4 C-20,-17 -4,-22 10,-17 C21,-12 22,5 13,15 C3,23 -17,18 -19,-4 Z" fill="${swatch.mid}" opacity="0.55"/>
-          <path d="M-14,-6 C-15,-15 2,-18 11,-11 C17,-4 15,11 4,14 C-7,17 -16,6 -14,-6 Z" fill="${swatch.main}" stroke="${swatch.inner}" stroke-width="0.6" opacity="0.9"/>
-          <path d="M-9,-4 C-10,-11 3,-12 8,-6 C12,0 9,9 1,10 C-6,11 -11,3 -9,-4 Z" fill="${swatch.mid}" stroke="${swatch.inner}" stroke-width="0.6"/>
-          <path d="M-4,-2 C-5,-6 2,-7 5,-3 C7,1 4,5 0,5 C-4,5 -5,1 -4,-2 Z" fill="${swatch.inner}" opacity="0.85"/>
-        </g>
-      `;
+      if (flower.id === 'hydrangea') {
+        let florets = '';
+        const pts = [[0,0],[-13,-10],[13,-10],[-13,10],[13,10],[0,-17],[0,17],[-19,0],[19,0],[-7,-20],[8,20]];
+        pts.forEach(([x,y],i) => {
+          const c = i%2 ? swatch.mid : swatch.main;
+          florets += `<g transform="translate(${x} ${y}) rotate(${i*29})">
+            ${petal(4,3.8,5.4,4.2,c,swatch.inner,.95,45)}
+            <circle r="1.8" fill="#F8F3E9" stroke="${swatch.inner}" stroke-opacity=".45" stroke-width=".5"/>
+          </g>`;
+        });
+        return `<g transform="scale(${s})">${florets}</g>`;
+      }
+
+      if (flower.id === 'chamomile') {
+        let heads = '';
+        [[-8,-5],[8,-3],[0,9]].forEach(([x,y],j)=>{
+          heads += `<g transform="translate(${x} ${y})">
+            ${petal(18,2.1,5.8,7.2,'#FFFDF8','#D8D2C7',1,j*7)}
+            <circle r="4.3" fill="#D9A92F"/>
+            <circle r="2.6" fill="#F2D46C"/>
+            <circle r="1.2" fill="#B9841C"/>
+          </g>`;
+        });
+        return `<g transform="scale(${s})">${heads}</g>`;
+      }
+
+      if (flower.id === 'spray_rose') {
+        const bloom = (x,y,k,rot) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})">
+          ${petal(11,5.3,9.2,7.8,swatch.main,swatch.inner,.96,0)}
+          ${petal(9,4.1,7.4,4.6,swatch.mid,swatch.inner,.96,20)}
+          <path d="M-5 -2 C-6 -9 5 -10 7 -3 C9 3 2 7 -3 4 C-7 2 -5 -2 0 -3 C4 -4 5 1 2 2"
+            fill="none" stroke="${swatch.inner}" stroke-width="2" stroke-linecap="round"/>
+        </g>`;
+        return `<g transform="scale(${s})">${bloom(-8,-7,.88,-10)}${bloom(9,-5,.82,13)}${bloom(1,10,.9,4)}</g>`;
+      }
+
+      if (flower.id === 'eustoma') {
+        return `<g transform="scale(${s})">
+          ${petal(5,9,14,7,swatch.main,swatch.inner,.95,0)}
+          ${petal(5,6.2,10,3.8,swatch.mid,swatch.inner,.82,36)}
+          <circle r="3.1" fill="#B7A66B"/>
+          <circle r="1.4" fill="#6F7D55"/>
+        </g>`;
+      }
+
+      if (flower.id === 'carnation') {
+        let ruffles = '';
+        for (let i=0;i<30;i++) {
+          const a=i*12;
+          const radius=11+(i%3)*1.5;
+          ruffles += `<path d="M0 0 C-5 -8 -4 -17 0 -20 C5 -16 6 -8 0 0Z"
+            transform="rotate(${a}) translate(0 -${radius}) scale(.72 .78)"
+            fill="${i%2?swatch.main:swatch.mid}" stroke="${swatch.inner}" stroke-opacity=".42" stroke-width=".7"/>`;
+        }
+        return `<g transform="scale(${s})">${ruffles}<circle r="8" fill="${swatch.main}"/><circle r="3.5" fill="${swatch.inner}" opacity=".6"/></g>`;
+      }
+
+      if (flower.id === 'matthiola') {
+        let cluster='';
+        [[-7,-7],[7,-5],[-5,7],[8,8],[0,0]].forEach(([x,y],i)=>{
+          cluster += `<g transform="translate(${x} ${y})">
+            ${petal(4,4.1,5.4,4.5,i%2?swatch.mid:swatch.main,swatch.inner,.94,45)}
+            <circle r="1.5" fill="#F8EBD6"/>
+          </g>`;
+        });
+        return `<g transform="scale(${s})">${cluster}</g>`;
+      }
+
+      /* Layered garden rose: overlapping outer petals and a tight spiral centre. */
+      return `<g transform="scale(${s})">
+        ${petal(13,7.8,13.2,8.5,swatch.main,swatch.inner,.96,0)}
+        ${petal(11,6.2,10.5,5.2,swatch.mid,swatch.inner,.98,17)}
+        ${petal(8,4.2,7.5,2.7,swatch.main,swatch.inner,.98,8)}
+        <path d="M-7 -2 C-9 -11 4 -14 10 -7 C16 0 8 11 0 10 C-7 9 -9 1 -4 -3 C0 -7 7 -3 5 2 C4 5 -1 5 -2 2"
+          fill="none" stroke="${swatch.inner}" stroke-width="3.1" stroke-linecap="round" opacity=".8"/>
+        <path d="M-15 -13 Q-4 -21 9 -15" fill="none" stroke="#FFF" stroke-opacity=".42" stroke-width="1.4" stroke-linecap="round"/>
+      </g>`;
     }
 
     /* ==========================================================================
