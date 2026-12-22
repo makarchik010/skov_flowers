@@ -668,6 +668,10 @@
       padding: 11px; border-radius: 12px; text-decoration: none;
       font-size: 13px; font-weight: 600; background: #FFF; border: 1px solid var(--border-hairline); color: var(--text-primary);
     }
+@media (min-width:700px){body{padding:28px;align-items:flex-start}.app-shell{max-width:1180px;min-height:820px;height:auto;border-radius:26px;display:grid;grid-template-columns:minmax(360px,.9fr) minmax(420px,1.1fr);grid-template-rows:auto auto auto 1fr auto}.trust-strip,.app-header{grid-column:1/-1}.bouquet-stage{grid-column:1;grid-row:3/5;justify-content:center;padding:28px;border-right:1px solid var(--border-hairline);border-bottom:0}.canvas-wrapper{width:min(34vw,390px);height:min(34vw,390px)}.presets-strip{justify-content:center;flex-wrap:wrap}.nav-tabs{grid-column:2;grid-row:3}.panel-scroll{grid-column:2;grid-row:4;min-height:500px}.bottom-bar{grid-column:1/-1;position:relative}.modal-backdrop{position:fixed}.modal-sheet{max-width:620px;margin:0 auto;align-self:center;border-radius:24px}}
+@media(max-width:699px){.app-shell{max-width:520px;height:100dvh}.presets-strip{justify-content:flex-start}}
+.atelier-tools{background:linear-gradient(135deg,#fff,#f4f1eb);border:1px solid var(--border-hairline);border-radius:16px;padding:14px;margin:12px 0}.atelier-tools h3{font-family:var(--font-serif);font-size:22px;margin-bottom:4px}.atelier-tools p{font-size:11px;color:var(--text-secondary);line-height:1.45;margin-bottom:10px}.budget-row{display:flex;gap:7px;flex-wrap:wrap}.budget-btn,.decor-btn,.share-btn{border:1px solid var(--border-hairline);background:#fff;border-radius:10px;padding:8px 11px;font:600 12px var(--font-sans);color:var(--text-primary);cursor:pointer}.decor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0 15px}.decor-btn.active{border-color:var(--accent-sage);background:var(--accent-sage-light)}.budget-result,.trust-note{font-size:11px;color:var(--accent-sage-dark);margin-top:9px;line-height:1.4}.share-btn{border-radius:99px;padding:6px 10px;font-weight:500}.
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
@@ -689,7 +693,7 @@
       </div>
       <div class="header-actions">
         <a href="tel:+73412000000" class="icon-pill-btn">📞 Позвонить</a>
-        <button class="icon-pill-btn" id="resetBtn" title="Очистить букет">Очистить</button>
+        <button class="share-btn" id="saveBouquetBtn" type="button">↗ Сохранить</button><button class="icon-pill-btn" id="resetBtn" title="Очистить букет">Очистить</button>
       </div>
     </header>
 
@@ -787,7 +791,7 @@
             </div>
           </div>
         </div>
-        <div class="section-label" style="margin-top:16px;">Приятные дополнения</div>
+        <section class="atelier-tools"><h3>Подбор по бюджету</h3><p>Автоматический подбор из каталога по текущим ценам.</p><div class="budget-row"><button class="budget-btn" data-budget="2500">До 2 500 ₽</button><button class="budget-btn" data-budget="4000">До 4 000 ₽</button><button class="budget-btn" data-budget="6000">До 6 000 ₽</button></div><div class="budget-result" id="budgetResult"></div></section><div class="section-label">Декор букета</div><div class="decor-grid" id="decorGrid"><button class="decor-btn active" data-decor="classic">Классика<br><small>0 ₽</small></button><button class="decor-btn" data-decor="silk">Шёлковый бант<br><small>+190 ₽</small></button><button class="decor-btn" data-decor="botanical">Ботанический<br><small>+290 ₽</small></button></div><p class="trust-note">Ссылка сохранит состав и оформление букета. Для реального приёма заказов потребуется подключить сервер или Telegram-бота.</p><div class="section-label" style="margin-top:16px;">Приятные дополнения</div>
         <div id="addonsList"></div>
       </div>
 
@@ -941,6 +945,7 @@
         sub: '~5 710 ₽ · 16 шт.',
         wrapTexture: 'matte',
         wrapColor: 'powder',
+      decorStyle: 'classic',
         items: [
           { flowerId: 'peony_rose', swatchIdx: 0, count: 9 },
           { flowerId: 'eustoma', swatchIdx: 0, count: 3 },
@@ -1457,10 +1462,11 @@
       });
       const tex = WRAP_TEXTURES.find(t => t.id === state.wrapTexture);
       const col = WRAP_COLORS.find(c => c.id === state.wrapColor);
-      let extrasSum = state.postcardEnabled ? 150 : 0;
+      const decorPrices = { classic: 0, silk: 190, botanical: 290 };
+      let extrasSum = (state.postcardEnabled ? 150 : 0) + (decorPrices[state.decorStyle] || 0);
       const addons = [];
       state.selectedAddons.forEach(id => { const a = ADDONS.find(x => x.id === id); if (a) { extrasSum += a.price; addons.push(a); } });
-      return { grouped: Array.from(grouped.values()), subtotal: flowersSum + tex.price + extrasSum, tex, col, addons };
+      return { grouped: Array.from(grouped.values()), subtotal: flowersSum + tex.price + extrasSum, tex, col, addons, decorPrice: decorPrices[state.decorStyle] || 0 };
     }
 
     function updateTotalsAndSummary() {
@@ -1607,9 +1613,9 @@
         const id = 'AB-' + Math.floor(1000 + Math.random() * 9000);
         dom.modalSheetContent.innerHTML = `
           <div style="text-align:center;padding:12px 0;">
-            <div class="sheet-title">Заказ #${id} принят ✓</div>
+            <div class="sheet-title">Черновик #${id} подготовлен</div>
             <p style="font-size:13px;color:var(--text-secondary);margin-top:6px;">
-              Флорист уже получил ваш эскиз и свяжется в течение 10 минут.
+              Заявка пока не отправлена: на сайте ещё не подключён канал приёма заказов. Скопируйте состав и свяжитесь со студией.
             </p>
           </div>
           <div class="tg-preview">🌸 ЗАКАЗ #${id} (Ижевск)\n👤 ${state.orderForm.name} (${state.orderForm.phone})\n${state.orderForm.recipient === 'other' ? `🎁 Получатель: ${state.orderForm.recipientName} (${state.orderForm.recipientPhone})\n` : ''}🚚 ${state.orderForm.deliveryType === 'courier' ? `Курьер: ${state.orderForm.address || 'уточнить'}` : 'Самовывоз (Пушкинская, 185)'}\n🕒 ${state.orderForm.date}, ${state.orderForm.slot}\n📸 Фото перед отправкой: ${state.orderForm.sendPhotoBefore ? 'ДА' : 'Нет'}\n──────────────\n${c.grouped.map(g => `• ${g.name} (${g.swatchName}) × ${g.count}`).join('\n')}\n🎀 Упаковка: ${c.tex.name} (${c.col.name})\n${state.postcardEnabled ? `💌 Открытка: «${state.postcardText}»\n` : ''}💰 Итого: ${total.toLocaleString('ru-RU')} ₽</div>
@@ -1704,6 +1710,31 @@
     applyPreset('classic');
     renderExtrasTab();
     updateStageControlButtons();
+    function saveBouquetLink(){
+      const data={stems:state.stems.map(s=>({flowerId:s.flowerId,swatchIdx:s.swatchIdx,x:s.x,y:s.y})),wrapTexture:state.wrapTexture,wrapColor:state.wrapColor,postcardEnabled:state.postcardEnabled,postcardText:state.postcardText,selectedAddons:Array.from(state.selectedAddons),decorStyle:state.decorStyle};
+      const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+      const link=location.href.split('#')[0]+'#bouquet='+encodeURIComponent(encoded);
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(link).then(()=>alert('Ссылка на букет скопирована.')).catch(()=>prompt('Скопируйте ссылку:',link));}else{prompt('Скопируйте ссылку:',link);}
+    }
+    function restoreBouquetLink(){
+      const m=location.hash.match(/bouquet=([^&]+)/);if(!m)return;
+      try{const d=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));if(!Array.isArray(d.stems))return;
+      state.stems=d.stems.filter(s=>CATALOG.some(f=>f.id===s.flowerId)).map(s=>({uid:uidCounter++,flowerId:s.flowerId,swatchIdx:Number(s.swatchIdx)||0,x:Number(s.x)||0,y:Number(s.y)||0}));
+      state.wrapTexture=d.wrapTexture||state.wrapTexture;state.wrapColor=d.wrapColor||state.wrapColor;state.postcardEnabled=!!d.postcardEnabled;state.postcardText=String(d.postcardText||'').slice(0,60);state.selectedAddons=new Set((d.selectedAddons||[]).filter(id=>ADDONS.some(a=>a.id===id)));state.decorStyle=d.decorStyle||'classic';
+      renderFlowerCatalog();renderPackagingTab();renderExtrasTab();renderBouquetCanvas(false);updateTotalsAndSummary();document.querySelectorAll('[data-decor]').forEach(b=>b.classList.toggle('active',b.dataset.decor===state.decorStyle));
+      }catch(e){console.warn('Ошибка восстановления букета',e);}
+    }
+    function setBudget(budget){
+      const prices={classic:0,silk:190,botanical:290};const wrap=WRAP_TEXTURES.find(t=>t.id===state.wrapTexture);let left=budget-(wrap?wrap.price:0)-(prices[state.decorStyle]||0)-(state.postcardEnabled?150:0);
+      const ids=['peony_rose','spray_rose','eustoma','matthiola','hydrangea','carnation','chamomile','eucalyptus'];const stems=[];
+      while(stems.length<25){const flower=ids.map(id=>CATALOG.find(f=>f.id===id)).find(f=>f&&f.price<=left);if(!flower)break;stems.push({uid:uidCounter++,flowerId:flower.id,swatchIdx:state.selectedSwatches[flower.id]||0,x:0,y:0});left-=flower.price;}
+      if(stems.length<3){document.getElementById('budgetResult').textContent='Для букета минимум из 3 стеблей нужен больший бюджет.';return;}
+      state.stems=stems;state.activePresetId=null;state.isManuallyShifted=false;autoArrangeStems(false);renderFlowerCatalog();renderBouquetCanvas(false);updateTotalsAndSummary();document.getElementById('budgetResult').textContent='Готово: состав подобран автоматически. Можно изменить каждый цветок.';
+    }
+    document.getElementById('saveBouquetBtn').addEventListener('click',saveBouquetLink);
+    document.getElementById('decorGrid').addEventListener('click',e=>{const b=e.target.closest('[data-decor]');if(!b)return;state.decorStyle=b.dataset.decor;document.querySelectorAll('[data-decor]').forEach(x=>x.classList.toggle('active',x===b));updateTotalsAndSummary();});
+    document.querySelectorAll('[data-budget]').forEach(b=>b.addEventListener('click',()=>setBudget(Number(b.dataset.budget))));
+    restoreBouquetLink();
   </script>
 </body>
 </html>
