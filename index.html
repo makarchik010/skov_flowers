@@ -2084,7 +2084,7 @@
     /* ==========================================================================
        9. EVENTS & INITIALIZATION
        ========================================================================== */
-    dom.openInfoBtn.addEventListener('click', openSalonInfoModal);
+    if (dom.openInfoBtn) dom.openInfoBtn.addEventListener('click', openSalonInfoModal);
 
     dom.presetsStrip.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-preset-id]');
