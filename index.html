@@ -1254,6 +1254,141 @@
       .total-price { font-size: 19px; }
       .cta-btn { max-width: 60%; padding-left: 12px; padding-right: 12px; font-size: 12px; }
     }
+
+    /* Mobile layout reset: keep the header, builder and checkout inside the viewport. */
+    @media (max-width: 699px) {
+      html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+      .app-shell {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: 100dvh;
+        overflow: hidden;
+      }
+
+      .app-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 10px;
+        padding: 12px 16px 10px;
+        width: 100%;
+        min-width: 0;
+      }
+      .app-header > div:first-child { min-width: 0; }
+      .brand-title { font-size: 22px; line-height: 1.08; overflow-wrap: anywhere; }
+      .brand-sub { margin-top: 4px; font-size: 11px; line-height: 1.35; }
+      .header-actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        min-width: 0;
+        gap: 7px;
+      }
+      .header-actions > a,
+      .header-actions > button {
+        width: 100%;
+        min-width: 0;
+        height: 40px;
+        min-height: 40px;
+        padding: 0 5px;
+        font-size: 11px !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .bouquet-stage {
+        width: 100%;
+        min-width: 0;
+        padding: 10px 14px 12px;
+      }
+      .intro-block { padding: 7px 2px 9px; }
+      .intro-eyebrow { margin-bottom: 8px; }
+      .intro-title { max-width: 340px; margin-left: auto; margin-right: auto; font-size: clamp(22px, 6vw, 27px); line-height: 1.12; }
+      .intro-description { max-width: 340px; font-size: 12px; line-height: 1.45; margin-bottom: 10px; }
+      .stats-pill { max-width: 100%; flex-wrap: wrap; justify-content: center; font-size: 11px; }
+      .canvas-wrapper {
+        width: min(66vw, 238px);
+        height: auto;
+        aspect-ratio: 1;
+        flex: 0 0 auto;
+      }
+
+      .presets-heading { align-items: flex-end; gap: 8px; margin-top: 8px; }
+      .presets-note { max-width: 135px; font-size: 10px; line-height: 1.35; }
+      .presets-strip {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(150px, 44%);
+        grid-template-columns: none;
+        gap: 9px;
+        width: 100%;
+        max-width: none;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 4px 1px 12px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .preset-pill {
+        min-width: 0;
+        min-height: 0;
+        padding: 0 0 10px;
+        scroll-snap-align: start;
+        transform: none;
+      }
+      .preset-art { height: 104px; margin: 5px 5px 8px; }
+      .preset-copy { padding: 0 10px; }
+      .preset-pill strong { font-size: 14px; line-height: 1.2; }
+      .preset-pill .preset-meta { font-size: 10px; line-height: 1.35; }
+      .preset-action { margin: 8px 10px 0; font-size: 9px; }
+      .preset-pill.active { transform: none; }
+
+      .stage-controls { width: 100%; display: flex; flex-wrap: wrap; gap: 7px; }
+      .stage-controls .control-chip { min-width: 0; max-width: 100%; white-space: normal; }
+      .nav-tabs { width: 100%; min-width: 0; }
+      .nav-tab { min-width: 0; padding-left: 2px; padding-right: 2px; font-size: 11px !important; }
+      .panel-scroll { min-height: 0; padding-bottom: 18px; }
+
+      .bottom-bar {
+        position: sticky;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        flex: 0 0 auto;
+        width: 100%;
+        min-width: 0;
+        margin-top: auto;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        gap: 10px;
+      }
+      .bottom-bar > div { min-width: 0; }
+      .total-label { font-size: 10px; }
+      .total-price { font-size: 22px; line-height: 1.1; white-space: nowrap; }
+      .bottom-bar .cta-btn {
+        width: auto;
+        max-width: 54%;
+        min-width: 0;
+        min-height: 46px;
+        padding: 8px 12px;
+        font-size: 12px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .trust-strip { padding-left: 10px; padding-right: 10px; font-size: 10px; }
+      .app-header { padding-left: 12px; padding-right: 12px; }
+      .header-actions { gap: 5px; }
+      .header-actions > a, .header-actions > button { font-size: 10px !important; }
+      .presets-strip { grid-auto-columns: minmax(142px, 48%); }
+      .presets-note { max-width: 112px; }
+      .bottom-bar { padding-left: 11px; padding-right: 11px; }
+      .bottom-bar .cta-btn { max-width: 56%; padding-left: 9px; padding-right: 9px; }
+    }
+
 </style>
 </head>
 <body>
