@@ -6,7 +6,7 @@
   <title>L’Atelier Botanique — Конструктор авторских букетов | Ижевск</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-outer: #ECE9E2;
@@ -672,6 +672,254 @@
 @media(max-width:699px){.app-shell{max-width:520px;height:100dvh}.presets-strip{justify-content:flex-start}}
 .atelier-tools{background:linear-gradient(135deg,#fff,#f4f1eb);border:1px solid var(--border-hairline);border-radius:16px;padding:14px;margin:12px 0}.atelier-tools h3{font-family:var(--font-serif);font-size:22px;margin-bottom:4px}.atelier-tools p{font-size:11px;color:var(--text-secondary);line-height:1.45;margin-bottom:10px}.budget-row{display:flex;gap:7px;flex-wrap:wrap}.budget-btn,.decor-btn,.share-btn{border:1px solid var(--border-hairline);background:#fff;border-radius:10px;padding:8px 11px;font:600 12px var(--font-sans);color:var(--text-primary);cursor:pointer}.decor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0 15px}.decor-btn.active{border-color:var(--accent-sage);background:var(--accent-sage-light)}.budget-result,.trust-note{font-size:11px;color:var(--accent-sage-dark);margin-top:9px;line-height:1.4}.share-btn{border-radius:99px;padding:6px 10px;font-weight:500}.
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+    /* ==========================================================================
+       PREMIUM TYPOGRAPHY SYSTEM
+       One interface family, one editorial display family, consistent type scale.
+       ========================================================================== */
+    :root {
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-hand: 'Cormorant Garamond', Georgia, serif;
+
+      --type-micro: 0.6875rem;
+      --type-caption: 0.75rem;
+      --type-body-sm: 0.8125rem;
+      --type-body: 0.875rem;
+      --type-body-lg: 0.9375rem;
+      --type-title-sm: 1rem;
+      --type-title: 1.25rem;
+      --type-display: clamp(1.75rem, 5vw, 2.125rem);
+
+      --leading-tight: 1.18;
+      --leading-normal: 1.5;
+      --leading-relaxed: 1.65;
+      --tracking-ui: -0.015em;
+      --tracking-label: 0.075em;
+    }
+
+    html { font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--type-body);
+      line-height: var(--leading-normal);
+      letter-spacing: var(--tracking-ui);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+
+    button, input, textarea, select { font: inherit; letter-spacing: inherit; }
+    button { line-height: 1.25; }
+
+    .trust-strip, .trust-link {
+      font-size: var(--type-micro);
+      line-height: 1.4;
+      letter-spacing: 0;
+    }
+    .app-header { padding: 14px 18px 10px; gap: 14px; }
+    .brand-title {
+      font-size: clamp(1.55rem, 5vw, 1.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      font-weight: 600;
+    }
+    .brand-sub {
+      font-size: var(--type-caption);
+      line-height: 1.45;
+      letter-spacing: 0;
+      margin-top: 6px;
+    }
+    .header-actions { gap: 7px; }
+    .icon-pill-btn {
+      font-size: var(--type-body-sm);
+      line-height: 1.2;
+      font-weight: 600;
+      padding: 9px 12px;
+      min-height: 40px;
+      letter-spacing: -0.02em;
+    }
+
+    .stats-pill {
+      font-size: var(--type-body-sm);
+      line-height: 1.35;
+      padding: 7px 13px;
+      gap: 8px;
+    }
+    .canvas-wrapper { width: min(58vw, 248px); height: min(58vw, 248px); }
+    .preset-pill {
+      font-size: var(--type-body-sm);
+      line-height: 1.3;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    .preset-pill span {
+      font-size: var(--type-caption);
+      line-height: 1.35;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+    .control-chip {
+      font-size: var(--type-caption);
+      line-height: 1.35;
+      padding: 8px 12px;
+      font-weight: 600;
+    }
+
+    .nav-tab {
+      font-size: var(--type-body);
+      line-height: 1.25;
+      font-weight: 600;
+      padding: 14px 4px;
+      letter-spacing: -0.025em;
+    }
+    .nav-tab.active { font-weight: 700; }
+    .tab-badge {
+      font-size: var(--type-micro);
+      line-height: 1.35;
+      padding: 2px 6px;
+    }
+    .panel-scroll { padding: 16px 16px 104px; }
+
+    .filter-pill {
+      font-size: var(--type-body-sm);
+      line-height: 1.25;
+      font-weight: 600;
+      padding: 9px 13px;
+    }
+    .flower-list { gap: 10px; }
+    .flower-card {
+      padding: 13px 14px;
+      gap: 13px;
+      border-radius: 18px;
+    }
+    .flower-thumb { width: 62px; height: 62px; border-radius: 15px; }
+    .flower-name {
+      font-size: var(--type-body-lg);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .flower-meta {
+      font-size: var(--type-body-sm);
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .color-dot { width: 19px; height: 19px; }
+    .stepper-wrap { padding: 3px; }
+    .step-btn { width: 31px; height: 31px; font-size: 17px; }
+    .step-input { font-size: var(--type-body); font-weight: 700; }
+
+    .section-label {
+      font-size: var(--type-micro);
+      line-height: 1.4;
+      letter-spacing: var(--tracking-label);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .texture-grid { gap: 10px; margin-bottom: 20px; }
+    .texture-card { padding: 14px; border-radius: 14px; }
+    .texture-title { font-size: var(--type-body); line-height: 1.35; font-weight: 700; }
+    .texture-price { font-size: var(--type-body-sm); line-height: 1.4; margin-top: 3px; }
+    .wrap-color-item { padding: 12px 9px; gap: 8px; border-radius: 14px; }
+    .wrap-color-name { font-size: var(--type-body-sm); line-height: 1.35; font-weight: 600; }
+
+    .card-box { padding: 16px; border-radius: 18px; }
+    .text-input {
+      padding: 12px 14px;
+      font-size: var(--type-body);
+      line-height: 1.4;
+      border-radius: 12px;
+    }
+    .phrase-chip { font-size: var(--type-caption); line-height: 1.35; padding: 7px 11px; }
+    .addon-item { padding: 14px 15px; border-radius: 16px; }
+    .summary-row {
+      font-size: var(--type-body-sm);
+      line-height: 1.5;
+      padding: 12px 0;
+    }
+
+    .bottom-bar { padding: 13px 18px calc(13px + env(safe-area-inset-bottom)); gap: 14px; }
+    .total-label { font-size: var(--type-caption); line-height: 1.35; }
+    .total-price {
+      font-size: 1.55rem;
+      line-height: 1.15;
+      letter-spacing: -0.045em;
+      font-weight: 700;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .cta-btn {
+      min-height: 48px;
+      padding: 14px 22px;
+      border-radius: 15px;
+      font-size: var(--type-body);
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      box-shadow: 0 5px 14px rgba(84, 106, 86, 0.18);
+    }
+
+    .sheet-title {
+      font-size: clamp(1.75rem, 6vw, 2rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      font-weight: 600;
+    }
+    .seg-btn, .form-label, .slot-chip, .msg-btn {
+      font-size: var(--type-body-sm);
+      line-height: 1.4;
+    }
+    .form-label { font-weight: 700; margin-bottom: 5px; }
+    .card-preview-label { font-size: var(--type-micro); letter-spacing: var(--tracking-label); }
+    .card-preview-text {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-style: italic;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    :where(button, a, input, textarea, select):focus-visible {
+      outline: 2px solid var(--accent-sage);
+      outline-offset: 3px;
+    }
+
+    @media (min-width: 700px) {
+      .app-header { padding: 20px 24px 14px; }
+      .brand-title { font-size: 2rem; }
+      .brand-sub { font-size: var(--type-body-sm); }
+      .panel-scroll { padding: 22px 24px 112px; }
+      .flower-card { padding: 16px 18px; }
+      .flower-thumb { width: 72px; height: 72px; }
+      .flower-name { font-size: 1rem; }
+      .flower-meta { font-size: var(--type-body); }
+      .total-price { font-size: 1.8rem; }
+    }
+
+    @media (max-width: 360px) {
+      .app-header { padding-left: 12px; padding-right: 12px; gap: 8px; }
+      .brand-title { font-size: 1.4rem; }
+      .icon-pill-btn { padding: 8px 9px; font-size: var(--type-caption); }
+      .flower-card { gap: 9px; padding: 11px; }
+      .flower-thumb { width: 54px; height: 54px; }
+      .flower-name { font-size: var(--type-body); }
+      .step-btn { width: 28px; height: 28px; }
+      .step-input { width: 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
   </style>
 </head>
 <body>
