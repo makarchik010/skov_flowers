@@ -892,6 +892,29 @@
         transition-duration: 0.01ms !important;
       }
     }
+    /* Фикс мобильного скролла: показываем весь конструктор и не обрезаем экран */
+@media (max-width: 699px) {
+  .app-shell {
+    height: auto !important;
+    min-height: 100dvh;
+    overflow: visible !important;
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .panel-scroll {
+    overflow-y: visible !important;
+    flex: none !important;
+    padding-bottom: 24px !important;
+  }
+
+  .bottom-bar {
+    position: fixed !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+  }
+}
   </style>
 </head>
 <body>
