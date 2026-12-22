@@ -6,7 +6,7 @@
   <title>L’Atelier Botanique — Конструктор авторских букетов | Ижевск</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-outer: #ECE9E2;
@@ -24,26 +24,41 @@
       --shadow-float: 0 -6px 24px rgba(28, 30, 27, 0.07);
       --radius-md: 16px;
       --radius-sm: 12px;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-hand: 'Caveat', cursive;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --control-height: 40px;
+      --control-radius: 12px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
+    html { font-size: 16px; }
     body {
       font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
       background-color: var(--bg-outer);
       color: var(--text-primary);
       display: flex;
       justify-content: center;
       min-height: 100dvh;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, a, input, textarea, select {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+    }
+
+    :where(button, a, input, textarea, select):focus-visible {
+      outline: 2px solid var(--accent-sage);
+      outline-offset: 2px;
     }
 
     .app-shell {
       width: 100%;
-      max-width: 430px;
+      max-width: 520px;
       height: 100dvh;
       background-color: var(--bg-app);
       display: flex;
@@ -58,14 +73,13 @@
       background: var(--text-primary);
       color: #F4F2EE;
       font-size: 11px;
-      padding: 6px 14px;
+      padding: 7px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-shrink: 0;
     }
-
     .trust-left {
       display: flex;
       align-items: center;
@@ -74,15 +88,12 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .live-dot {
-      width: 6px;
-      height: 6px;
+      width: 6px; height: 6px;
       border-radius: 50%;
       background: #7ED389;
       flex-shrink: 0;
     }
-
     .trust-link {
       color: #FFFFFF;
       text-decoration: underline;
@@ -90,108 +101,70 @@
       background: none;
       border: none;
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
     }
 
     /* Header */
     .app-header {
-      padding: 10px 16px 6px;
+      padding: 12px 16px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       background: var(--bg-app);
       z-index: 10;
+      flex-shrink: 0;
     }
-
     .brand-title {
-      font-family: var(--font-serif);
       font-size: 21px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
     }
-
     .brand-sub {
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--text-secondary);
-      margin-top: 2px;
+      margin-top: 3px;
     }
-
     .header-actions {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
-
-    .icon-pill-btn {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      color: var(--text-primary);
-      font-size: 11.5px;
-      font-weight: 500;
-      padding: 6px 10px;
-      border-radius: 99px;
-      cursor: pointer;
-      text-decoration: none;
+    .icon-pill-btn, .share-btn {
+      height: var(--control-height);
+      padding: 0 10px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-    }
-
-    /* Intro: explain the value before the constructor */
-    .intro-block {
-      width: 100%;
-      max-width: 620px;
-      text-align: center;
-      padding: 8px 12px 10px;
-    }
-    .intro-eyebrow {
-      display: inline-block;
-      color: var(--accent-sage-dark);
-      background: var(--accent-sage-light);
-      border-radius: 99px;
-      padding: 4px 9px;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .intro-title {
-      font-family: var(--font-serif);
-      font-size: clamp(21px, 5vw, 29px);
-      line-height: 1.05;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid rgba(28, 30, 27, 0.12);
+      border-radius: var(--control-radius);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: -.02em;
-      margin-bottom: 5px;
-    }
-    .intro-description {
-      color: var(--text-secondary);
-      font-size: 11px;
-      line-height: 1.45;
-      max-width: 440px;
-      margin: 0 auto 9px;
-    }
-    .intro-cta {
-      border: 0;
-      border-radius: 99px;
-      background: var(--accent-sage);
-      color: #fff;
-      min-height: 34px;
-      padding: 0 16px;
-      font: 600 11px var(--font-sans);
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(84,106,86,.16);
+      text-decoration: none;
+      white-space: nowrap;
     }
-    .intro-cta:focus-visible { outline: 2px solid var(--accent-sage-dark); outline-offset: 3px; }
+    .share-btn {
+      background: var(--accent-sage);
+      border-color: var(--accent-sage);
+      color: #FFFFFF;
+    }
+    #resetBtn {
+      background: transparent;
+    }
 
     /* Stage */
     .bouquet-stage {
       position: relative;
       flex-shrink: 0;
-      padding: 2px 14px 10px;
+      padding: 6px 14px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -199,46 +172,84 @@
       border-bottom: 1px solid var(--border-hairline);
     }
 
+    .intro-block {
+      width: 100%;
+      max-width: 560px;
+      text-align: center;
+      padding: 2px 6px 10px;
+    }
+    .intro-eyebrow {
+      display: inline-block;
+      color: var(--accent-sage-dark);
+      background: var(--accent-sage-light);
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .intro-title {
+      font-size: clamp(20px, 5vw, 25px);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 5px;
+    }
+    .intro-description {
+      color: var(--text-secondary);
+      font-size: 12px;
+      line-height: 1.45;
+      max-width: 400px;
+      margin: 0 auto 10px;
+    }
+    .intro-cta {
+      border: 0;
+      border-radius: 99px;
+      background: var(--accent-sage);
+      color: #fff;
+      min-height: 36px;
+      padding: 0 18px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(84, 106, 86, 0.18);
+    }
+
     .stats-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--border-hairline);
-      padding: 4px 11px;
+      padding: 5px 12px;
       border-radius: 99px;
       font-size: 11.5px;
       color: var(--text-secondary);
-      margin-bottom: 2px;
+      margin-bottom: 4px;
     }
-
-    .stats-pill strong { color: var(--text-primary); font-weight: 600; }
+    .stats-pill strong { color: var(--text-primary); font-weight: 700; }
     .stats-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--text-muted); }
 
     .canvas-wrapper {
       position: relative;
-      width: 228px;
-      height: 228px;
+      width: min(62vw, 236px);
+      aspect-ratio: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       user-select: none;
+      filter: drop-shadow(0 10px 16px rgba(63, 52, 48, 0.08));
     }
-
-    .canvas-wrapper.drag-active {
-      touch-action: none;
-    }
-
+    .canvas-wrapper.drag-active { touch-action: none; }
     #bouquetSvg { width: 100%; height: 100%; overflow: visible; }
 
     .flower-node {
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: saturate(1.05);
     }
-
-    .canvas-wrapper.drag-active .flower-node {
-      cursor: grab;
-    }
-
+    .canvas-wrapper.drag-active .flower-node { cursor: grab; }
     .flower-node.dragging {
       cursor: grabbing !important;
       transition: none !important;
@@ -246,119 +257,166 @@
     }
 
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.25) rotate(-18deg); }
-      70% { opacity: 1; transform: scale(1.06) rotate(3deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+      0% { opacity: 0; transform: scale(0.25); }
+      70% { opacity: 1; transform: scale(1.08); }
+      100% { opacity: 1; transform: scale(1); }
     }
-
     .flower-enter { animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* Postcard Tag (Hidden until explicitly enabled!) */
+    /* Postcard Tag */
     .card-preview-tag {
       position: absolute;
       bottom: 6px;
-      right: -10px;
+      right: -8px;
       background: #FFFDF9;
       border: 1px solid rgba(30, 32, 29, 0.14);
       box-shadow: 0 6px 16px rgba(30, 32, 29, 0.12);
-      padding: 5px 9px;
-      border-radius: 6px;
-      max-width: 116px;
-      transform: rotate(6deg);
+      padding: 6px 10px;
+      border-radius: 8px;
+      max-width: 120px;
+      transform: rotate(5deg);
       pointer-events: none;
-      transition: all 0.22s ease;
+    }
+    .card-preview-tag.hidden { display: none; }
+    .card-preview-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: block;
+    }
+    .card-preview-text {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-primary);
+      word-break: break-word;
     }
 
-    .card-preview-tag.hidden {
-      display: none;
-    }
-    .card-preview-label { font-size: 8px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); display: block; }
-    .card-preview-text { font-family: var(--font-hand); font-size: 14px; line-height: 1.1; color: var(--text-primary); }
-
-    /* Curated signature bouquets */
+    /* Curated Presets */
     .presets-heading {
       width: 100%;
-      max-width: 620px;
-      padding: 12px 2px 7px;
+      padding: 10px 2px 6px;
       display: flex;
-      align-items: end;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 10px;
     }
     .presets-kicker {
       display: block;
       color: var(--accent-sage-dark);
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: .14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .presets-title {
-      font: 600 21px/1.05 var(--font-serif);
-      color: var(--text-primary);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
     }
     .presets-note {
-      max-width: 112px;
+      max-width: 130px;
       color: var(--text-muted);
-      font-size: 9px;
-      line-height: 1.35;
+      font-size: 10px;
+      line-height: 1.3;
       text-align: right;
     }
-    .presets-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; width:100%; max-width:620px; padding:3px 0 12px; }
-    .preset-pill { position:relative; min-width:0; padding:0 0 10px; overflow:hidden; display:flex; flex-direction:column; align-items:stretch; text-align:left; color:var(--text-primary); background:#fff; border:1px solid rgba(28,30,27,.10); border-radius:15px; cursor:pointer; transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
-    .preset-art { position:relative; height:102px; margin:5px 5px 8px; overflow:hidden; border-radius:11px; background:radial-gradient(ellipse at 50% 62%,#fff 0%,#F5F1EA 72%); }
-    .preset-art::after { content:''; position:absolute; left:14%; right:14%; bottom:7px; height:1px; background:rgba(70,78,65,.12); }
-    .preset-art img { position:absolute; width:68%; height:88%; bottom:3px; object-fit:contain; mix-blend-mode:multiply; pointer-events:none; }
-    .preset-art img:nth-child(1) { left:-8%; transform:rotate(-13deg); }
-    .preset-art img:nth-child(2) { left:17%; width:70%; height:96%; z-index:1; }
-    .preset-art img:nth-child(3) { right:-9%; transform:rotate(12deg); }
-    .preset-copy { display:block; padding:0 9px; }
-    .preset-pill strong { display:block; font:600 14px/1.1 var(--font-serif); }
-    .preset-pill .preset-meta { display:block; color:var(--text-secondary); font-size:9px; line-height:1.35; margin-top:5px; }
-    .preset-action { display:block; margin:8px 9px 0; padding-top:7px; border-top:1px solid rgba(28,30,27,.08); color:var(--accent-sage-dark); font-size:8px; font-weight:700; letter-spacing:.01em; }
-    .preset-pill.active { border-color:var(--accent-sage); box-shadow:inset 0 0 0 1px var(--accent-sage),0 5px 14px rgba(63,82,65,.10); transform:translateY(-2px); }
-    @media (max-width:360px) { .presets-strip { gap:5px; } .preset-art { height:86px; margin:4px 4px 7px; } .preset-copy { padding:0 7px; } .preset-pill strong { font-size:12px; } .preset-pill .preset-meta { font-size:8px; } .preset-action { margin-left:7px; margin-right:7px; font-size:7px; } }
+
+    .presets-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      padding: 3px 0 10px;
+    }
+    .preset-pill {
+      min-width: 0;
+      padding: 0 0 9px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: left;
+      color: var(--text-primary);
+      background: #FFFFFF;
+      border: 1px solid rgba(28, 30, 27, 0.10);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .preset-art {
+      position: relative;
+      height: 82px;
+      margin: 5px 5px 7px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: radial-gradient(ellipse at 50% 62%, #fff 0%, #F5F1EA 72%);
+    }
+    .preset-art img {
+      position: absolute;
+      width: 68%;
+      height: 88%;
+      bottom: 3px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+    .preset-art img:nth-child(1) { left: -8%; transform: rotate(-13deg); }
+    .preset-art img:nth-child(2) { left: 17%; width: 70%; height: 96%; z-index: 1; }
+    .preset-art img:nth-child(3) { right: -9%; transform: rotate(12deg); }
+    .preset-copy { display: block; padding: 0 9px; }
+    .preset-pill strong { display: block; font-size: 13px; font-weight: 700; line-height: 1.15; }
+    .preset-meta { display: block; color: var(--text-secondary); font-size: 10px; line-height: 1.3; margin-top: 3px; }
+    .preset-action {
+      display: block;
+      margin: 7px 9px 0;
+      padding-top: 6px;
+      border-top: 1px solid rgba(28, 30, 27, 0.08);
+      color: var(--accent-sage-dark);
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+    .preset-pill.active {
+      border-color: var(--accent-sage);
+      box-shadow: inset 0 0 0 1px var(--accent-sage), 0 5px 14px rgba(63, 82, 65, 0.10);
+    }
+
     /* Stage Controls */
     .stage-controls {
       display: flex;
       gap: 6px;
       width: 100%;
       justify-content: center;
+      flex-wrap: wrap;
     }
-
     .control-chip {
+      min-height: 36px;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
-      border-radius: 99px;
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 500;
+      border-radius: 11px;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--text-secondary);
       cursor: pointer;
-      transition: all 0.18s ease;
     }
-
     .control-chip.active {
       background: var(--accent-sage-light);
       border-color: var(--accent-sage);
       color: var(--accent-sage-dark);
-      font-weight: 600;
     }
-
     .control-chip.highlight {
       border-color: var(--text-primary);
       color: var(--text-primary);
-      font-weight: 600;
     }
-
-    .control-chip:disabled {
-      opacity: 0.45;
-      cursor: default;
-    }
+    .control-chip:disabled { opacity: 0.45; cursor: default; }
 
     /* Tabs */
     .nav-tabs {
@@ -366,18 +424,17 @@
       grid-template-columns: repeat(4, 1fr);
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-hairline);
-      padding: 0 8px;
+      padding: 0 6px;
       flex-shrink: 0;
     }
-
     .nav-tab {
       position: relative;
+      min-height: 46px;
       background: none;
       border: none;
-      padding: 11px 4px;
-      font-family: var(--font-sans);
+      padding: 0 4px;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-secondary);
       cursor: pointer;
       display: flex;
@@ -385,8 +442,7 @@
       justify-content: center;
       gap: 4px;
     }
-
-    .nav-tab.active { color: var(--text-primary); font-weight: 600; }
+    .nav-tab.active { color: var(--text-primary); font-weight: 700; }
     .nav-tab.active::after {
       content: '';
       position: absolute;
@@ -395,13 +451,12 @@
       background: var(--accent-sage);
       border-radius: 2px 2px 0 0;
     }
-
     .tab-badge {
       background: var(--accent-sage);
       color: #fff;
       font-size: 10px;
-      font-weight: 600;
-      padding: 1px 5px;
+      font-weight: 700;
+      padding: 1px 6px;
       border-radius: 99px;
     }
 
@@ -409,14 +464,15 @@
     .panel-scroll {
       flex: 1;
       overflow-y: auto;
-      padding: 12px 16px 96px;
+      padding: 14px 16px calc(92px + env(safe-area-inset-bottom, 0px));
+      min-height: 0;
     }
-
     .tab-pane { display: none; }
-    .tab-pane.active { display: block; animation: paneEnter 0.26s cubic-bezier(.2,.7,.2,1) both; }
-    @keyframes paneEnter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
-    .nav-tab { transition: color .18s ease, background-color .18s ease; }
-    @media (prefers-reduced-motion: reduce) { .tab-pane.active, .nav-tab { animation: none !important; transition: none !important; } }
+    .tab-pane.active { display: block; animation: paneEnter 0.24s cubic-bezier(.2, .7, .2, 1) both; }
+    @keyframes paneEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .filter-row {
       display: flex;
@@ -426,37 +482,38 @@
       scrollbar-width: none;
     }
     .filter-row::-webkit-scrollbar { display: none; }
-
     .filter-pill {
       flex-shrink: 0;
+      min-height: 36px;
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
-      border-radius: 99px;
-      padding: 5px 11px;
+      border-radius: 11px;
+      padding: 0 12px;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-secondary);
       cursor: pointer;
     }
-    .filter-pill.active { background: var(--text-primary); color: #FFF; border-color: var(--text-primary); }
+    .filter-pill.active {
+      background: var(--text-primary);
+      color: #FFF;
+      border-color: var(--text-primary);
+    }
 
     /* Flower Cards */
-    .flower-list { display: flex; flex-direction: column; gap: 9px; }
-
+    .flower-list { display: flex; flex-direction: column; gap: 10px; }
     .flower-card {
       position: relative;
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
-      padding: 10px 12px;
+      padding: 12px;
       display: flex;
       align-items: center;
       gap: 12px;
     }
-
     .flower-thumb {
-      width: 56px;
-      height: 56px;
+      width: 60px; height: 60px;
       border-radius: 14px;
       background: #FFFFFF;
       border: 1px solid var(--border-hairline);
@@ -466,23 +523,15 @@
       flex-shrink: 0;
       overflow: hidden;
     }
-
-    .flower-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .flower-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .flower-info { flex: 1; min-width: 0; }
-    .flower-name { font-size: 13.5px; font-weight: 600; margin-bottom: 2px; }
-    .flower-meta { font-size: 11.5px; color: var(--text-secondary); margin-bottom: 6px; }
+    .flower-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; line-height: 1.3; }
+    .flower-meta { font-size: 12px; color: var(--text-secondary); margin-bottom: 7px; }
     .swatch-row { display: flex; align-items: center; gap: 6px; }
-
     .color-dot {
-      width: 18px; height: 18px;
+      width: 19px; height: 19px;
       border-radius: 50%;
-      border: 1px solid rgba(0,0,0,0.15);
+      border: 1px solid rgba(0, 0, 0, 0.15);
       cursor: pointer;
       transition: transform 0.15s ease;
     }
@@ -501,31 +550,29 @@
       padding: 3px;
       border: 1px solid var(--border-hairline);
     }
-
     .step-btn {
-      width: 28px; height: 28px;
+      width: 30px; height: 30px;
       border-radius: 50%;
       border: none;
       background: var(--bg-surface);
       color: var(--text-primary);
-      font-size: 16px;
+      font-size: 17px;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
     }
     .step-btn.plus { background: var(--accent-sage); color: #FFF; }
-    .step-btn:active { transform: scale(0.9); }
-
+    .step-btn:active { transform: scale(0.92); }
     .step-input {
-      width: 34px;
+      width: 32px;
       border: none;
       background: transparent;
       text-align: center;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
       color: var(--text-primary);
       outline: none;
       -moz-appearance: textfield;
@@ -539,7 +586,7 @@
       background: var(--text-primary);
       color: #FFF;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 2px 7px;
       border-radius: 99px;
       pointer-events: none;
@@ -553,34 +600,33 @@
       100% { opacity: 0; transform: translateY(-14px); }
     }
 
-    /* Packaging & Extras */
+    /* Packaging, Extras & Tools */
     .section-label {
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--text-secondary);
       margin-bottom: 10px;
     }
-
     .texture-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
     .texture-card {
       background: var(--bg-surface);
       border: 1.5px solid var(--border-hairline);
-      border-radius: var(--radius-sm);
-      padding: 11px 12px;
+      border-radius: 14px;
+      padding: 13px;
       cursor: pointer;
     }
     .texture-card.active { border-color: var(--accent-sage); background: var(--accent-sage-light); }
-    .texture-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+    .texture-title { font-size: 13.5px; font-weight: 700; margin-bottom: 2px; }
     .texture-price { font-size: 12px; color: var(--text-secondary); }
 
     .wrap-colors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .wrap-color-item {
       background: var(--bg-surface);
       border: 1.5px solid var(--border-hairline);
-      border-radius: var(--radius-sm);
-      padding: 10px 8px;
+      border-radius: 14px;
+      padding: 11px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -588,22 +634,22 @@
       cursor: pointer;
     }
     .wrap-color-item.active { border-color: var(--text-primary); }
-    .wrap-swatch { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.12); }
-    .wrap-color-name { font-size: 12px; font-weight: 500; }
+    .wrap-swatch { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.12); }
+    .wrap-color-name { font-size: 12px; font-weight: 600; }
 
     .card-box {
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 15px;
       margin-bottom: 12px;
     }
-    .card-box-header { display: flex; align-items: center; justify-content: space-between; }
+    .card-box-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
     .switch {
       position: relative; width: 44px; height: 24px;
       background: #DCD9D2; border-radius: 99px; cursor: pointer;
-      transition: background 0.2s ease;
+      transition: background 0.2s ease; flex-shrink: 0;
     }
     .switch.on { background: var(--accent-sage); }
     .switch::after {
@@ -617,20 +663,46 @@
     .card-input-area.visible { display: block; }
 
     .text-input {
-      width: 100%; padding: 10px 12px;
+      width: 100%;
+      padding: 11px 13px;
       border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-sm);
+      border-radius: 12px;
       background: var(--bg-app);
-      font-family: var(--font-sans); font-size: 13px;
+      font-size: 14px;
       outline: none;
     }
     .text-input:focus { border-color: var(--accent-sage); background: #FFF; }
 
     .quick-phrases { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .phrase-chip {
-      background: var(--bg-subtle); border: none; border-radius: 99px;
-      padding: 4px 10px; font-size: 11px; color: var(--text-secondary); cursor: pointer;
+      background: var(--bg-subtle); border: none; border-radius: 10px;
+      padding: 6px 11px; font-size: 12px; font-weight: 500; color: var(--text-secondary); cursor: pointer;
     }
+
+    .atelier-tools {
+      background: linear-gradient(135deg, #fff, #f4f1eb);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+    .atelier-tools h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .atelier-tools p { font-size: 12px; color: var(--text-secondary); line-height: 1.45; margin-bottom: 10px; }
+    .budget-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    .budget-btn, .decor-btn {
+      min-height: 38px;
+      border: 1px solid var(--border-hairline);
+      background: #fff;
+      border-radius: 11px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .decor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 8px 0 12px; }
+    .decor-btn.active { border-color: var(--accent-sage); background: var(--accent-sage-light); }
+    .budget-result, .trust-note { font-size: 11.5px; color: var(--accent-sage-dark); margin-top: 8px; line-height: 1.4; }
 
     .addon-item {
       display: flex; align-items: center; justify-content: space-between;
@@ -641,53 +713,64 @@
     .addon-check {
       width: 22px; height: 22px; border-radius: 6px;
       border: 1.5px solid #C6C3BC; display: flex; align-items: center; justify-content: center;
-      color: transparent;
+      color: transparent; flex-shrink: 0;
     }
     .addon-check.checked { background: var(--accent-sage); border-color: var(--accent-sage); color: #FFF; }
 
     .summary-row {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 10px 0; border-bottom: 1px solid var(--border-hairline); font-size: 13px;
     }
     .summary-row:last-child { border-bottom: none; }
 
     /* Bottom Bar */
     .bottom-bar {
-      position: absolute; bottom: 0; left: 0; right: 0;
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-hairline);
-      padding: 11px 16px calc(11px + env(safe-area-inset-bottom));
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 16px calc(11px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       box-shadow: var(--shadow-float);
       z-index: 30;
     }
-
-    .total-label { font-size: 11px; color: var(--text-secondary); }
-    .total-price { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
-
+    .total-label { font-size: 11.5px; color: var(--text-secondary); }
+    .total-price { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.15; }
     .cta-btn {
-      background: var(--accent-sage); color: #FFF; border: none;
-      border-radius: 14px; padding: 13px 20px;
-      font-family: var(--font-sans); font-size: 14px; font-weight: 600;
+      min-height: 46px;
+      background: var(--accent-sage);
+      color: #FFF;
+      border: none;
+      border-radius: 13px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(84, 106, 86, 0.28);
+      box-shadow: 0 5px 14px rgba(84, 106, 86, 0.22);
       white-space: nowrap;
     }
     .cta-btn:disabled { background: #B8BBB4; box-shadow: none; cursor: not-allowed; }
 
     /* Modals */
     .modal-backdrop {
-      position: absolute; inset: 0;
+      position: fixed;
+      inset: 0;
       background: rgba(24, 26, 23, 0.48);
       backdrop-filter: blur(3px);
       z-index: 50;
-      display: none; align-items: flex-end;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
     }
-    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
-
+    .modal-backdrop.open { display: flex; }
     .modal-sheet {
-      width: 100%; max-height: 92dvh;
+      width: 100%;
+      max-width: 560px;
+      max-height: 92dvh;
       background: var(--bg-app);
       border-radius: 24px 24px 0 0;
       padding: 18px 18px 28px;
@@ -697,712 +780,130 @@
     @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
     .sheet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .sheet-title { font-family: var(--font-serif); font-size: 24px; font-weight: 600; }
-    .close-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--bg-subtle); font-size: 18px; cursor: pointer; }
+    .sheet-title { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
+    .close-btn { width: 34px; height: 34px; border-radius: 10px; border: none; background: var(--bg-subtle); font-size: 16px; cursor: pointer; }
 
     .seg-control { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-subtle); padding: 3px; border-radius: 12px; margin-bottom: 12px; }
-    .seg-btn { border: none; background: none; padding: 8px; border-radius: 9px; font-size: 13px; color: var(--text-secondary); cursor: pointer; }
-    .seg-btn.active { background: #FFF; color: var(--text-primary); font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .seg-btn { border: none; background: none; min-height: 38px; padding: 6px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
+    .seg-btn.active { background: #FFF; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
+
     .form-group { margin-bottom: 12px; }
-    .form-label { display: block; font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-bottom: 5px; }
+    .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
     .slot-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-    .slot-chip { background: #FFF; border: 1px solid var(--border-hairline); border-radius: 10px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+    .slot-chip { min-height: 36px; background: #FFF; border: 1px solid var(--border-hairline); border-radius: 10px; padding: 0 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .slot-chip.active { background: var(--accent-sage); color: #FFF; border-color: var(--accent-sage); }
-    .info-banner { background: var(--accent-sage-light); color: var(--accent-sage-dark); padding: 10px 12px; border-radius: 12px; font-size: 12px; line-height: 1.45; margin-bottom: 12px; }
+    .info-banner { background: var(--accent-sage-light); color: var(--accent-sage-dark); padding: 11px 13px; border-radius: 12px; font-size: 12.5px; line-height: 1.45; margin-bottom: 12px; }
     .photo-guarantee-box {
       background: #FFF;
       border: 1px solid var(--accent-sage);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       display: flex;
       align-items: flex-start;
       gap: 10px;
       margin: 12px 0;
       cursor: pointer;
     }
-    .tg-preview { background: #1E242B; color: #E8EEF5; border-radius: 14px; padding: 12px; font-family: monospace; font-size: 11px; line-height: 1.45; white-space: pre-wrap; margin-top: 12px; }
+    .tg-preview {
+      background: #1E242B;
+      color: #E8EEF5;
+      border-radius: 14px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      margin-top: 12px;
+    }
     .messenger-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
     .msg-btn {
+      min-height: 42px;
       display: flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 11px; border-radius: 12px; text-decoration: none;
-      font-size: 13px; font-weight: 600; background: #FFF; border: 1px solid var(--border-hairline); color: var(--text-primary);
-    }
-@media (min-width:700px){body{padding:28px;align-items:flex-start}.app-shell{max-width:1180px;min-height:820px;height:auto;border-radius:26px;display:grid;grid-template-columns:minmax(360px,.9fr) minmax(420px,1.1fr);grid-template-rows:auto auto auto 1fr auto}.trust-strip,.app-header{grid-column:1/-1}.bouquet-stage{grid-column:1;grid-row:3/5;justify-content:center;padding:28px;border-right:1px solid var(--border-hairline);border-bottom:0}.canvas-wrapper{width:min(34vw,390px);height:min(34vw,390px)}.presets-strip{justify-content:center;flex-wrap:wrap}.nav-tabs{grid-column:2;grid-row:3}.panel-scroll{grid-column:2;grid-row:4;min-height:500px}.bottom-bar{grid-column:1/-1;position:relative}.modal-backdrop{position:fixed}.modal-sheet{max-width:620px;margin:0 auto;align-self:center;border-radius:24px}}
-@media(max-width:699px){.app-shell{max-width:520px;height:100dvh}.presets-strip{justify-content:flex-start}}
-.atelier-tools{background:linear-gradient(135deg,#fff,#f4f1eb);border:1px solid var(--border-hairline);border-radius:16px;padding:14px;margin:12px 0}.atelier-tools h3{font-family:var(--font-serif);font-size:22px;margin-bottom:4px}.atelier-tools p{font-size:11px;color:var(--text-secondary);line-height:1.45;margin-bottom:10px}.budget-row{display:flex;gap:7px;flex-wrap:wrap}.budget-btn,.decor-btn,.share-btn{border:1px solid var(--border-hairline);background:#fff;border-radius:10px;padding:8px 11px;font:600 12px var(--font-sans);color:var(--text-primary);cursor:pointer}.decor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0 15px}.decor-btn.active{border-color:var(--accent-sage);background:var(--accent-sage-light)}.budget-result,.trust-note{font-size:11px;color:var(--accent-sage-dark);margin-top:9px;line-height:1.4}.share-btn{border-radius:99px;padding:6px 10px;font-weight:500}.
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
-    /* ==========================================================================
-       PREMIUM TYPOGRAPHY SYSTEM
-       One interface family, one editorial display family, consistent type scale.
-       ========================================================================== */
-    :root {
-      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-hand: 'Cormorant Garamond', Georgia, serif;
-
-      --type-micro: 0.6875rem;
-      --type-caption: 0.75rem;
-      --type-body-sm: 0.8125rem;
-      --type-body: 0.875rem;
-      --type-body-lg: 0.9375rem;
-      --type-title-sm: 1rem;
-      --type-title: 1.25rem;
-      --type-display: clamp(1.75rem, 5vw, 2.125rem);
-
-      --leading-tight: 1.18;
-      --leading-normal: 1.5;
-      --leading-relaxed: 1.65;
-      --tracking-ui: -0.015em;
-      --tracking-label: 0.075em;
+      border-radius: 12px; text-decoration: none;
+      font-size: 13px; font-weight: 600;
+      background: #FFF; border: 1px solid var(--border-hairline); color: var(--text-primary);
     }
 
-    html { font-size: 16px; }
-    body {
-      font-family: var(--font-sans);
-      font-size: var(--type-body);
-      line-height: var(--leading-normal);
-      letter-spacing: var(--tracking-ui);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      font-kerning: normal;
+    /* Desktop Grid */
+    @media (min-width: 760px) {
+      body { padding: 28px; align-items: flex-start; }
+      .app-shell {
+        max-width: 1160px;
+        min-height: 800px;
+        height: auto;
+        border-radius: 26px;
+        display: grid;
+        grid-template-columns: minmax(380px, 0.92fr) minmax(420px, 1.08fr);
+        grid-template-rows: auto auto auto 1fr auto;
+      }
+      .trust-strip, .app-header { grid-column: 1 / -1; }
+      .app-header { padding: 16px 24px 12px; }
+      .brand-title { font-size: 26px; }
+      .bouquet-stage {
+        grid-column: 1;
+        grid-row: 3 / 5;
+        justify-content: center;
+        padding: 24px;
+        border-right: 1px solid var(--border-hairline);
+        border-bottom: 0;
+      }
+      .canvas-wrapper { width: min(32vw, 350px); }
+      .nav-tabs { grid-column: 2; grid-row: 3; }
+      .panel-scroll { grid-column: 2; grid-row: 4; min-height: 520px; padding: 18px 24px 100px; }
+      .bottom-bar { grid-column: 1 / -1; position: relative; }
+      .modal-backdrop { align-items: center; }
+      .modal-sheet { border-radius: 24px; }
     }
 
-    button, input, textarea, select { font: inherit; letter-spacing: inherit; }
-    button { line-height: 1.25; }
-
-    .trust-strip, .trust-link {
-      font-size: var(--type-micro);
-      line-height: 1.4;
-      letter-spacing: 0;
-    }
-    .app-header { padding: 14px 18px 10px; gap: 14px; }
-    .brand-title {
-      font-size: clamp(1.55rem, 5vw, 1.8rem);
-      line-height: 0.98;
-      letter-spacing: -0.035em;
-      font-weight: 600;
-    }
-    .brand-sub {
-      font-size: var(--type-caption);
-      line-height: 1.45;
-      letter-spacing: 0;
-      margin-top: 6px;
-    }
-    .header-actions { gap: 7px; }
-    .icon-pill-btn {
-      font-size: var(--type-body-sm);
-      line-height: 1.2;
-      font-weight: 600;
-      padding: 9px 12px;
-      min-height: 40px;
-      letter-spacing: -0.02em;
-    }
-
-    .stats-pill {
-      font-size: var(--type-body-sm);
-      line-height: 1.35;
-      padding: 7px 13px;
-      gap: 8px;
-    }
-    .canvas-wrapper { width: min(58vw, 248px); height: min(58vw, 248px); }
-    .preset-pill {
-      font-size: var(--type-body-sm);
-      line-height: 1.3;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-weight: 600;
-    }
-    .preset-pill span {
-      font-size: var(--type-caption);
-      line-height: 1.35;
-      margin-top: 2px;
-      font-weight: 500;
-    }
-    .control-chip {
-      font-size: var(--type-caption);
-      line-height: 1.35;
-      padding: 8px 12px;
-      font-weight: 600;
-    }
-
-    .nav-tab {
-      font-size: var(--type-body);
-      line-height: 1.25;
-      font-weight: 600;
-      padding: 14px 4px;
-      letter-spacing: -0.025em;
-    }
-    .nav-tab.active { font-weight: 700; }
-    .tab-badge {
-      font-size: var(--type-micro);
-      line-height: 1.35;
-      padding: 2px 6px;
-    }
-    .panel-scroll { padding: 16px 16px 104px; }
-
-    .filter-pill {
-      font-size: var(--type-body-sm);
-      line-height: 1.25;
-      font-weight: 600;
-      padding: 9px 13px;
-    }
-    .flower-list { gap: 10px; }
-    .flower-card {
-      padding: 13px 14px;
-      gap: 13px;
-      border-radius: 18px;
-    }
-    .flower-thumb { width: 62px; height: 62px; border-radius: 15px; }
-    .flower-name {
-      font-size: var(--type-body-lg);
-      line-height: 1.3;
-      letter-spacing: -0.025em;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-    .flower-meta {
-      font-size: var(--type-body-sm);
-      line-height: 1.45;
-      letter-spacing: -0.01em;
-      margin-bottom: 8px;
-    }
-    .color-dot { width: 19px; height: 19px; }
-    .stepper-wrap { padding: 3px; }
-    .step-btn { width: 31px; height: 31px; font-size: 17px; }
-    .step-input { font-size: var(--type-body); font-weight: 700; }
-
-    .section-label {
-      font-size: var(--type-micro);
-      line-height: 1.4;
-      letter-spacing: var(--tracking-label);
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-    .texture-grid { gap: 10px; margin-bottom: 20px; }
-    .texture-card { padding: 14px; border-radius: 14px; }
-    .texture-title { font-size: var(--type-body); line-height: 1.35; font-weight: 700; }
-    .texture-price { font-size: var(--type-body-sm); line-height: 1.4; margin-top: 3px; }
-    .wrap-color-item { padding: 12px 9px; gap: 8px; border-radius: 14px; }
-    .wrap-color-name { font-size: var(--type-body-sm); line-height: 1.35; font-weight: 600; }
-
-    .card-box { padding: 16px; border-radius: 18px; }
-    .text-input {
-      padding: 12px 14px;
-      font-size: var(--type-body);
-      line-height: 1.4;
-      border-radius: 12px;
-    }
-    .phrase-chip { font-size: var(--type-caption); line-height: 1.35; padding: 7px 11px; }
-    .addon-item { padding: 14px 15px; border-radius: 16px; }
-    .summary-row {
-      font-size: var(--type-body-sm);
-      line-height: 1.5;
-      padding: 12px 0;
-    }
-
-    .bottom-bar { padding: 13px 18px calc(13px + env(safe-area-inset-bottom)); gap: 14px; }
-    .total-label { font-size: var(--type-caption); line-height: 1.35; }
-    .total-price {
-      font-size: 1.55rem;
-      line-height: 1.15;
-      letter-spacing: -0.045em;
-      font-weight: 700;
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-    .cta-btn {
-      min-height: 48px;
-      padding: 14px 22px;
-      border-radius: 15px;
-      font-size: var(--type-body);
-      line-height: 1.25;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      box-shadow: 0 5px 14px rgba(84, 106, 86, 0.18);
-    }
-
-    .sheet-title {
-      font-size: clamp(1.75rem, 6vw, 2rem);
-      line-height: 1.05;
-      letter-spacing: -0.035em;
-      font-weight: 600;
-    }
-    .seg-btn, .form-label, .slot-chip, .msg-btn {
-      font-size: var(--type-body-sm);
-      line-height: 1.4;
-    }
-    .form-label { font-weight: 700; margin-bottom: 5px; }
-    .card-preview-label { font-size: var(--type-micro); letter-spacing: var(--tracking-label); }
-    .card-preview-text {
-      font-family: var(--font-serif);
-      font-size: 1.2rem;
-      font-style: italic;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-
-    :where(button, a, input, textarea, select):focus-visible {
-      outline: 2px solid var(--accent-sage);
-      outline-offset: 3px;
-    }
-
-    @media (min-width: 700px) {
-      .app-header { padding: 20px 24px 14px; }
-      .brand-title { font-size: 2rem; }
-      .brand-sub { font-size: var(--type-body-sm); }
-      .panel-scroll { padding: 22px 24px 112px; }
-      .flower-card { padding: 16px 18px; }
-      .flower-thumb { width: 72px; height: 72px; }
-      .flower-name { font-size: 1rem; }
-      .flower-meta { font-size: var(--type-body); }
-      .total-price { font-size: 1.8rem; }
-    }
-
-    @media (max-width: 360px) {
-      .app-header { padding-left: 12px; padding-right: 12px; gap: 8px; }
-      .brand-title { font-size: 1.4rem; }
-      .icon-pill-btn { padding: 8px 9px; font-size: var(--type-caption); }
-      .flower-card { gap: 9px; padding: 11px; }
-      .flower-thumb { width: 54px; height: 54px; }
-      .flower-name { font-size: var(--type-body); }
-      .step-btn { width: 28px; height: 28px; }
-      .step-input { width: 28px; }
+    /* Mobile Header & Presets Polish */
+    @media (max-width: 699px) {
+      .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .header-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .header-actions > a,
+      .header-actions > button {
+        width: 100%;
+        padding: 0 6px;
+        font-size: 11px;
+      }
+      .presets-strip {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(144px, 44%);
+        grid-template-columns: none;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .preset-pill { scroll-snap-align: start; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
     }
-
-
-    /* Final unified visual language: one family, consistent control geometry. */
-    :root {
-      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-hand: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-      --control-height: 42px;
-      --control-radius: 12px;
-      --control-font: 0.8125rem;
-    }
-    body, button, input, textarea, select,
-    .brand-title, .sheet-title, .atelier-tools h3,
-    .card-preview-text, .tg-preview {
-      font-family: var(--font-sans) !important;
-    }
-    body { font-size: 14px; }
-    .brand-title {
-      font-size: 23px;
-      line-height: 1.08;
-      letter-spacing: -0.055em;
-      font-weight: 700;
-    }
-    .brand-sub { font-size: 12px; line-height: 1.45; }
-    .sheet-title { font-size: 22px; font-weight: 700; letter-spacing: -.04em; }
-    .atelier-tools h3 { font-size: 17px; font-weight: 700; letter-spacing: -.03em; }
-    .flower-name { font-size: 14px; line-height: 1.35; font-weight: 700; }
-    .flower-meta { font-size: 12px; line-height: 1.45; }
-    .section-label { font-size: 11px; }
-    .trust-strip, .trust-link { font-size: 11px; }
-    .total-label { font-size: 12px; }
-    .total-price { font-size: 25px; font-weight: 700; }
-    .card-preview-text { font-size: 15px; font-weight: 600; font-style: normal; }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 7px;
-      flex-wrap: nowrap;
-    }
-    .header-actions > a,
-    .header-actions > button {
-      height: var(--control-height);
-      min-height: var(--control-height);
-      padding: 0 11px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: 1px solid rgba(28,30,27,.12);
-      border-radius: var(--control-radius);
-      background: #fff;
-      color: var(--text-primary);
-      font: 600 var(--control-font)/1 var(--font-sans);
-      letter-spacing: -.02em;
-      text-decoration: none;
-      white-space: nowrap;
-      box-shadow: 0 2px 7px rgba(28,30,27,.035);
-    }
-    .header-actions > .share-btn {
-      background: var(--accent-sage);
-      border-color: var(--accent-sage);
-      color: #fff;
-    }
-    .header-actions > #resetBtn {
-      background: transparent;
-      box-shadow: none;
-      padding: 0 10px;
-    }
-
-    /* Every interactive control follows the same typographic and geometric rules. */
-    .preset-pill, .control-chip, .nav-tab, .filter-pill,
-    .step-btn, .budget-btn, .decor-btn, .seg-btn, .slot-chip,
-    .msg-btn, .phrase-chip, .close-btn, .icon-pill-btn, .share-btn {
-      font-family: var(--font-sans) !important;
-      font-size: var(--control-font);
-      font-weight: 600;
-      letter-spacing: -.02em;
-    }
-    .filter-pill, .budget-btn, .decor-btn, .slot-chip, .msg-btn {
-      min-height: 38px;
-      padding: 0 13px;
-      border-radius: var(--control-radius);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .preset-pill { min-height: 54px; padding: 8px 12px; }
-    .preset-pill span { font-size: 11px; font-weight: 500; }
-    .control-chip { min-height: 38px; padding: 0 12px; }
-    .nav-tab { min-height: 48px; font-size: 13px; font-weight: 600; }
-    .step-btn { width: 32px; height: 32px; font-size: 17px; }
-    .step-input { font-family: var(--font-sans); font-size: 14px; font-weight: 700; }
-    .cta-btn {
-      min-height: 50px;
-      border-radius: 13px;
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: -.025em;
-      box-shadow: 0 5px 13px rgba(84,106,86,.18);
-    }
-    .seg-control .seg-btn { min-height: 40px; }
-    .text-input { font-family: var(--font-sans); font-size: 14px; }
-    .summary-row { font-size: 13px; }
-    .flower-card { border-radius: 16px; }
-    .canvas-wrapper { filter: drop-shadow(0 10px 16px rgba(63,52,48,.09)); }
-    #bouquetSvg { overflow: visible; }
-    .flower-node { filter: saturate(1.06); }
-    @media (max-width: 390px) {
-      .app-header { padding-left: 12px; padding-right: 12px; gap: 8px; }
-      .brand-title { font-size: 20px; }
-      .header-actions { gap: 5px; }
-      .header-actions > a, .header-actions > button { padding: 0 8px; font-size: 11px; }
-      .brand-sub { font-size: 11px; }
-    }
-
-    /* Final mobile consistency pass: one type family and predictable controls. */
-    :root {
-      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-serif: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-hand: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --control-height: 42px;
-      --control-radius: 11px;
-      --control-font: 13px;
-    }
-    body, body *:not(svg):not(path) {
-      font-family: var(--font-sans);
-    }
-    button, a, input, textarea, select {
-      -webkit-appearance: none;
-      font-family: var(--font-sans) !important;
-      font-kerning: normal;
-      font-variant-numeric: tabular-nums;
-    }
-    button {
-      font-size: var(--control-font);
-      font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-    }
-    .brand-title, .intro-title, .presets-title, .preset-pill strong,
-    .sheet-title, .atelier-tools h3 {
-      font-family: var(--font-sans) !important;
-      letter-spacing: -0.035em;
-      font-weight: 700;
-    }
-    .intro-title { line-height: 1.12; }
-    .presets-title { font-size: 21px; line-height: 1.12; }
-    .preset-pill strong { font-size: 15px; line-height: 1.15; }
-    .preset-pill {
-      min-height: 94px;
-      padding: 10px;
-      border-radius: 12px;
-      text-align: left;
-    }
-    .preset-pill span { font-size: 11px; line-height: 1.35; }
-    .header-actions > a,
-    .header-actions > button,
-    .icon-pill-btn,
-    .share-btn,
-    .control-chip,
-    .filter-pill,
-    .budget-btn,
-    .decor-btn,
-    .phrase-chip,
-    .seg-btn,
-    .slot-chip,
-    .msg-btn,
-    .close-btn {
-      min-height: var(--control-height);
-      box-sizing: border-box;
-      font-size: var(--control-font) !important;
-      font-weight: 600;
-      line-height: 1.2;
-      border-radius: var(--control-radius);
-    }
-    .header-actions > a,
-    .header-actions > button {
-      height: var(--control-height);
-      padding: 0 10px;
-    }
-    .nav-tab {
-      min-height: 46px;
-      padding: 0 4px;
-      font-size: 13px !important;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-    .filter-pill, .budget-btn, .decor-btn, .phrase-chip,
-    .seg-btn, .slot-chip, .msg-btn, .control-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 12px;
-    }
-    .step-btn {
-      width: 32px;
-      height: 32px;
-      min-width: 32px;
-      padding: 0;
-      font-size: 17px;
-    }
-    .step-input, .text-input {
-      font-family: var(--font-sans) !important;
-      font-size: 14px;
-    }
-    .cta-btn {
-      min-height: 48px;
-      padding: 0 20px;
-      font-family: var(--font-sans) !important;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.2;
-      border-radius: 12px;
-    }
-    .flower-name { font-size: 14px; font-weight: 700; }
-    .flower-meta, .summary-row { font-size: 12px; }
-    .section-label { font-size: 11px; }
-    @media (max-width: 390px) {
-      .app-header { align-items: center; }
-      .header-actions { gap: 5px; }
-      .header-actions > a, .header-actions > button {
-        min-height: 38px;
-        height: 38px;
-        padding: 0 8px;
-        font-size: 11px !important;
-      }
-      .brand-title { font-size: 19px; }
-      .brand-sub { font-size: 10px; }
-      .presets-strip { gap: 6px; }
-      .preset-pill { min-height: 90px; padding: 9px 7px; }
-      .preset-pill strong { font-size: 13px; }
-      .preset-pill span { font-size: 10px; }
-      .nav-tab { font-size: 12px !important; }
-      .bottom-bar { gap: 9px; }
-      .cta-btn { padding: 0 14px; }
-    }
-
-  
-    /* iPhone checkout bar: keep the full control inside the app viewport */
-    .bottom-bar {
-      box-sizing: border-box;
-      width: 100%;
-      max-width: 100%;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-      min-height: calc(68px + env(safe-area-inset-bottom, 0px));
-      gap: 10px;
-    }
-    .bottom-bar > div { min-width: 0; }
-    .total-price { line-height: 1.15; }
-    .cta-btn {
-      box-sizing: border-box;
-      min-height: 44px;
-      max-width: 58%;
-      padding: 10px 16px;
-      line-height: 1.2;
-      white-space: normal;
-    }
-    .panel-scroll { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
-    @media (max-width: 699px) {
-      .bottom-bar {
-        position: absolute;
-        padding-left: 14px;
-        padding-right: 14px;
-      }
-    }
-    @media (max-width: 360px) {
-      .bottom-bar { gap: 8px; padding-left: 11px; padding-right: 11px; }
-      .total-price { font-size: 19px; }
-      .cta-btn { max-width: 60%; padding-left: 12px; padding-right: 12px; font-size: 12px; }
-    }
-
-    /* Mobile layout reset: keep the header, builder and checkout inside the viewport. */
-    @media (max-width: 699px) {
-      html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
-      .app-shell {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        height: 100dvh;
-        overflow: hidden;
-      }
-
-      .app-header {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        align-items: start;
-        gap: 10px;
-        padding: 12px 16px 10px;
-        width: 100%;
-        min-width: 0;
-      }
-      .app-header > div:first-child { min-width: 0; }
-      .brand-title { font-size: 22px; line-height: 1.08; overflow-wrap: anywhere; }
-      .brand-sub { margin-top: 4px; font-size: 11px; line-height: 1.35; }
-      .header-actions {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        width: 100%;
-        min-width: 0;
-        gap: 7px;
-      }
-      .header-actions > a,
-      .header-actions > button {
-        width: 100%;
-        min-width: 0;
-        height: 40px;
-        min-height: 40px;
-        padding: 0 5px;
-        font-size: 11px !important;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      .bouquet-stage {
-        width: 100%;
-        min-width: 0;
-        padding: 10px 14px 12px;
-      }
-      .intro-block { padding: 7px 2px 9px; }
-      .intro-eyebrow { margin-bottom: 8px; }
-      .intro-title { max-width: 340px; margin-left: auto; margin-right: auto; font-size: clamp(22px, 6vw, 27px); line-height: 1.12; }
-      .intro-description { max-width: 340px; font-size: 12px; line-height: 1.45; margin-bottom: 10px; }
-      .stats-pill { max-width: 100%; flex-wrap: wrap; justify-content: center; font-size: 11px; }
-      .canvas-wrapper {
-        width: min(66vw, 238px);
-        height: auto;
-        aspect-ratio: 1;
-        flex: 0 0 auto;
-      }
-
-      .presets-heading { align-items: flex-end; gap: 8px; margin-top: 8px; }
-      .presets-note { max-width: 135px; font-size: 10px; line-height: 1.35; }
-      .presets-strip {
-        display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: minmax(150px, 44%);
-        grid-template-columns: none;
-        gap: 9px;
-        width: 100%;
-        max-width: none;
-        overflow-x: auto;
-        overflow-y: hidden;
-        padding: 4px 1px 12px;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-      }
-      .preset-pill {
-        min-width: 0;
-        min-height: 0;
-        padding: 0 0 10px;
-        scroll-snap-align: start;
-        transform: none;
-      }
-      .preset-art { height: 104px; margin: 5px 5px 8px; }
-      .preset-copy { padding: 0 10px; }
-      .preset-pill strong { font-size: 14px; line-height: 1.2; }
-      .preset-pill .preset-meta { font-size: 10px; line-height: 1.35; }
-      .preset-action { margin: 8px 10px 0; font-size: 9px; }
-      .preset-pill.active { transform: none; }
-
-      .stage-controls { width: 100%; display: flex; flex-wrap: wrap; gap: 7px; }
-      .stage-controls .control-chip { min-width: 0; max-width: 100%; white-space: normal; }
-      .nav-tabs { width: 100%; min-width: 0; }
-      .nav-tab { min-width: 0; padding-left: 2px; padding-right: 2px; font-size: 11px !important; }
-      .panel-scroll { min-height: 0; padding-bottom: 18px; }
-
-      .bottom-bar {
-        position: sticky;
-        left: auto;
-        right: auto;
-        bottom: auto;
-        flex: 0 0 auto;
-        width: 100%;
-        min-width: 0;
-        margin-top: auto;
-        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-        gap: 10px;
-      }
-      .bottom-bar > div { min-width: 0; }
-      .total-label { font-size: 10px; }
-      .total-price { font-size: 22px; line-height: 1.1; white-space: nowrap; }
-      .bottom-bar .cta-btn {
-        width: auto;
-        max-width: 54%;
-        min-width: 0;
-        min-height: 46px;
-        padding: 8px 12px;
-        font-size: 12px;
-        white-space: normal;
-        overflow-wrap: anywhere;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .trust-strip { padding-left: 10px; padding-right: 10px; font-size: 10px; }
-      .app-header { padding-left: 12px; padding-right: 12px; }
-      .header-actions { gap: 5px; }
-      .header-actions > a, .header-actions > button { font-size: 10px !important; }
-      .presets-strip { grid-auto-columns: minmax(142px, 48%); }
-      .presets-note { max-width: 112px; }
-      .bottom-bar { padding-left: 11px; padding-right: 11px; }
-      .bottom-bar .cta-btn { max-width: 56%; padding-left: 9px; padding-right: 9px; }
-    }
-
-</style>
+  </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Trust & Delivery Bar -->
     <div class="trust-strip">
       <div class="trust-left">
         <span class="live-dot"></span>
         <span>Ижевск · Доставка от 60 мин</span>
       </div>
-      <button class="trust-link" id="openInfoBtn">О салоне и доставке</button>
+      <button class="trust-link" id="openInfoBtn" type="button">О салоне и доставке</button>
     </div>
 
-    <!-- Header -->
     <header class="app-header">
       <div>
         <div class="brand-title">L’Atelier Botanique</div>
@@ -1410,18 +911,19 @@
       </div>
       <div class="header-actions">
         <a href="tel:+73412000000" class="icon-pill-btn">📞 Позвонить</a>
-        <button class="share-btn" id="saveBouquetBtn" type="button">↗ Сохранить</button><button class="icon-pill-btn" id="resetBtn" title="Очистить букет">Очистить</button>
+        <button class="share-btn" id="saveBouquetBtn" type="button">↗ Сохранить</button>
+        <button class="icon-pill-btn" id="resetBtn" type="button" title="Очистить букет">Очистить</button>
       </div>
     </header>
 
-    <!-- Bouquet Stage -->
     <section class="bouquet-stage">
       <div class="intro-block">
         <span class="intro-eyebrow">Ваш букет · Ваш стиль</span>
         <h1 class="intro-title">Создайте букет, который говорит за вас</h1>
-        <p class="intro-description">Выберите любимые цветы и оттенки, добавьте упаковку и декор — и сразу увидите состав и предварительную стоимость.</p>
+        <p class="intro-description">Выберите любимые цветы и оттенки, добавьте упаковку и декор — и сразу увидите состав и стоимость.</p>
         <button class="intro-cta" id="startBuildingBtn" type="button">Собрать свой букет ↓</button>
       </div>
+
       <div class="stats-pill">
         <span><strong id="stemCount">0</strong> стеблей</span>
         <span class="stats-dot"></span>
@@ -1447,14 +949,12 @@
           <g id="ribbonLayer"></g>
         </svg>
 
-        <!-- Hidden by default until toggled in Extras -->
         <div class="card-preview-tag hidden" id="cardPreviewTag">
           <span class="card-preview-label">Открытка</span>
           <div class="card-preview-text" id="cardPreviewText">Люблю тебя!</div>
         </div>
       </div>
 
-      <!-- Curated bouquets are presented separately from the DIY builder -->
       <div class="presets-heading">
         <div>
           <span class="presets-kicker">Подборка флориста</span>
@@ -1464,34 +964,31 @@
       </div>
       <div class="presets-strip" id="presetsStrip" aria-label="Авторские букеты"></div>
 
-      <!-- Manual Adjust Controls (Safe mobile default: drag OFF) -->
       <div class="stage-controls">
-        <button class="control-chip" id="dragModeBtn">
+        <button class="control-chip" id="dragModeBtn" type="button">
           <span>✥</span> Двигать стебли вручную: ВЫКЛ
         </button>
-        <button class="control-chip" id="autoArrangeBtn" disabled>
+        <button class="control-chip" id="autoArrangeBtn" type="button" disabled>
           <span>✦</span> Подровнять
         </button>
       </div>
     </section>
 
-    <!-- Navigation Tabs -->
     <nav class="nav-tabs" id="navTabs">
-      <button class="nav-tab active" data-tab="flowers">Цветы</button>
-      <button class="nav-tab" data-tab="wrap">Упаковка</button>
-      <button class="nav-tab" data-tab="extras">Дополнения</button>
-      <button class="nav-tab" data-tab="summary">Состав <span class="tab-badge" id="summaryBadge">0</span></button>
+      <button class="nav-tab active" data-tab="flowers" type="button">Цветы</button>
+      <button class="nav-tab" data-tab="wrap" type="button">Упаковка</button>
+      <button class="nav-tab" data-tab="extras" type="button">Дополнения</button>
+      <button class="nav-tab" data-tab="summary" type="button">Состав <span class="tab-badge" id="summaryBadge">0</span></button>
     </nav>
 
-    <!-- Scrollable Constructor Panels -->
-    <main class="panel-scroll">
+    <main class="panel-scroll" id="panelScroll">
       <div class="tab-pane active" id="tab-flowers">
         <div class="filter-row" id="flowerFilters">
-          <button class="filter-pill active" data-cat="all">Все цветы</button>
-          <button class="filter-pill" data-cat="roses">Розы</button>
-          <button class="filter-pill" data-cat="volume">Пышные</button>
-          <button class="filter-pill" data-cat="delicate">Нежные</button>
-          <button class="filter-pill" data-cat="greenery">Зелень</button>
+          <button class="filter-pill active" data-cat="all" type="button">Все цветы</button>
+          <button class="filter-pill" data-cat="roses" type="button">Розы</button>
+          <button class="filter-pill" data-cat="volume" type="button">Пышные</button>
+          <button class="filter-pill" data-cat="delicate" type="button">Нежные</button>
+          <button class="filter-pill" data-cat="greenery" type="button">Зелень</button>
         </div>
         <div class="flower-list" id="flowerCatalog"></div>
       </div>
@@ -1507,21 +1004,42 @@
         <div class="card-box">
           <div class="card-box-header">
             <div>
-              <div style="font-size:14px;font-weight:600;">Дизайнерская открытка</div>
+              <div style="font-size:14px;font-weight:700;">Дизайнерская открытка</div>
               <div style="font-size:12px;color:var(--text-secondary);">Подпишем от руки на хлопковой бумаге · +150 ₽</div>
             </div>
-            <div class="switch" id="postcardSwitch"></div>
+            <div class="switch" id="postcardSwitch" role="switch" aria-checked="false" tabindex="0"></div>
           </div>
           <div class="card-input-area" id="postcardInputArea">
             <input type="text" class="text-input" id="postcardTextInput" maxlength="60" value="Люблю тебя!" />
             <div class="quick-phrases">
-              <button class="phrase-chip" data-phrase="Люблю тебя!">Люблю тебя!</button>
-              <button class="phrase-chip" data-phrase="С днём рождения ✨">С днём рождения ✨</button>
-              <button class="phrase-chip" data-phrase="Просто так, для улыбки">Просто так</button>
+              <button class="phrase-chip" data-phrase="Люблю тебя!" type="button">Люблю тебя!</button>
+              <button class="phrase-chip" data-phrase="С днём рождения ✨" type="button">С днём рождения ✨</button>
+              <button class="phrase-chip" data-phrase="Просто так, для улыбки" type="button">Просто так</button>
             </div>
           </div>
         </div>
-        <section class="atelier-tools"><h3>Подбор по бюджету</h3><p>Автоматический подбор из каталога по текущим ценам.</p><div class="budget-row"><button class="budget-btn" data-budget="2500">До 2 500 ₽</button><button class="budget-btn" data-budget="4000">До 4 000 ₽</button><button class="budget-btn" data-budget="6000">До 6 000 ₽</button></div><div class="budget-result" id="budgetResult"></div></section><div class="section-label">Декор букета</div><div class="decor-grid" id="decorGrid"><button class="decor-btn active" data-decor="classic">Классика<br><small>0 ₽</small></button><button class="decor-btn" data-decor="silk">Шёлковый бант<br><small>+190 ₽</small></button><button class="decor-btn" data-decor="botanical">Ботанический<br><small>+290 ₽</small></button></div><p class="trust-note">Ссылка сохранит состав и оформление букета. Для реального приёма заказов потребуется подключить сервер или Telegram-бота.</p><div class="section-label" style="margin-top:16px;">Приятные дополнения</div>
+
+        <section class="atelier-tools">
+          <h3>Подбор по бюджету</h3>
+          <p>Автоматический подбор из каталога по текущим ценам с учётом упаковки, декора и доп. товаров.</p>
+          <div class="budget-row">
+            <button class="budget-btn" data-budget="2500" type="button">До 2 500 ₽</button>
+            <button class="budget-btn" data-budget="4000" type="button">До 4 000 ₽</button>
+            <button class="budget-btn" data-budget="6000" type="button">До 6 000 ₽</button>
+          </div>
+          <div class="budget-result" id="budgetResult"></div>
+        </section>
+
+        <div class="section-label">Декор букета</div>
+        <div class="decor-grid" id="decorGrid">
+          <button class="decor-btn active" data-decor="classic" type="button">Классика<br><small>0 ₽</small></button>
+          <button class="decor-btn" data-decor="silk" type="button">Шёлковый бант<br><small>+190 ₽</small></button>
+          <button class="decor-btn" data-decor="botanical" type="button">Ботанический<br><small>+290 ₽</small></button>
+        </div>
+
+        <p class="trust-note">Ссылка сохранит состав и оформление букета. Для реального приёма заказов потребуется подключить сервер или Telegram-бота.</p>
+
+        <div class="section-label" style="margin-top:16px;">Приятные дополнения</div>
         <div id="addonsList"></div>
       </div>
 
@@ -1530,16 +1048,14 @@
       </div>
     </main>
 
-    <!-- Bottom Checkout Bar -->
     <footer class="bottom-bar">
       <div>
         <div class="total-label" id="bottomSummaryLabel">16 шт. · Пудровый</div>
-        <div class="total-price" id="totalPriceDisplay">5 390 ₽</div>
+        <div class="total-price" id="totalPriceDisplay">5 710 ₽</div>
       </div>
-      <button class="cta-btn" id="openOrderBtn">Заказать букет</button>
+      <button class="cta-btn" id="openOrderBtn" type="button">Заказать букет</button>
     </footer>
 
-    <!-- Bottom Sheet Modal -->
     <div class="modal-backdrop" id="orderModal">
       <div class="modal-sheet" id="modalSheetContent"></div>
     </div>
@@ -1547,8 +1063,20 @@
 
   <script>
     /* ==========================================================================
-       1. CATALOG & PRESETS DATA
+       1. HELPERS & CATALOG DATA
        ========================================================================== */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    const DECOR_PRICES = { classic: 0, silk: 190, botanical: 290 };
+    const DECOR_LABELS = { classic: 'Классика', silk: 'Шёлковый бант', botanical: 'Ботанический' };
+
     const CATALOG = [
       {
         id: 'peony_rose',
@@ -1660,9 +1188,10 @@
       {
         id: 'compliment',
         label: 'Комплимент',
-        sub: '~3 280 ₽ · 9 шт.',
+        sub: '~2 790 ₽ · 9 шт.',
         wrapTexture: 'craft',
         wrapColor: 'craft',
+        decorStyle: 'classic',
         items: [
           { flowerId: 'spray_rose', swatchIdx: 0, count: 4 },
           { flowerId: 'chamomile', swatchIdx: 0, count: 3 },
@@ -1675,7 +1204,7 @@
         sub: '~5 710 ₽ · 16 шт.',
         wrapTexture: 'matte',
         wrapColor: 'powder',
-      decorStyle: 'classic',
+        decorStyle: 'classic',
         items: [
           { flowerId: 'peony_rose', swatchIdx: 0, count: 9 },
           { flowerId: 'eustoma', swatchIdx: 0, count: 3 },
@@ -1685,9 +1214,10 @@
       {
         id: 'wow',
         label: 'Вау-эффект',
-        sub: '~10 470 ₽ · 25 шт.',
+        sub: '~9 710 ₽ · 25 шт.',
         wrapTexture: 'tissue',
         wrapColor: 'milk',
+        decorStyle: 'silk',
         items: [
           { flowerId: 'hydrangea', swatchIdx: 0, count: 3 },
           { flowerId: 'peony_rose', swatchIdx: 0, count: 12 },
@@ -1726,8 +1256,9 @@
       activeTab: 'flowers',
       flowerFilter: 'all',
       activePresetId: 'classic',
-      dragEnabled: false,     // По умолчанию ВЫКЛ для безопасного скролла с телефона
+      dragEnabled: false,
       isManuallyShifted: false,
+      decorStyle: 'classic',
       selectedSwatches: {
         peony_rose: 0, spray_rose: 0, hydrangea: 0, eustoma: 0,
         carnation: 0, matthiola: 0, chamomile: 0, eucalyptus: 0
@@ -1739,9 +1270,17 @@
       postcardText: 'Люблю тебя!',
       selectedAddons: new Set(['ribbon']),
       orderForm: {
-        recipient: 'me', name: '', phone: '', recipientName: '', recipientPhone: '',
-        deliveryType: 'courier', address: '', date: 'Сегодня', slot: '15:00–18:00',
-        sendPhotoBefore: true, consent: true
+        recipient: 'me',
+        name: '',
+        phone: '',
+        recipientName: '',
+        recipientPhone: '',
+        deliveryType: 'courier',
+        address: '',
+        date: 'Сегодня',
+        customDate: '',
+        slot: '15:00–18:00',
+        sendPhotoBefore: true
       }
     };
 
@@ -1765,6 +1304,7 @@
       openInfoBtn: document.getElementById('openInfoBtn'),
       startBuildingBtn: document.getElementById('startBuildingBtn'),
       navTabs: document.getElementById('navTabs'),
+      panelScroll: document.getElementById('panelScroll'),
       summaryBadge: document.getElementById('summaryBadge'),
       flowerFilters: document.getElementById('flowerFilters'),
       flowerCatalog: document.getElementById('flowerCatalog'),
@@ -1779,11 +1319,12 @@
       totalPriceDisplay: document.getElementById('totalPriceDisplay'),
       openOrderBtn: document.getElementById('openOrderBtn'),
       orderModal: document.getElementById('orderModal'),
-      modalSheetContent: document.getElementById('modalSheetContent')
+      modalSheetContent: document.getElementById('modalSheetContent'),
+      budgetResult: document.getElementById('budgetResult')
     };
 
     /* ==========================================================================
-       3. VECTOR BUD RENDERER (Чистый купол на схеме)
+       3. VECTOR BUD RENDERER
        ========================================================================== */
     function renderBudMarkup(flower, swatch, scale = 1) {
       const s = scale.toFixed(2);
@@ -1807,7 +1348,6 @@
             <path d="M${x-4} ${y+1} Q${x} ${y} ${x+4} ${y-1}" fill="none" stroke="#EDF0E8" stroke-opacity=".45" stroke-width=".6"/>`).join('')}
         </g>`;
       }
-
       if (flower.id === 'hydrangea') {
         let florets = '';
         const pts = [[0,0],[-13,-10],[13,-10],[-13,10],[13,10],[0,-17],[0,17],[-19,0],[19,0],[-7,-20],[8,20]];
@@ -1820,7 +1360,6 @@
         });
         return `<g transform="scale(${s})">${florets}</g>`;
       }
-
       if (flower.id === 'chamomile') {
         let heads = '';
         [[-8,-5],[8,-3],[0,9]].forEach(([x,y],j)=>{
@@ -1833,7 +1372,6 @@
         });
         return `<g transform="scale(${s})">${heads}</g>`;
       }
-
       if (flower.id === 'spray_rose') {
         const bloom = (x,y,k,rot) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})">
           ${petal(11,5.3,9.2,7.8,swatch.main,swatch.inner,.96,0)}
@@ -1843,7 +1381,6 @@
         </g>`;
         return `<g transform="scale(${s})">${bloom(-8,-7,.88,-10)}${bloom(9,-5,.82,13)}${bloom(1,10,.9,4)}</g>`;
       }
-
       if (flower.id === 'eustoma') {
         return `<g transform="scale(${s})">
           ${petal(5,9,14,7,swatch.main,swatch.inner,.95,0)}
@@ -1852,7 +1389,6 @@
           <circle r="1.4" fill="#6F7D55"/>
         </g>`;
       }
-
       if (flower.id === 'carnation') {
         let ruffles = '';
         for (let i=0;i<30;i++) {
@@ -1864,7 +1400,6 @@
         }
         return `<g transform="scale(${s})">${ruffles}<circle r="8" fill="${swatch.main}"/><circle r="3.5" fill="${swatch.inner}" opacity=".6"/></g>`;
       }
-
       if (flower.id === 'matthiola') {
         let cluster='';
         [[-7,-7],[7,-5],[-5,7],[8,8],[0,0]].forEach(([x,y],i)=>{
@@ -1875,8 +1410,6 @@
         });
         return `<g transform="scale(${s})">${cluster}</g>`;
       }
-
-      /* Layered garden rose: overlapping outer petals and a tight spiral centre. */
       return `<g transform="scale(${s})">
         ${petal(13,7.8,13.2,8.5,swatch.main,swatch.inner,.96,0)}
         ${petal(11,6.2,10.5,5.2,swatch.mid,swatch.inner,.98,17)}
@@ -1888,7 +1421,7 @@
     }
 
     /* ==========================================================================
-       4. DENSE DOME PACKING
+       4. DOME PACKING & CANVAS RENDER
        ========================================================================== */
     function autoArrangeStems(animate = false) {
       const total = state.stems.length;
@@ -1968,22 +1501,33 @@
           const isNew = animateNew && stem.isNew;
           if (stem.isNew) stem.isNew = false;
           const finalScale = crowdScale * (stem.domeScale || 1);
+          // Rotation and scale animation live on separate nested <g> nodes to avoid transform override
           return `
             <g class="flower-node" data-uid="${stem.uid}" transform="translate(${stem.x.toFixed(1)}, ${stem.y.toFixed(1)})">
-              <g class="${isNew ? 'flower-enter' : ''}" transform="rotate(${stem.rot})" filter="url(#budShadow)">
-                ${renderBudMarkup(flower, swatch, finalScale)}
+              <g transform="rotate(${Number(stem.rot) || 0})">
+                <g class="${isNew ? 'flower-enter' : ''}" filter="url(#budShadow)">
+                  ${renderBudMarkup(flower, swatch, finalScale)}
+                </g>
               </g>
             </g>
           `;
         }).join('') + `<circle cx="0" cy="0" r="${bowlRadius - 4}" fill="url(#domeDepth)" pointer-events="none"/>`;
       }
 
-      if (state.selectedAddons.has('ribbon') && total > 0) {
+      // Render ribbon / decor accent
+      const showRibbon = total > 0 && (state.selectedAddons.has('ribbon') || state.decorStyle !== 'classic');
+      if (showRibbon) {
+        const isSilk = state.decorStyle === 'silk';
+        const isBotanical = state.decorStyle === 'botanical';
+        const ribMain = isSilk ? '#F0D7DC' : isBotanical ? '#9FB3A1' : '#E8D8CE';
+        const ribStroke = isSilk ? '#C99AA4' : isBotanical ? '#627A65' : '#C7B2A6';
         dom.ribbonLayer.innerHTML = `
           <g transform="translate(0, ${bowlRadius - 4}) rotate(-6)">
-            <path d="M-12,0 Q-26,18 -18,32 Q-8,20 -2,4 Z" fill="#E8D8CE" stroke="#C7B2A6" stroke-width="0.7"/>
-            <path d="M12,0 Q26,18 18,32 Q8,20 2,4 Z" fill="#E8D8CE" stroke="#C7B2A6" stroke-width="0.7"/>
-            <rect x="-10" y="-4" width="20" height="8" rx="4" fill="#F4EAE3" stroke="#C7B2A6" stroke-width="0.7"/>
+            <path d="M-12,0 Q-26,18 -18,32 Q-8,20 -2,4 Z" fill="${ribMain}" stroke="${ribStroke}" stroke-width="0.8"/>
+            <path d="M12,0 Q26,18 18,32 Q8,20 2,4 Z" fill="${ribMain}" stroke="${ribStroke}" stroke-width="0.8"/>
+            ${isSilk ? `<ellipse cx="-14" cy="0" rx="10" ry="5" fill="${ribMain}" stroke="${ribStroke}" stroke-width="0.8"/><ellipse cx="14" cy="0" rx="10" ry="5" fill="${ribMain}" stroke="${ribStroke}" stroke-width="0.8"/>` : ''}
+            ${isBotanical ? `<path d="M-18,-2 Q-26,-10 -12,-10 Z M18,-2 Q26,-10 12,-10 Z" fill="#7E9B87" opacity="0.9"/>` : ''}
+            <rect x="-10" y="-4" width="20" height="8" rx="4" fill="#FAF3ED" stroke="${ribStroke}" stroke-width="0.8"/>
           </g>
         `;
       } else {
@@ -2060,13 +1604,14 @@
       };
       dom.presetsStrip.innerHTML = BUDGET_PRESETS.map(p => {
         const art = presetArt[p.id] || [];
-        return `<button class="preset-pill ${state.activePresetId === p.id ? 'active' : ''}" data-preset-id="${p.id}" aria-pressed="${state.activePresetId === p.id}">
+        return `<button class="preset-pill ${state.activePresetId === p.id ? 'active' : ''}" data-preset-id="${p.id}" aria-pressed="${state.activePresetId === p.id}" type="button">
           <span class="preset-art" aria-hidden="true">${art.map(src => `<img src="${src}" alt="" loading="lazy" onerror="this.style.display='none'">`).join('')}</span>
           <span class="preset-copy"><strong>${p.label}</strong><span class="preset-meta">${p.sub}</span></span>
-          <span class="preset-action">Смотреть состав ↗</span>
+          <span class="preset-action">Выбрать букет ↗</span>
         </button>`;
       }).join('');
     }
+
     function applyPreset(presetId) {
       const preset = BUDGET_PRESETS.find(p => p.id === presetId);
       if (!preset) return;
@@ -2074,19 +1619,27 @@
       state.stems = [];
       state.wrapTexture = preset.wrapTexture;
       state.wrapColor = preset.wrapColor;
+      state.decorStyle = preset.decorStyle || 'classic';
 
       preset.items.forEach(it => {
         state.selectedSwatches[it.flowerId] = it.swatchIdx;
         for (let i = 0; i < it.count; i++) {
-          state.stems.push({ uid: uidCounter++, flowerId: it.flowerId, swatchIdx: it.swatchIdx, x: 0, y: 0, rot: 0 });
+          state.stems.push({ uid: uidCounter++, flowerId: it.flowerId, swatchIdx: it.swatchIdx, x: 0, y: 0, rot: 0, domeScale: 1 });
         }
       });
 
+      syncDecorButtons();
       renderBudgetPresets();
       autoArrangeStems(false);
       renderFlowerCatalog();
       renderPackagingTab();
       updateTotalsAndSummary();
+    }
+
+    function syncDecorButtons() {
+      document.querySelectorAll('[data-decor]').forEach(b => {
+        b.classList.toggle('active', b.dataset.decor === state.decorStyle);
+      });
     }
 
     function renderFlowerCatalog() {
@@ -2098,26 +1651,26 @@
         const fallbackSvg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-26 -26 52 52">${renderBudMarkup(flower, swatch, 0.92)}</svg>`);
 
         const thumbHtml = swatch.photo
-          ? `<img src="${swatch.photo}" alt="${flower.name}" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}'" />`
+          ? `<img src="${swatch.photo}" alt="${escapeHtml(flower.name)}" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}'" />`
           : `<svg width="44" height="44" viewBox="-26 -26 52 52">${renderBudMarkup(flower, swatch, 0.92)}</svg>`;
 
         return `
           <div class="flower-card">
             <div class="flower-thumb">${thumbHtml}</div>
             <div class="flower-info">
-              <div class="flower-name">${flower.name}</div>
-              <div class="flower-meta">${flower.price} ₽ / ${flower.unit} · <span style="color:var(--text-primary)">${swatch.name}</span></div>
+              <div class="flower-name">${escapeHtml(flower.name)}</div>
+              <div class="flower-meta">${flower.price} ₽ / ${flower.unit} · <span style="color:var(--text-primary)">${escapeHtml(swatch.name)}</span></div>
               <div class="swatch-row">
                 ${flower.swatches.map((sw, idx) => `
                   <button class="color-dot ${idx === swIdx ? 'active' : ''}" style="background:${sw.main}"
-                          data-action="swatch" data-flower="${flower.id}" data-idx="${idx}"></button>
+                          data-action="swatch" data-flower="${flower.id}" data-idx="${idx}" aria-label="${escapeHtml(sw.name)}" type="button"></button>
                 `).join('')}
               </div>
             </div>
             <div class="stepper-wrap" id="stepper-${flower.id}">
-              <button class="step-btn" data-action="dec" data-flower="${flower.id}">−</button>
-              <input type="number" class="step-input" min="0" max="101" value="${count}" data-input-flower="${flower.id}" />
-              <button class="step-btn plus" data-action="inc" data-flower="${flower.id}">+</button>
+              <button class="step-btn" data-action="dec" data-flower="${flower.id}" type="button">−</button>
+              <input type="number" class="step-input" min="0" max="101" value="${count}" data-input-flower="${flower.id}" aria-label="Количество ${escapeHtml(flower.name)}" />
+              <button class="step-btn plus" data-action="inc" data-flower="${flower.id}" type="button">+</button>
             </div>
           </div>
         `;
@@ -2136,7 +1689,7 @@
 
       if (diff > 0) {
         for (let i = 0; i < diff; i++) {
-          state.stems.push({ uid: uidCounter++, flowerId, swatchIdx: swIdx, x: 0, y: 0, rot: 0, isNew: diff === 1 });
+          state.stems.push({ uid: uidCounter++, flowerId, swatchIdx: swIdx, x: 0, y: 0, rot: 0, domeScale: 1, isNew: diff === 1 });
         }
       } else {
         let toRemove = -diff;
@@ -2185,14 +1738,16 @@
 
     function renderExtrasTab() {
       dom.postcardSwitch.classList.toggle('on', state.postcardEnabled);
+      dom.postcardSwitch.setAttribute('aria-checked', String(state.postcardEnabled));
       dom.postcardInputArea.classList.toggle('visible', state.postcardEnabled);
+      dom.postcardTextInput.value = state.postcardText;
       dom.cardPreviewTag.classList.toggle('hidden', !state.postcardEnabled || !state.postcardText.trim());
       dom.cardPreviewText.textContent = state.postcardText;
       dom.addonsList.innerHTML = ADDONS.map(a => `
         <div class="addon-item" data-addon="${a.id}">
           <div style="padding-right:10px;">
-            <div style="font-size:13px;font-weight:600;">${a.name} · +${a.price} ₽</div>
-            <div style="font-size:11px;color:var(--text-secondary);">${a.desc}</div>
+            <div style="font-size:13.5px;font-weight:700;">${a.name} · +${a.price} ₽</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">${a.desc}</div>
           </div>
           <div class="addon-check ${state.selectedAddons.has(a.id) ? 'checked' : ''}">✓</div>
         </div>
@@ -2204,19 +1759,30 @@
       const grouped = new Map();
       state.stems.forEach(s => {
         const f = CATALOG.find(x => x.id === s.flowerId);
-        const sw = f.swatches[s.swatchIdx];
+        if (!f) return;
+        const sw = f.swatches[s.swatchIdx] || f.swatches[0];
         flowersSum += f.price;
         const k = `${f.id}_${s.swatchIdx}`;
         if (!grouped.has(k)) grouped.set(k, { name: f.name, swatchName: sw.name, unitPrice: f.price, count: 0 });
         grouped.get(k).count++;
       });
-      const tex = WRAP_TEXTURES.find(t => t.id === state.wrapTexture);
-      const col = WRAP_COLORS.find(c => c.id === state.wrapColor);
-      const decorPrices = { classic: 0, silk: 190, botanical: 290 };
-      let extrasSum = (state.postcardEnabled ? 150 : 0) + (decorPrices[state.decorStyle] || 0);
+      const tex = WRAP_TEXTURES.find(t => t.id === state.wrapTexture) || WRAP_TEXTURES[0];
+      const col = WRAP_COLORS.find(c => c.id === state.wrapColor) || WRAP_COLORS[0];
+      const decorPrice = DECOR_PRICES[state.decorStyle] || 0;
+      let extrasSum = (state.postcardEnabled ? 150 : 0) + decorPrice;
       const addons = [];
-      state.selectedAddons.forEach(id => { const a = ADDONS.find(x => x.id === id); if (a) { extrasSum += a.price; addons.push(a); } });
-      return { grouped: Array.from(grouped.values()), subtotal: flowersSum + tex.price + extrasSum, tex, col, addons, decorPrice: decorPrices[state.decorStyle] || 0 };
+      state.selectedAddons.forEach(id => {
+        const a = ADDONS.find(x => x.id === id);
+        if (a) { extrasSum += a.price; addons.push(a); }
+      });
+      return {
+        grouped: Array.from(grouped.values()),
+        subtotal: flowersSum + tex.price + extrasSum,
+        tex,
+        col,
+        addons,
+        decorPrice
+      };
     }
 
     function updateTotalsAndSummary() {
@@ -2226,36 +1792,35 @@
       dom.totalPriceDisplay.textContent = `${c.subtotal.toLocaleString('ru-RU')} ₽`;
       dom.bottomSummaryLabel.textContent = `${n} шт. · ${c.tex.id === 'none' ? 'Без упаковки' : c.col.name}`;
 
-      // Блокируем кнопку, если меньше 3 стеблей, с понятной подсказкой
       if (n < 3) {
         dom.openOrderBtn.disabled = true;
-        dom.openOrderBtn.textContent = `Выберите от 3 стеблей`;
+        dom.openOrderBtn.textContent = 'Выберите от 3 стеблей';
       } else {
         dom.openOrderBtn.disabled = false;
-        dom.openOrderBtn.textContent = `Заказать букет`;
+        dom.openOrderBtn.textContent = 'Заказать букет';
       }
 
       dom.summaryContent.innerHTML = n === 0
         ? `<div style="text-align:center;padding:16px;color:var(--text-secondary);font-size:13px;">Букет пуст.</div>`
         : `
           <div class="section-label">Состав букета</div>
-          ${c.grouped.map(g => `<div class="summary-row"><div><b>${g.name}</b><div style="font-size:11px;color:var(--text-secondary);">${g.swatchName} · ${g.count} × ${g.unitPrice} ₽</div></div><b>${(g.count * g.unitPrice).toLocaleString('ru-RU')} ₽</b></div>`).join('')}
-          <div class="summary-row"><span>Упаковка: ${c.tex.name} (${c.col.name})</span><b>${c.tex.price} ₽</b></div>
-          ${state.postcardEnabled ? `<div class="summary-row"><span>Открытка: «${state.postcardText}»</span><b>150 ₽</b></div>` : ''}
+          ${c.grouped.map(g => `<div class="summary-row"><div><b>${escapeHtml(g.name)}</b><div style="font-size:11.5px;color:var(--text-secondary);">${escapeHtml(g.swatchName)} · ${g.count} × ${g.unitPrice} ₽</div></div><b>${(g.count * g.unitPrice).toLocaleString('ru-RU')} ₽</b></div>`).join('')}
+          <div class="summary-row"><span>Упаковка: ${c.tex.name}${c.tex.id !== 'none' ? ` (${c.col.name})` : ''}</span><b>${c.tex.price} ₽</b></div>
+          ${state.postcardEnabled ? `<div class="summary-row"><span>Открытка: «${escapeHtml(state.postcardText || 'Без текста')}»</span><b>150 ₽</b></div>` : ''}
           ${c.addons.map(a => `<div class="summary-row"><span>${a.name}</span><b>${a.price} ₽</b></div>`).join('')}
-          ${c.decorPrice ? `<div class="summary-row"><span>Декор: ${state.decorStyle === 'silk' ? 'Шёлковый бант' : 'Ботанический'}</span><b>${c.decorPrice} ₽</b></div>` : ''}
+          ${c.decorPrice ? `<div class="summary-row"><span>Декор: ${DECOR_LABELS[state.decorStyle] || ''}</span><b>${c.decorPrice} ₽</b></div>` : ''}
           <div class="summary-row" style="border-top:1.5px solid var(--text-primary);margin-top:8px;padding-top:10px;font-size:15px;"><strong>Итого</strong><strong>${c.subtotal.toLocaleString('ru-RU')} ₽</strong></div>
         `;
     }
 
     /* ==========================================================================
-       8. TRUST & SALON INFO MODAL + CHECKOUT MODAL
+       8. MODALS (INFO & CHECKOUT)
        ========================================================================== */
     function openSalonInfoModal() {
       dom.modalSheetContent.innerHTML = `
         <div class="sheet-header">
           <div class="sheet-title">О салоне и доставке</div>
-          <button class="close-btn" id="closeInfoBtn">✕</button>
+          <button class="close-btn" id="closeInfoBtn" type="button">✕</button>
         </div>
         <div class="info-banner">
           <strong>Цветочная студия L’Atelier Botanique</strong><br>
@@ -2275,7 +1840,7 @@
           </p>
         </div>
         <div class="messenger-row">
-          <a href="https://t.me/" target="_blank" class="msg-btn">✈️ Написать в Telegram</a>
+          <a href="https://t.me/" target="_blank" rel="noopener" class="msg-btn">✈️ Написать в Telegram</a>
           <a href="tel:+73412000000" class="msg-btn">📞 +7 (3412) 00-00-00</a>
         </div>
       `;
@@ -2290,31 +1855,46 @@
       const total = c.subtotal + fee;
 
       dom.modalSheetContent.innerHTML = `
-        <div class="sheet-header"><div class="sheet-title">Заказать букет</div><button class="close-btn" id="closeModalBtn">✕</button></div>
-
-        <div class="seg-control">
-          <button class="seg-btn ${f.recipient === 'me' ? 'active' : ''}" data-rec="me">Получу я</button>
-          <button class="seg-btn ${f.recipient === 'other' ? 'active' : ''}" data-rec="other">В подарок другому</button>
+        <div class="sheet-header">
+          <div class="sheet-title">Заказать букет</div>
+          <button class="close-btn" id="closeModalBtn" type="button">✕</button>
         </div>
 
-        <div class="form-group"><label class="form-label">Ваше имя</label><input type="text" class="text-input" id="inpName" value="${f.name}" placeholder="Имя"></div>
-        <div class="form-group"><label class="form-label">Ваш телефон</label><input type="tel" class="text-input" id="inpPhone" value="${f.phone}" placeholder="+7 (999) 000-00-00"></div>
+        <div class="seg-control">
+          <button class="seg-btn ${f.recipient === 'me' ? 'active' : ''}" data-rec="me" type="button">Получу я</button>
+          <button class="seg-btn ${f.recipient === 'other' ? 'active' : ''}" data-rec="other" type="button">В подарок другому</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Ваше имя</label>
+          <input type="text" class="text-input" id="inpName" value="${escapeHtml(f.name)}" placeholder="Имя">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ваш телефон</label>
+          <input type="tel" class="text-input" id="inpPhone" value="${escapeHtml(f.phone)}" placeholder="+7 (999) 000-00-00">
+        </div>
 
         ${f.recipient === 'other' ? `
-          <div class="form-group"><label class="form-label">Имя получателя</label><input type="text" class="text-input" id="inpRecName" value="${f.recipientName}" placeholder="Кому вручить букет"></div>
-          <div class="form-group"><label class="form-label">Телефон получателя</label><input type="tel" class="text-input" id="inpRecPhone" value="${f.recipientPhone}" placeholder="+7 (999) 000-00-00"></div>
+          <div class="form-group">
+            <label class="form-label">Имя получателя</label>
+            <input type="text" class="text-input" id="inpRecName" value="${escapeHtml(f.recipientName)}" placeholder="Кому вручить букет">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Телефон получателя</label>
+            <input type="tel" class="text-input" id="inpRecPhone" value="${escapeHtml(f.recipientPhone)}" placeholder="+7 (999) 000-00-00">
+          </div>
         ` : ''}
 
         <div class="seg-control">
-          <button class="seg-btn ${f.deliveryType === 'courier' ? 'active' : ''}" data-del="courier">Курьером по Ижевску</button>
-          <button class="seg-btn ${f.deliveryType === 'pickup' ? 'active' : ''}" data-del="pickup">Самовывоз</button>
+          <button class="seg-btn ${f.deliveryType === 'courier' ? 'active' : ''}" data-del="courier" type="button">Курьером по Ижевску</button>
+          <button class="seg-btn ${f.deliveryType === 'pickup' ? 'active' : ''}" data-del="pickup" type="button">Самовывоз</button>
         </div>
 
         ${f.deliveryType === 'courier' ? `
           <div class="form-group">
             <label class="form-label">Адрес доставки</label>
-            <input type="text" class="text-input" id="inpAddr" value="${f.address}" placeholder="Улица, дом, подъезд, квартира">
-            <div style="font-size:11px;color:var(--accent-sage-dark);margin-top:4px;">
+            <input type="text" class="text-input" id="inpAddr" value="${escapeHtml(f.address)}" placeholder="Улица, дом, подъезд, квартира">
+            <div style="font-size:11.5px;color:var(--accent-sage-dark);margin-top:4px;">
               ${fee === 0 ? '✓ Бесплатная доставка (заказ от 5 000 ₽)' : 'Доставка по городу: 350 ₽ (бесплатно от 5 000 ₽)'}
             </div>
           </div>
@@ -2323,10 +1903,15 @@
         <div class="form-group">
           <label class="form-label">Дата и время</label>
           <div class="slot-grid" style="margin-bottom:6px;">
-            ${['Сегодня', 'Завтра', 'Другая дата'].map(d => `<button class="slot-chip ${f.date === d ? 'active' : ''}" data-date="${d}">${d}</button>`).join('')}
+            ${['Сегодня', 'Завтра', 'Другая дата'].map(d => `<button class="slot-chip ${f.date === d ? 'active' : ''}" data-date="${d}" type="button">${d}</button>`).join('')}
           </div>
+          ${f.date === 'Другая дата' ? `
+            <div style="margin:6px 0;">
+              <input type="date" class="text-input" id="inpCustomDate" value="${escapeHtml(f.customDate)}">
+            </div>
+          ` : ''}
           <div class="slot-grid">
-            ${['Как можно скорее', '09:00–12:00', '12:00–15:00', '15:00–18:00', '18:00–21:00'].map(s => `<button class="slot-chip ${f.slot === s ? 'active' : ''}" data-slot="${s}">${s}</button>`).join('')}
+            ${['Как можно скорее', '09:00–12:00', '12:00–15:00', '15:00–18:00', '18:00–21:00'].map(s => `<button class="slot-chip ${f.slot === s ? 'active' : ''}" data-slot="${s}" type="button">${s}</button>`).join('')}
           </div>
         </div>
 
@@ -2338,7 +1923,7 @@
           </div>
         </label>
 
-        <button class="cta-btn" style="width:100%;" id="submitOrderBtn">Заказать букет · ${total.toLocaleString('ru-RU')} ₽</button>
+        <button class="cta-btn" style="width:100%;" id="submitOrderBtn" type="button">Заказать букет · ${total.toLocaleString('ru-RU')} ₽</button>
       `;
 
       dom.orderModal.classList.add('open');
@@ -2350,6 +1935,7 @@
         if (document.getElementById('inpRecName')) state.orderForm.recipientName = document.getElementById('inpRecName').value;
         if (document.getElementById('inpRecPhone')) state.orderForm.recipientPhone = document.getElementById('inpRecPhone').value;
         if (document.getElementById('inpAddr')) state.orderForm.address = document.getElementById('inpAddr').value;
+        if (document.getElementById('inpCustomDate')) state.orderForm.customDate = document.getElementById('inpCustomDate').value;
         state.orderForm.sendPhotoBefore = document.getElementById('inpPhotoBefore')?.checked ?? true;
       };
 
@@ -2360,8 +1946,29 @@
 
       document.getElementById('submitOrderBtn').onclick = () => {
         sync();
-        if (!state.orderForm.name.trim() || !state.orderForm.phone.trim()) return alert('Укажите ваше имя и телефон');
+        if (!state.orderForm.name.trim() || !state.orderForm.phone.trim()) {
+          alert('Укажите ваше имя и телефон');
+          return;
+        }
+        const dateLabel = state.orderForm.date === 'Другая дата'
+          ? (state.orderForm.customDate || 'уточнить дату')
+          : state.orderForm.date;
         const id = 'AB-' + Math.floor(1000 + Math.random() * 9000);
+        const summaryText = [
+          `🌸 ЗАКАЗ #${id} (Ижевск)`,
+          `👤 ${state.orderForm.name} (${state.orderForm.phone})`,
+          state.orderForm.recipient === 'other' ? `🎁 Получатель: ${state.orderForm.recipientName || '—'} (${state.orderForm.recipientPhone || '—'})` : null,
+          `🚚 ${state.orderForm.deliveryType === 'courier' ? `Курьер: ${state.orderForm.address || 'уточнить'}` : 'Самовывоз (Пушкинская, 185)'}`,
+          `🕒 ${dateLabel}, ${state.orderForm.slot}`,
+          `📸 Фото перед отправкой: ${state.orderForm.sendPhotoBefore ? 'ДА' : 'Нет'}`,
+          `──────────────`,
+          ...c.grouped.map(g => `• ${g.name} (${g.swatchName}) × ${g.count}`),
+          `🎀 Упаковка: ${c.tex.name}${c.tex.id !== 'none' ? ` (${c.col.name})` : ''}`,
+          c.decorPrice ? `✨ Декор: ${DECOR_LABELS[state.decorStyle]}` : null,
+          state.postcardEnabled ? `💌 Открытка: «${state.postcardText}»` : null,
+          `💰 Итого: ${total.toLocaleString('ru-RU')} ₽`
+        ].filter(Boolean).join('\n');
+
         dom.modalSheetContent.innerHTML = `
           <div style="text-align:center;padding:12px 0;">
             <div class="sheet-title">Черновик #${id} подготовлен</div>
@@ -2369,14 +1976,137 @@
               Заявка пока не отправлена: на сайте ещё не подключён канал приёма заказов. Скопируйте состав и свяжитесь со студией.
             </p>
           </div>
-          <div class="tg-preview">🌸 ЗАКАЗ #${id} (Ижевск)\n👤 ${state.orderForm.name} (${state.orderForm.phone})\n${state.orderForm.recipient === 'other' ? `🎁 Получатель: ${state.orderForm.recipientName} (${state.orderForm.recipientPhone})\n` : ''}🚚 ${state.orderForm.deliveryType === 'courier' ? `Курьер: ${state.orderForm.address || 'уточнить'}` : 'Самовывоз (Пушкинская, 185)'}\n🕒 ${state.orderForm.date}, ${state.orderForm.slot}\n📸 Фото перед отправкой: ${state.orderForm.sendPhotoBefore ? 'ДА' : 'Нет'}\n──────────────\n${c.grouped.map(g => `• ${g.name} (${g.swatchName}) × ${g.count}`).join('\n')}\n🎀 Упаковка: ${c.tex.name} (${c.col.name})\n${state.postcardEnabled ? `💌 Открытка: «${state.postcardText}»\n` : ''}💰 Итого: ${total.toLocaleString('ru-RU')} ₽</div>
-          <button class="cta-btn" style="width:100%;margin-top:14px;" onclick="document.getElementById('orderModal').classList.remove('open')">Вернуться в конструктор</button>
+          <div class="tg-preview" id="tgPreviewBox"></div>
+          <button class="cta-btn" style="width:100%;margin-top:14px;" id="doneOrderBtn" type="button">Вернуться в конструктор</button>
         `;
+        document.getElementById('tgPreviewBox').textContent = summaryText;
+        document.getElementById('doneOrderBtn').onclick = () => dom.orderModal.classList.remove('open');
       };
     }
 
     /* ==========================================================================
-       9. EVENTS & INITIALIZATION
+       9. SHARE LINK & BUDGET AUTO-BUILDER
+       ========================================================================== */
+    function saveBouquetLink() {
+      const data = {
+        stems: state.stems.map(s => ({
+          flowerId: s.flowerId,
+          swatchIdx: s.swatchIdx,
+          x: Math.round(s.x * 10) / 10,
+          y: Math.round(s.y * 10) / 10,
+          rot: Number(s.rot) || 0,
+          domeScale: Number(s.domeScale) || 1
+        })),
+        wrapTexture: state.wrapTexture,
+        wrapColor: state.wrapColor,
+        postcardEnabled: state.postcardEnabled,
+        postcardText: state.postcardText,
+        selectedAddons: Array.from(state.selectedAddons),
+        decorStyle: state.decorStyle
+      };
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+      const link = location.href.split('#')[0] + '#bouquet=' + encodeURIComponent(encoded);
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(link)
+          .then(() => alert('Ссылка на букет скопирована.'))
+          .catch(() => prompt('Скопируйте ссылку:', link));
+      } else {
+        prompt('Скопируйте ссылку:', link);
+      }
+    }
+
+    function restoreBouquetLink() {
+      const m = location.hash.match(/bouquet=([^&]+)/);
+      if (!m) return;
+      try {
+        const d = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
+        if (!Array.isArray(d.stems)) return;
+        state.stems = d.stems
+          .filter(s => CATALOG.some(f => f.id === s.flowerId))
+          .map(s => ({
+            uid: uidCounter++,
+            flowerId: s.flowerId,
+            swatchIdx: Number(s.swatchIdx) || 0,
+            x: Number(s.x) || 0,
+            y: Number(s.y) || 0,
+            rot: Number(s.rot) || 0,
+            domeScale: Number(s.domeScale) || 1
+          }));
+        state.activePresetId = null;
+        state.isManuallyShifted = true;
+        if (WRAP_TEXTURES.some(t => t.id === d.wrapTexture)) state.wrapTexture = d.wrapTexture;
+        if (WRAP_COLORS.some(c => c.id === d.wrapColor)) state.wrapColor = d.wrapColor;
+        state.postcardEnabled = !!d.postcardEnabled;
+        state.postcardText = String(d.postcardText || '').slice(0, 60);
+        state.selectedAddons = new Set((d.selectedAddons || []).filter(id => ADDONS.some(a => a.id === id)));
+        state.decorStyle = Object.prototype.hasOwnProperty.call(DECOR_PRICES, d.decorStyle) ? d.decorStyle : 'classic';
+
+        syncDecorButtons();
+        renderBudgetPresets();
+        updateStageControlButtons();
+        renderFlowerCatalog();
+        renderPackagingTab();
+        renderExtrasTab();
+        renderBouquetCanvas(false);
+        updateTotalsAndSummary();
+      } catch (e) {
+        console.warn('Ошибка восстановления букета', e);
+      }
+    }
+
+    function setBudget(budget) {
+      const wrap = WRAP_TEXTURES.find(t => t.id === state.wrapTexture);
+      let addonsCost = 0;
+      state.selectedAddons.forEach(id => {
+        const a = ADDONS.find(x => x.id === id);
+        if (a) addonsCost += a.price;
+      });
+      let left = budget
+        - (wrap ? wrap.price : 0)
+        - (DECOR_PRICES[state.decorStyle] || 0)
+        - (state.postcardEnabled ? 150 : 0)
+        - addonsCost;
+
+      const ids = ['peony_rose', 'spray_rose', 'eustoma', 'matthiola', 'hydrangea', 'carnation', 'chamomile', 'eucalyptus'];
+      const stems = [];
+      let cursor = 0;
+      let misses = 0;
+
+      while (stems.length < 25 && misses < ids.length) {
+        const id = ids[cursor % ids.length];
+        cursor++;
+        const flower = CATALOG.find(f => f.id === id);
+        if (flower && flower.price <= left) {
+          stems.push({
+            uid: uidCounter++,
+            flowerId: flower.id,
+            swatchIdx: state.selectedSwatches[flower.id] || 0,
+            x: 0, y: 0, rot: 0, domeScale: 1
+          });
+          left -= flower.price;
+          misses = 0;
+        } else {
+          misses++;
+        }
+      }
+
+      if (stems.length < 3) {
+        dom.budgetResult.textContent = 'Для букета минимум из 3 стеблей с текущими опциями нужен больший бюджет.';
+        return;
+      }
+
+      state.stems = stems;
+      state.activePresetId = null;
+      state.isManuallyShifted = false;
+      renderBudgetPresets();
+      autoArrangeStems(false);
+      renderFlowerCatalog();
+      updateTotalsAndSummary();
+      dom.budgetResult.textContent = `Готово: ${stems.length} стеблей в рамках ${budget.toLocaleString('ru-RU')} ₽ (с учётом упаковки и доп. опций).`;
+    }
+
+    /* ==========================================================================
+       10. EVENTS & INITIALIZATION
        ========================================================================== */
     dom.openInfoBtn.addEventListener('click', openSalonInfoModal);
 
@@ -2394,27 +2124,30 @@
     });
 
     dom.navTabs.addEventListener('click', (e) => {
-      const b = e.target.closest('.nav-tab'); if (!b) return;
-      if (state.activeTab === b.dataset.tab) return;
+      const b = e.target.closest('.nav-tab');
+      if (!b || state.activeTab === b.dataset.tab) return;
       state.activeTab = b.dataset.tab;
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t === b));
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${state.activeTab}`));
-      // Start each section at its heading so switching feels like one guided flow.
       dom.panelScroll.scrollTop = 0;
     });
 
     dom.flowerFilters.addEventListener('click', (e) => {
-      const p = e.target.closest('.filter-pill'); if (!p) return;
+      const p = e.target.closest('.filter-pill');
+      if (!p) return;
       state.flowerFilter = p.dataset.cat;
       document.querySelectorAll('.filter-pill').forEach(x => x.classList.toggle('active', x === p));
       renderFlowerCatalog();
     });
 
     dom.flowerCatalog.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-action]'); if (!b) return;
+      const b = e.target.closest('[data-action]');
+      if (!b) return;
       const { action, flower, idx } = b.dataset;
-      if (action === 'swatch') { state.selectedSwatches[flower] = Number(idx); renderFlowerCatalog(); }
-      else {
+      if (action === 'swatch') {
+        state.selectedSwatches[flower] = Number(idx);
+        renderFlowerCatalog();
+      } else {
         const swIdx = state.selectedSwatches[flower] || 0;
         const curr = state.stems.filter(s => s.flowerId === flower && s.swatchIdx === swIdx).length;
         setFlowerQuantity(flower, action === 'inc' ? curr + 1 : curr - 1);
@@ -2428,25 +2161,77 @@
     });
 
     dom.textureGrid.addEventListener('click', (e) => {
-      const c = e.target.closest('[data-tex]'); if (!c) return;
-      state.wrapTexture = c.dataset.tex; renderPackagingTab(); renderBouquetCanvas(false); updateTotalsAndSummary();
+      const c = e.target.closest('[data-tex]');
+      if (!c) return;
+      state.wrapTexture = c.dataset.tex;
+      state.activePresetId = null;
+      renderBudgetPresets();
+      renderPackagingTab();
+      renderBouquetCanvas(false);
+      updateTotalsAndSummary();
     });
 
     dom.wrapColorsGrid.addEventListener('click', (e) => {
-      const c = e.target.closest('[data-col]'); if (!c) return;
-      state.wrapColor = c.dataset.col; if (state.wrapTexture === 'none') state.wrapTexture = 'matte';
-      renderPackagingTab(); renderBouquetCanvas(false); updateTotalsAndSummary();
+      const c = e.target.closest('[data-col]');
+      if (!c) return;
+      state.wrapColor = c.dataset.col;
+      if (state.wrapTexture === 'none') state.wrapTexture = 'matte';
+      state.activePresetId = null;
+      renderBudgetPresets();
+      renderPackagingTab();
+      renderBouquetCanvas(false);
+      updateTotalsAndSummary();
     });
 
-    dom.postcardSwitch.addEventListener('click', () => { state.postcardEnabled = !state.postcardEnabled; renderExtrasTab(); updateTotalsAndSummary(); });
-    dom.postcardTextInput.addEventListener('input', (e) => { state.postcardText = e.target.value; renderExtrasTab(); updateTotalsAndSummary(); });
-    document.querySelectorAll('.phrase-chip').forEach(ch => ch.addEventListener('click', () => { state.postcardText = ch.dataset.phrase; dom.postcardTextInput.value = state.postcardText; renderExtrasTab(); updateTotalsAndSummary(); }));
+    const togglePostcard = () => {
+      state.postcardEnabled = !state.postcardEnabled;
+      renderExtrasTab();
+      updateTotalsAndSummary();
+    };
+    dom.postcardSwitch.addEventListener('click', togglePostcard);
+    dom.postcardSwitch.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePostcard(); }
+    });
+
+    dom.postcardTextInput.addEventListener('input', (e) => {
+      state.postcardText = e.target.value;
+      dom.cardPreviewText.textContent = state.postcardText;
+      dom.cardPreviewTag.classList.toggle('hidden', !state.postcardEnabled || !state.postcardText.trim());
+      updateTotalsAndSummary();
+    });
+
+    document.querySelectorAll('.phrase-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        state.postcardText = ch.dataset.phrase;
+        renderExtrasTab();
+        updateTotalsAndSummary();
+      });
+    });
+
     dom.addonsList.addEventListener('click', (e) => {
-      const r = e.target.closest('[data-addon]'); if (!r) return;
-      state.selectedAddons.has(r.dataset.addon) ? state.selectedAddons.delete(r.dataset.addon) : state.selectedAddons.add(r.dataset.addon);
-      renderExtrasTab(); renderBouquetCanvas(false); updateTotalsAndSummary();
+      const r = e.target.closest('[data-addon]');
+      if (!r) return;
+      const id = r.dataset.addon;
+      state.selectedAddons.has(id) ? state.selectedAddons.delete(id) : state.selectedAddons.add(id);
+      renderExtrasTab();
+      renderBouquetCanvas(false);
+      updateTotalsAndSummary();
     });
 
+    document.getElementById('decorGrid').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-decor]');
+      if (!b) return;
+      state.decorStyle = b.dataset.decor;
+      syncDecorButtons();
+      renderBouquetCanvas(false);
+      updateTotalsAndSummary();
+    });
+
+    document.querySelectorAll('[data-budget]').forEach(b => {
+      b.addEventListener('click', () => setBudget(Number(b.dataset.budget)));
+    });
+
+    document.getElementById('saveBouquetBtn').addEventListener('click', saveBouquetLink);
     dom.autoArrangeBtn.addEventListener('click', () => autoArrangeStems(false));
     dom.dragModeBtn.addEventListener('click', () => {
       state.dragEnabled = !state.dragEnabled;
@@ -2457,44 +2242,28 @@
       state.stems = [];
       state.activePresetId = null;
       state.isManuallyShifted = false;
+      state.postcardEnabled = false;
+      state.decorStyle = 'classic';
+      state.selectedAddons = new Set(['ribbon']);
+      dom.budgetResult.textContent = '';
+      syncDecorButtons();
       renderBudgetPresets();
       updateStageControlButtons();
       renderFlowerCatalog();
+      renderExtrasTab();
       renderBouquetCanvas(false);
       updateTotalsAndSummary();
     });
 
     dom.openOrderBtn.addEventListener('click', openCheckoutModal);
-    dom.orderModal.addEventListener('click', (e) => { if (e.target === dom.orderModal) dom.orderModal.classList.remove('open'); });
+    dom.orderModal.addEventListener('click', (e) => {
+      if (e.target === dom.orderModal) dom.orderModal.classList.remove('open');
+    });
 
-    // Инициализируем сразу с бестселлера ("Хит продаж")
+    // Инициализация
     applyPreset('classic');
     renderExtrasTab();
     updateStageControlButtons();
-    function saveBouquetLink(){
-      const data={stems:state.stems.map(s=>({flowerId:s.flowerId,swatchIdx:s.swatchIdx,x:s.x,y:s.y})),wrapTexture:state.wrapTexture,wrapColor:state.wrapColor,postcardEnabled:state.postcardEnabled,postcardText:state.postcardText,selectedAddons:Array.from(state.selectedAddons),decorStyle:state.decorStyle};
-      const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(data))));
-      const link=location.href.split('#')[0]+'#bouquet='+encodeURIComponent(encoded);
-      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(link).then(()=>alert('Ссылка на букет скопирована.')).catch(()=>prompt('Скопируйте ссылку:',link));}else{prompt('Скопируйте ссылку:',link);}
-    }
-    function restoreBouquetLink(){
-      const m=location.hash.match(/bouquet=([^&]+)/);if(!m)return;
-      try{const d=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));if(!Array.isArray(d.stems))return;
-      state.stems=d.stems.filter(s=>CATALOG.some(f=>f.id===s.flowerId)).map(s=>({uid:uidCounter++,flowerId:s.flowerId,swatchIdx:Number(s.swatchIdx)||0,x:Number(s.x)||0,y:Number(s.y)||0}));
-      state.wrapTexture=d.wrapTexture||state.wrapTexture;state.wrapColor=d.wrapColor||state.wrapColor;state.postcardEnabled=!!d.postcardEnabled;state.postcardText=String(d.postcardText||'').slice(0,60);state.selectedAddons=new Set((d.selectedAddons||[]).filter(id=>ADDONS.some(a=>a.id===id)));state.decorStyle=d.decorStyle||'classic';
-      renderFlowerCatalog();renderPackagingTab();renderExtrasTab();renderBouquetCanvas(false);updateTotalsAndSummary();document.querySelectorAll('[data-decor]').forEach(b=>b.classList.toggle('active',b.dataset.decor===state.decorStyle));
-      }catch(e){console.warn('Ошибка восстановления букета',e);}
-    }
-    function setBudget(budget){
-      const prices={classic:0,silk:190,botanical:290};const wrap=WRAP_TEXTURES.find(t=>t.id===state.wrapTexture);let left=budget-(wrap?wrap.price:0)-(prices[state.decorStyle]||0)-(state.postcardEnabled?150:0);
-      const ids=['peony_rose','spray_rose','eustoma','matthiola','hydrangea','carnation','chamomile','eucalyptus'];const stems=[];let cursor=0;let misses=0;
-      while(stems.length<25&&misses<ids.length){const id=ids[cursor%ids.length];cursor++;const flower=CATALOG.find(f=>f.id===id);if(flower&&flower.price<=left){stems.push({uid:uidCounter++,flowerId:flower.id,swatchIdx:state.selectedSwatches[flower.id]||0,x:0,y:0});left-=flower.price;misses=0;}else{misses++;}}
-      if(stems.length<3){document.getElementById('budgetResult').textContent='Для букета минимум из 3 стеблей нужен больший бюджет.';return;}
-      state.stems=stems;state.activePresetId=null;state.isManuallyShifted=false;autoArrangeStems(false);renderFlowerCatalog();renderBouquetCanvas(false);updateTotalsAndSummary();document.getElementById('budgetResult').textContent='Готово: подобраны разные цветы в рамках выбранного бюджета. Состав можно изменить вручную.';
-    }
-    document.getElementById('saveBouquetBtn').addEventListener('click',saveBouquetLink);
-    document.getElementById('decorGrid').addEventListener('click',e=>{const b=e.target.closest('[data-decor]');if(!b)return;state.decorStyle=b.dataset.decor;document.querySelectorAll('[data-decor]').forEach(x=>x.classList.toggle('active',x===b));updateTotalsAndSummary();});
-    document.querySelectorAll('[data-budget]').forEach(b=>b.addEventListener('click',()=>setBudget(Number(b.dataset.budget))));
     restoreBouquetLink();
   </script>
 </body>
