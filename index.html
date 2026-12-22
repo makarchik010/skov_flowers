@@ -1493,6 +1493,7 @@
           <div class="summary-row"><span>Упаковка: ${c.tex.name} (${c.col.name})</span><b>${c.tex.price} ₽</b></div>
           ${state.postcardEnabled ? `<div class="summary-row"><span>Открытка: «${state.postcardText}»</span><b>150 ₽</b></div>` : ''}
           ${c.addons.map(a => `<div class="summary-row"><span>${a.name}</span><b>${a.price} ₽</b></div>`).join('')}
+          ${c.decorPrice ? `<div class="summary-row"><span>Декор: ${state.decorStyle === 'silk' ? 'Шёлковый бант' : 'Ботанический'}</span><b>${c.decorPrice} ₽</b></div>` : ''}
           <div class="summary-row" style="border-top:1.5px solid var(--text-primary);margin-top:8px;padding-top:10px;font-size:15px;"><strong>Итого</strong><strong>${c.subtotal.toLocaleString('ru-RU')} ₽</strong></div>
         `;
     }
@@ -1726,10 +1727,10 @@
     }
     function setBudget(budget){
       const prices={classic:0,silk:190,botanical:290};const wrap=WRAP_TEXTURES.find(t=>t.id===state.wrapTexture);let left=budget-(wrap?wrap.price:0)-(prices[state.decorStyle]||0)-(state.postcardEnabled?150:0);
-      const ids=['peony_rose','spray_rose','eustoma','matthiola','hydrangea','carnation','chamomile','eucalyptus'];const stems=[];
-      while(stems.length<25){const flower=ids.map(id=>CATALOG.find(f=>f.id===id)).find(f=>f&&f.price<=left);if(!flower)break;stems.push({uid:uidCounter++,flowerId:flower.id,swatchIdx:state.selectedSwatches[flower.id]||0,x:0,y:0});left-=flower.price;}
+      const ids=['peony_rose','spray_rose','eustoma','matthiola','hydrangea','carnation','chamomile','eucalyptus'];const stems=[];let cursor=0;let misses=0;
+      while(stems.length<25&&misses<ids.length){const id=ids[cursor%ids.length];cursor++;const flower=CATALOG.find(f=>f.id===id);if(flower&&flower.price<=left){stems.push({uid:uidCounter++,flowerId:flower.id,swatchIdx:state.selectedSwatches[flower.id]||0,x:0,y:0});left-=flower.price;misses=0;}else{misses++;}}
       if(stems.length<3){document.getElementById('budgetResult').textContent='Для букета минимум из 3 стеблей нужен больший бюджет.';return;}
-      state.stems=stems;state.activePresetId=null;state.isManuallyShifted=false;autoArrangeStems(false);renderFlowerCatalog();renderBouquetCanvas(false);updateTotalsAndSummary();document.getElementById('budgetResult').textContent='Готово: состав подобран автоматически. Можно изменить каждый цветок.';
+      state.stems=stems;state.activePresetId=null;state.isManuallyShifted=false;autoArrangeStems(false);renderFlowerCatalog();renderBouquetCanvas(false);updateTotalsAndSummary();document.getElementById('budgetResult').textContent='Готово: подобраны разные цветы в рамках выбранного бюджета. Состав можно изменить вручную.';
     }
     document.getElementById('saveBouquetBtn').addEventListener('click',saveBouquetLink);
     document.getElementById('decorGrid').addEventListener('click',e=>{const b=e.target.closest('[data-decor]');if(!b)return;state.decorStyle=b.dataset.decor;document.querySelectorAll('[data-decor]').forEach(x=>x.classList.toggle('active',x===b));updateTotalsAndSummary();});
