@@ -1216,7 +1216,43 @@
       .cta-btn { padding: 0 14px; }
     }
 
-  </style>
+  
+    /* iPhone checkout bar: keep the full control inside the app viewport */
+    .bottom-bar {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      min-height: calc(68px + env(safe-area-inset-bottom, 0px));
+      gap: 10px;
+    }
+    .bottom-bar > div { min-width: 0; }
+    .total-price { line-height: 1.15; }
+    .cta-btn {
+      box-sizing: border-box;
+      min-height: 44px;
+      max-width: 58%;
+      padding: 10px 16px;
+      line-height: 1.2;
+      white-space: normal;
+    }
+    .panel-scroll { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+    @media (max-width: 699px) {
+      .bottom-bar {
+        position: absolute;
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+    }
+    @media (max-width: 360px) {
+      .bottom-bar { gap: 8px; padding-left: 11px; padding-right: 11px; }
+      .total-price { font-size: 19px; }
+      .cta-btn { max-width: 60%; padding-left: 12px; padding-right: 12px; font-size: 12px; }
+    }
+</style>
 </head>
 <body>
   <div class="app-shell">
