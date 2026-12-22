@@ -413,8 +413,10 @@
     }
 
     .tab-pane { display: none; }
-    .tab-pane.active { display: block; animation: fadeIn 0.2s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-pane.active { display: block; animation: paneEnter 0.26s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes paneEnter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+    .nav-tab { transition: color .18s ease, background-color .18s ease; }
+    @media (prefers-reduced-motion: reduce) { .tab-pane.active, .nav-tab { animation: none !important; transition: none !important; } }
 
     .filter-row {
       display: flex;
@@ -2258,9 +2260,12 @@
 
     dom.navTabs.addEventListener('click', (e) => {
       const b = e.target.closest('.nav-tab'); if (!b) return;
+      if (state.activeTab === b.dataset.tab) return;
       state.activeTab = b.dataset.tab;
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t === b));
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${state.activeTab}`));
+      // Start each section at its heading so switching feels like one guided flow.
+      dom.panelScroll.scrollTop = 0;
     });
 
     dom.flowerFilters.addEventListener('click', (e) => {
